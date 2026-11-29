@@ -1,1 +1,22 @@
 data,membro,ruolo,ore,riferimento
+2026-11-24,Davide Baraldo,Verificatore,0.5,#152 dati/gruppo.toml (PR #153)
+2026-11-24,Alessandro Paduret,Amministratore,0.5,Merge PR #153 e gestione repo
+2026-11-25,Oussama Mahdi,Responsabile,2.5,#132 PR #155 e #131 bozza PdP
+2026-11-25,Matteo Bellato,Analista,4,#141 modello casi d'uso (speccheck PR #1)
+2026-11-26,Oussama Mahdi,Responsabile,1,Incontro Zucchetti (VE-2026-11-26)
+2026-11-26,Alessandro Paduret,Amministratore,1,Incontro Zucchetti (VE-2026-11-26)
+2026-11-26,Matteo Bellato,Analista,1,Incontro Zucchetti (VE-2026-11-26)
+2026-11-26,Patrizio Eleuteri,Analista,1,Incontro Zucchetti (VE-2026-11-26)
+2026-11-26,David Sirbu,Programmatore,1,Incontro Zucchetti (VE-2026-11-26)
+2026-11-26,Patrizio Eleuteri,Analista,4.5,#144 progetto Cinema (speccheck)
+2026-11-26,Davide Baraldo,Verificatore,2,Verifica PR #155 (DdI C9)
+2026-11-27,Oussama Mahdi,Responsabile,2,#159 verbale VE-2026-11-26 (PR #160) e rifinitura #155
+2026-11-27,Davide Baraldo,Verificatore,2,Verifica speccheck PR #1 e PR #160
+2026-11-27,Alessandro Paduret,Amministratore,1,Allineamento ambiente PoC (#140)
+2026-11-27,David Sirbu,Programmatore,4,#142 sviluppo locale prototipo PoC OpenCode
+2026-11-28,Alessandro Paduret,Amministratore,1,#154 aggiornamento copertine documenti
+2026-11-28,Matteo Bellato,Analista,1.5,#161 aggiornamento bozza Analisi dei Requisiti
+2026-11-28,Patrizio Eleuteri,Analista,1.5,#158 analisi Use Case Maps e Robustness Diagram
+2026-11-29,David Sirbu,Programmatore,2.5,#157 prove PoC su codice TypeScript con OpenCode
+2026-11-29,Davide Baraldo,Verificatore,1,Verifica bozza PdP (#131) e avanzamento sprint
+2026-11-29,Oussama Mahdi,Responsabile,0.5,Diario di bordo 2026-11-30
