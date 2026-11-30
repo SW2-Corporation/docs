@@ -12,6 +12,8 @@
   registro: csv("piano-di-progetto.registro.csv"),
 )
 
+#set table.cell(breakable: false)
+
 #let pianificazione = toml("/dati/pianificazione.toml")
 #let fase-rtb = pianificazione.fase.find(f => f.nome == "Requirements and Technology Baseline")
 #let fase-pb = pianificazione.fase.find(f => f.nome == "Product Baseline")
@@ -80,7 +82,7 @@ Per ciascun rischio sono indicati probabilità e impatto stimati (Bassa, Media, 
 
 #figure(
   table(
-    columns: (auto, 1fr, 2.2fr, auto, auto, 2fr),
+    columns: (3.8em, 8.6em, 1fr, auto, auto, 1.15fr),
     table.header([Codice], [Nome], [Descrizione e contesto], [Prob.], [Imp.], [Mitigazione e rilevamento]),
     [RT-01], [Non determinismo dei modelli linguistici], [La componente semantica basata su #g("Large Language Model") (LLM) può produrre risposte variabili sui controlli di conformità.], [Media], [Alta], [Architettura a due livelli con verifiche sintattiche deterministiche e schemi JSON vincolanti; misure di accuratezza su progetto di prova con discrepanze note (VE-2026-11-17.7).],
     [RT-02], [Parsing dei diagrammi e TypeScript], [Complessità nella decodifica di diagrammi testuali o nell'estrazione strutturale da codice TypeScript.], [Media], [Media], [Valutazione nel #g("Proof of Concept") (PoC) di Mermaid o PlantUML (issue `#141` aperta al 2026-11-30, VE-2026-11-26), regole fisse per il testo dei casi d'uso e prove mirate su TypeScript (VE-2026-11-26.3).],
@@ -88,7 +90,7 @@ Per ciascun rischio sono indicati probabilità e impatto stimati (Bassa, Media, 
     [RO-01], [Riallineamento da C8 a C9], [Il cambio di capitolato del 2026-11-13 riduce di circa tre settimane il tempo utile per completare la prima baseline.], [Alta], [Media], [Isolamento a costo zero (0,00\u{a0}€ sul budget C9) delle attività preliminari su C8; incontro di avvio con Zucchetti il 2026-11-17; avvio del PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8).],
     [RO-02], [Comunicazione asincrona], [Disallineamenti informativi tra i membri durante il lavoro distribuito.], [Bassa], [Media], [Canale Telegram per coordinamento rapido, issue GitHub con assegnatario e scadenza, due riunioni settimanali su Discord e verbalizzazione regolare.],
     [RO-03], [Stima errata del carico], [Sottostima delle ore necessarie per attività nuove con conseguente ritardo sulle milestone.], [Media], [Alta], [Decomposizione in issue con stima esplicita; monitoraggio settimanale in `dati/ore.csv` e controllo EVM di SV e CV a fine sprint.],
-    [RP-01], [Sessione esami invernali], [Gli appelli d'esame tra gennaio e febbraio 2027 riducono la disponibilità oraria dei componenti.], [Alta], [Media], [Pianificazione a intensità ridotta (~3 ore settimanali a persona) negli sprint 5 -- 7 (2026-12-29 -- 2027-02-08); completamento di Analisi dei Requisiti e PoC entro la candidatura #g("Requirements and Technology Baseline") (RTB).],
+    [RP-01], [Sessione esami invernali], [Gli appelli d'esame tra gennaio e febbraio 2027 riducono la disponibilità oraria dei componenti.], [Alta], [Media], [Pianificazione a intensità ridotta (circa 3 ore settimanali a persona) negli sprint 5 -- 7 (2026-12-29 -- 2027-02-08); completamento di Analisi dei Requisiti e PoC entro la candidatura #g("Requirements and Technology Baseline") (RTB).],
     [RP-02], [Indisponibilità individuale], [Imprevisti personali o di salute che impediscono a un componente di completare le issue assegnate.], [Bassa], [Bassa], [Procedura di riassegnazione entro 24 ore nelle Norme di Progetto, rotazione dei ruoli e verifica indipendente su ogni prodotto.],
   ),
   caption: [Riepilogo dei rischi di progetto identificati],
@@ -180,9 +182,10 @@ Nel periodo 2026-11-03 -- 2026-11-13 il gruppo ha completato le prime bozze e at
 
 #figure(
   table(
-    columns: (1.5fr, auto, auto, auto, 1.4fr),
-    table.header([Ambito di attività], [Ore in `dati/ore.csv`], [Ore interne su C8], [Costo su budget C9], [Esito contabile]),
-    [Attività preliminari C8 (2026-11-03 -- 2026-11-13)], [0 h], [Da quantificare (fuori C9)], [0,00\u{a0}€], [Isolato a fondo perduto (`#120`--`#123`)],
+    columns: (1.5fr, 0.7fr, 1.15fr, 0.8fr, 1.35fr),
+    align: (x, y) => if y == 0 { center + horizon } else if x == 1 or x == 3 { right + horizon } else { left + horizon },
+    table.header([Ambito di attività], [Ore `ore.csv`], [Ore interne C8], [Costo C9], [Esito contabile]),
+    [Attività preliminari C8 (2026-11-03 -- 2026-11-13)], [0 h], [Da quantificare (fuori C9)], [0,00\u{a0}€], [Isolato a fondo perduto (`#120` -- `#123`)],
     [Attività C9 (SpecCheck, fino al 2026-11-16)], [0 h], [0 h], [0,00\u{a0}€], [#ore-totali ore e #euro(costo-totale) intatti],
   ),
   caption: [Rendicontazione dello sprint 1 e separazione delle attività su C8],
@@ -237,20 +240,21 @@ Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è s
 === Preventivo e consuntivo parziale dello sprint 2
 Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventivo prevede 42 ore per 870,00\u{a0}€ (con Responsabile e Amministratore al 60% dell'impegno settimanale e nessun Progettista previsto). Fino al 2026-11-29 `dati/ore.csv` registra *#fmt-ore(ore-consuntive-s2) ore* per un costo effettivo di *#euro(costo-consuntivo-s2)*, pari a un dato parziale da confermare a chiusura dello sprint il 2026-11-30 (come riportato nel Diario di bordo 2026-11-30).
 
-#figure(
+#block(breakable: false, figure(
   table(
-    columns: (1.3fr, auto, auto, auto, auto, auto),
-    table.header([Componente], [Ruolo], [Ore prev.], [Costo prev.], [Ore reg. (al 2026-11-29)], [Costo reg.]),
-    [Davide Baraldo], [Verificatore], [9 ore], [135,00\u{a0}€], [#fmt-ore(ore-membro-s2("Davide Baraldo")) ore], [#euro(costo-membro-s2("Davide Baraldo"))],
-    [Matteo Bellato], [Analista], [8 ore], [200,00\u{a0}€], [#fmt-ore(ore-membro-s2("Matteo Bellato")) ore], [#euro(costo-membro-s2("Matteo Bellato"))],
-    [Patrizio Eleuteri], [Analista], [8 ore], [200,00\u{a0}€], [#fmt-ore(ore-membro-s2("Patrizio Eleuteri")) ore], [#euro(costo-membro-s2("Patrizio Eleuteri"))],
-    [Oussama Mahdi], [Responsabile], [4 ore], [120,00\u{a0}€], [#fmt-ore(ore-membro-s2("Oussama Mahdi")) ore], [#euro(costo-membro-s2("Oussama Mahdi"))],
-    [Alessandro Paduret], [Amministratore], [4 ore], [80,00\u{a0}€], [#fmt-ore(ore-membro-s2("Alessandro Paduret")) ore], [#euro(costo-membro-s2("Alessandro Paduret"))],
-    [David Sirbu], [Programmatore], [9 ore], [135,00\u{a0}€], [#fmt-ore(ore-membro-s2("David Sirbu")) ore], [#euro(costo-membro-s2("David Sirbu"))],
-    [*Totale sprint 2*], [*5 ruoli attivi*], [*42 ore*], [*870,00\u{a0}€*], [*#fmt-ore(ore-consuntive-s2) ore*], [*#euro(costo-consuntivo-s2)*],
+    columns: (1.35fr, 1.05fr, 0.72fr, 0.85fr, 0.85fr, 0.88fr),
+    align: (x, y) => if y == 0 { center + horizon } else if x <= 1 { left + horizon } else { right + horizon },
+    table.header([Componente], [Ruolo], [Ore prev.], [Costo prev.], [Ore reg.], [Costo reg.]),
+    [Davide Baraldo], [Verificatore], [9 ore], [135,00\u{a0}€], [#fmt-ore(ore-membro-s2("Davide Baraldo"))\u{a0}ore], [#euro(costo-membro-s2("Davide Baraldo"))],
+    [Matteo Bellato], [Analista], [8 ore], [200,00\u{a0}€], [#fmt-ore(ore-membro-s2("Matteo Bellato"))\u{a0}ore], [#euro(costo-membro-s2("Matteo Bellato"))],
+    [Patrizio Eleuteri], [Analista], [8 ore], [200,00\u{a0}€], [#fmt-ore(ore-membro-s2("Patrizio Eleuteri"))\u{a0}ore], [#euro(costo-membro-s2("Patrizio Eleuteri"))],
+    [Oussama Mahdi], [Responsabile], [4 ore], [120,00\u{a0}€], [#fmt-ore(ore-membro-s2("Oussama Mahdi"))\u{a0}ore], [#euro(costo-membro-s2("Oussama Mahdi"))],
+    [Alessandro Paduret], [Amministratore], [4 ore], [80,00\u{a0}€], [#fmt-ore(ore-membro-s2("Alessandro Paduret"))\u{a0}ore], [#euro(costo-membro-s2("Alessandro Paduret"))],
+    [David Sirbu], [Programmatore], [9 ore], [135,00\u{a0}€], [#fmt-ore(ore-membro-s2("David Sirbu"))\u{a0}ore], [#euro(costo-membro-s2("David Sirbu"))],
+    [*Totale sprint 2*], [*5 ruoli attivi*], [*42\u{a0}ore*], [*870,00\u{a0}€*], [*#fmt-ore(ore-consuntive-s2)\u{a0}ore*], [*#euro(costo-consuntivo-s2)*],
   ),
-  caption: [Confronto tra preventivo e ore registrate in `dati/ore.csv` nello sprint 2 (al 2026-11-29)],
-)
+  caption: [Preventivo e ore registrate dello sprint 2 (al 2026-11-29)],
+))
 
 #let delta-ore-s2 = ore-consuntive-s2 - 42.0
 #let delta-costo-s2 = costo-consuntivo-s2 - 870.0
@@ -271,9 +275,9 @@ La pianificazione dal 2026-11-03 alla consegna finale del 2027-03-19 si articola
     [Sprint 2], [2026-11-17 -- 2026-11-30], [Ripartenza su C9 (settimana al 2026-11-23 esclusa), incontri Zucchetti, Dichiarazione impegni v2.0.0 e avvio PoC (#fmt-ore(ore-consuntive-s2) ore al 2026-11-29)], [42 ore],
     [Sprint 3], [2026-12-01 -- 2026-12-14], [Chiusura scelta diagrammi (`#141`), completamento Analisi dei Requisiti e PoC, incontro pre-RTB e candidatura RTB (2026-12-11)], [84 ore],
     [Sprint 4], [2026-12-15 -- 2026-12-28], [Semaforo Cardin RTB (2026-12-21), correzioni documentali e attività autonome], [72 ore],
-    [Sprint 5], [2026-12-29 -- 2027-01-11], [Sessione d'esami (~3 ore settimanali a persona); colloquio RTB con Vardanega (2027-01-08) e avvio PB (2027-01-11)], [36 ore],
-    [Sprint 6], [2027-01-12 -- 2027-01-25], [Sessione d'esami (~3 ore settimanali a persona); progettazione architetturale di dettaglio e Specifica Tecnica], [36 ore],
-    [Sprint 7], [2027-01-26 -- 2027-02-08], [Sessione d'esami (~3 ore settimanali a persona); consolidamento Specifica Tecnica e avvio moduli MVP], [36 ore],
+    [Sprint 5], [2026-12-29 -- 2027-01-11], [Sessione d'esami (circa 3 ore settimanali a persona); colloquio RTB con Vardanega (2027-01-08) e avvio PB (2027-01-11)], [36 ore],
+    [Sprint 6], [2027-01-12 -- 2027-01-25], [Sessione d'esami (circa 3 ore settimanali a persona); progettazione architetturale di dettaglio e Specifica Tecnica], [36 ore],
+    [Sprint 7], [2027-01-26 -- 2027-02-08], [Sessione d'esami (circa 3 ore settimanali a persona); consolidamento Specifica Tecnica e avvio moduli MVP], [36 ore],
     [Sprint 8], [2027-02-09 -- 2027-02-22], [Sviluppo intensivo dell'MVP: analisi sintattica, integrazione OpenCode/OpenSpec, modulo semantico LLM e suite di test], [78 ore],
     [Sprint 9], [2027-02-23 -- 2027-03-08], [Validazione MVP con Zucchetti (2027-03-03), Manuale Utente, test di sistema e candidatura PB (2027-03-08)], [79 ore],
     [Sprint 10], [2027-03-09 -- 2027-03-22], [Semaforo Cardin PB (2027-03-12), correzioni finali e colloquio conclusivo PB con Vardanega (2027-03-19)], [60 ore],
@@ -332,4 +336,4 @@ Come deliberato nel verbale interno 2026-11-13 (VI-2026-11-13.2) e confermato ne
 - raccolta dei quesiti tecnici e di dominio per l'incontro con Halue S.r.l. SB;
 - definizione del perimetro preliminare del Proof of Concept.
 
-Sul repository della documentazione `dati/ore.csv` registra *#righe-ore-c8.len() righe* per C8 e parte dal 2026-11-24. Le attività svolte su C8 nello sprint 1 (`#120`--`#123`) e la settimana di ripartenza su C9 (2026-11-16 -- 2026-11-23) restano fuori dal computo economico di SpecCheck, senza alcun addebito al committente per il periodo precedente al 2026-11-24. Il budget contrattuale per C9 resta quindi fermo a #ore-totali ore e #euro(costo-totale).
+Sul repository della documentazione `dati/ore.csv` registra *#righe-ore-c8.len() righe* per C8 e parte dal 2026-11-24. Le attività svolte su C8 nello sprint 1 (`#120` -- `#123`) e la settimana di ripartenza su C9 (2026-11-16 -- 2026-11-23) restano fuori dal computo economico di SpecCheck, senza alcun addebito al committente per il periodo precedente al 2026-11-24. Il budget contrattuale per C9 resta quindi fermo a #ore-totali ore e #euro(costo-totale).
