@@ -9,6 +9,9 @@
   uso: "esterno",
   destinatari: (),
   registro: (),
+  // predefiniti da dati/gruppo.toml; un documento approvato per un capitolato precedente li fissa
+  capitolato: gruppo.progetto.capitolato,
+  proponente: gruppo.progetto.proponente,
   corpo,
 ) = {
   let righe = righe-registro(registro)
@@ -42,8 +45,8 @@
       ("Redattori", persone(2).join(", ")),
       ("Verificatori", persone(3).join(", ")),
       ("Approvazione", if approvato { ultima.at(2) }),
-      ("Capitolato", gruppo.progetto.capitolato),
-      ("Proponente", gruppo.progetto.proponente),
+      ("Capitolato", capitolato),
+      ("Proponente", proponente),
     ),
   )
 
