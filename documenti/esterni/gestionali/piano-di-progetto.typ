@@ -174,15 +174,15 @@ Eventuali ritardi su queste attività richiedono una rapida riallocazione del ca
 Il 2026-11-13 il committente ha comunicato l'impossibilità di Halue S.r.l. SB di seguire un secondo gruppo sul capitolato C8. Nella riunione dello stesso giorno (verbale VI-2026-11-13), il gruppo ha deliberato il passaggio al capitolato C9 (SpecCheck, Zucchetti S.p.A.) e la rideterminazione del preventivo a #ore-totali ore e #euro(costo-totale).
 
 === Verifica rispetto ai dati del repository e isolamento delle ore su C8
-La verifica su `dati/ore.csv` conferma che il repository contiene *#righe-ore-c8.len() righe* e *0 ore* contabilizzate per il capitolato C8 nel periodo 2026-11-03 -- 2026-11-13, così come 0 ore per la settimana di ripartenza su C9 (2026-11-16 -- 2026-11-23). In base alla decisione VI-2026-11-13.2 e alla Dichiarazione degli impegni v2.0.0, la contabilizzazione su `dati/ore.csv` decorre infatti dal 2026-11-24.
+La verifica su `dati/ore.csv` conferma che il repository contiene *#righe-ore-c8.len() righe* e *0 ore* contabilizzate per il capitolato C8 nel periodo 2026-11-03 -- 2026-11-13, così come 0 ore per la settimana di ripartenza su C9 (2026-11-16 -- 2026-11-23). In base alla decisione VI-2026-11-13.2 e alla Dichiarazione degli impegni v2.0.0, la contabilizzazione su `dati/ore.csv` decorre dal 2026-11-24.
 
-Nel tracciamento interno dello sprint 1, distinto da `dati/ore.csv`, il gruppo ha rilevato *43 ore* svolte su C8 (costo figurativo interno di 1.020,00\u{a0}€ alle tariffe di `dati/preventivo.toml` per i ruoli ricoperti nello sprint 1: Patrizio Eleuteri 8 ore, Matteo Bellato 7 ore, Davide Baraldo 8 ore, Oussama Mahdi 7 ore, Alessandro Paduret 7 ore, David Sirbu 6 ore). Tale impegno rimane isolato a fondo perduto con impatto *0,00\u{a0}€* sul bilancio di C9.
+Nel periodo 2026-11-03 -- 2026-11-13 il gruppo ha completato le prime bozze e attività esplorative su C8 (`#120` Analisi dei Requisiti C8, `#121` quesiti per Halue S.r.l. SB, `#122` struttura del Piano di Qualifica, `#123` perimetro preliminare del PoC), senza ancora consuntivare il dettaglio individuale delle ore interne. Tale impegno resta comunque isolato a fondo perduto con impatto *0,00\u{a0}€* sul bilancio di C9.
 
 #figure(
   table(
     columns: (1.5fr, auto, auto, auto, 1.4fr),
-    table.header([Ambito di attività], [Ore in `dati/ore.csv`], [Ore interne rilevate], [Costo figurativo interno], [Impatto sul budget C9]),
-    [Attività preliminari C8 (2026-11-03 -- 2026-11-13)], [0 h], [43 h], [1.020,00\u{a0}€], [0,00\u{a0}€ (isolato a fondo perduto)],
+    table.header([Ambito di attività], [Ore in `dati/ore.csv`], [Ore interne su C8], [Costo su budget C9], [Esito contabile]),
+    [Attività preliminari C8 (2026-11-03 -- 2026-11-13)], [0 h], [Da quantificare (fuori C9)], [0,00\u{a0}€], [Isolato a fondo perduto (`#120`--`#123`)],
     [Attività C9 (SpecCheck, fino al 2026-11-16)], [0 h], [0 h], [0,00\u{a0}€], [#ore-totali ore e #euro(costo-totale) intatti],
   ),
   caption: [Rendicontazione dello sprint 1 e separazione delle attività su C8],
@@ -224,7 +224,7 @@ Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è s
     [\#144], [Progetto di prova], [Preparare il progetto inventato con discrepanze note per misurare SpecCheck], [AN], [In corso],
     [\#145], [Norme strumenti PoC], [Normare strumenti PoC, repository `speccheck` e regole di codifica (`#150`, `#151`)], [AM], [Chiusa],
     [\#146], [Verbale esterno 2026-11-17], [Redigere e verificare il verbale dell'incontro di avvio con Zucchetti], [AN], [Chiusa],
-    [\#152], [Dati gruppo C9], [Aggiornare `dati/gruppo.toml` per capitolato C9 e costo aggiudicato], [AM], [Chiusa],
+    [\#152], [Dati gruppo C9], [Aggiornare `dati/gruppo.toml` per capitolato C9 e costo aggiudicato], [VE], [Chiusa],
     [\#154], [Copertine documenti], [Aggiornare le copertine dei documenti al nuovo capitolato], [AM], [In corso],
     [\#157], [Prove PoC su TypeScript], [Impostare le prove del PoC sul codice target TypeScript (VE-2026-11-26.3)], [PO], [In corso],
     [\#158], [Formalismi esplorativi], [Valutare Use Case Maps e Robustness Diagram per flussi multi-attore (VE-2026-11-26.5)], [AN], [In corso],
@@ -252,7 +252,12 @@ Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventi
   caption: [Confronto tra preventivo e ore registrate in `dati/ore.csv` nello sprint 2 (al 2026-11-29)],
 )
 
-Lo scostamento temporaneo (-6,0 ore e -87,50\u{a0}€ rispetto alle 42 ore previste) dipende dalle ultime ore di verifica e chiusura della giornata del 2026-11-30. Il dettaglio definitivo entrerà nel consuntivo di chiusura dello sprint 2 insieme all'avvio dello sprint 3 dal 2026-12-01 (84 ore preventivate, Responsabile Alessandro Paduret, chiusura delle scelte `#141`, prototipo PoC `#142`/`#157` e Analisi dei Requisiti `#161` in vista della candidatura RTB del 2026-12-11).
+#let delta-ore-s2 = ore-consuntive-s2 - 42.0
+#let delta-costo-s2 = costo-consuntivo-s2 - 870.0
+#let segno-ore-s2 = if delta-ore-s2 < 0 { "-" + fmt-ore(-delta-ore-s2) } else { "+" + fmt-ore(delta-ore-s2) }
+#let segno-costo-s2 = if delta-costo-s2 < 0 { "-" + euro(-delta-costo-s2) } else { "+" + euro(delta-costo-s2) }
+
+Lo scostamento temporaneo (#segno-ore-s2 ore e #segno-costo-s2 rispetto alle 42 ore previste) dipende dalle ultime ore di verifica e chiusura della giornata del 2026-11-30. Il dettaglio definitivo entrerà nel consuntivo di chiusura dello sprint 2 insieme all'avvio dello sprint 3 dal 2026-12-01 (84 ore preventivate, Responsabile Alessandro Paduret, chiusura delle scelte `#141`, prototipo PoC `#142`/`#157` e Analisi dei Requisiti `#161` in vista della candidatura RTB del 2026-12-11).
 
 == Prospetto temporale degli sprint
 
@@ -262,7 +267,7 @@ La pianificazione dal 2026-11-03 alla consegna finale del 2027-03-19 si articola
   table(
     columns: (auto, 1.3fr, 2.8fr, auto),
     table.header([Sprint], [Periodo], [Obiettivi principali e deliverable attesi], [Ore prev.]),
-    [Sprint 1], [2026-11-03 -- 2026-11-16], [Attività preliminari su C8 (0 ore in `dati/ore.csv`; 43 ore interne isolate a costo zero) e passaggio a C9], [0 ore],
+    [Sprint 1], [2026-11-03 -- 2026-11-16], [Attività preliminari su C8 (0 ore in `dati/ore.csv`, isolate a costo zero) e passaggio a C9], [0 ore],
     [Sprint 2], [2026-11-17 -- 2026-11-30], [Ripartenza su C9 (settimana al 2026-11-23 esclusa), incontri Zucchetti, Dichiarazione impegni v2.0.0 e avvio PoC (#fmt-ore(ore-consuntive-s2) ore al 2026-11-29)], [42 ore],
     [Sprint 3], [2026-12-01 -- 2026-12-14], [Chiusura scelta diagrammi (`#141`), completamento Analisi dei Requisiti e PoC, incontro pre-RTB e candidatura RTB (2026-12-11)], [84 ore],
     [Sprint 4], [2026-12-15 -- 2026-12-28], [Semaforo Cardin RTB (2026-12-21), correzioni documentali e attività autonome], [72 ore],
@@ -327,4 +332,4 @@ Come deliberato nel verbale interno 2026-11-13 (VI-2026-11-13.2) e confermato ne
 - raccolta dei quesiti tecnici e di dominio per l'incontro con Halue S.r.l. SB;
 - definizione del perimetro preliminare del Proof of Concept.
 
-Sul repository della documentazione `dati/ore.csv` registra *#righe-ore-c8.len() righe* per C8 e parte dal 2026-11-24. Le 43 ore (1.020,00\u{a0}€ figurativi) rilevate nel tracciamento interno dello sprint 1 restano fuori dal computo economico di SpecCheck, così come le attività di ripartenza su C9 svolte tra il 2026-11-16 e il 2026-11-23. Il budget contrattuale per C9 resta quindi fermo a #ore-totali ore e #euro(costo-totale), senza alcun addebito al committente per il periodo precedente al 2026-11-24.
+Sul repository della documentazione `dati/ore.csv` registra *#righe-ore-c8.len() righe* per C8 e parte dal 2026-11-24. Le attività svolte su C8 nello sprint 1 (`#120`--`#123`) e la settimana di ripartenza su C9 (2026-11-16 -- 2026-11-23) restano fuori dal computo economico di SpecCheck, senza alcun addebito al committente per il periodo precedente al 2026-11-24. Il budget contrattuale per C9 resta quindi fermo a #ore-totali ore e #euro(costo-totale).
