@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="213" viewBox="0 0 700 213" font-family="New Computer Modern, serif" font-size="13">
+<rect width="700" height="213" fill="#fff"/>
+<rect x="99.0" y="8.0" width="502.0" height="197.0" fill="none" stroke="#000" stroke-width="1"/>
+<text x="109.0" y="27.0" font-weight="bold">SpecCheck</text>
+<line x1="63.0" y1="141.0" x2="121.0" y2="141.0" stroke="#000" stroke-width="1"/>
+<line x1="285.0" y1="141.0" x2="637.0" y2="141.0" stroke="#000" stroke-width="1"/>
+<line x1="280.1" y1="126.6" x2="415.0" y2="76.5" stroke="#000" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M 408.0 83.6 L 415.0 76.5 L 405.0 75.7" fill="none" stroke="#000" stroke-width="1"/>
+<ellipse cx="203.0" cy="141.0" rx="82.0" ry="42.0" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="203.0" y="122.5" text-anchor="middle" font-size="12" font-weight="bold">UC5</text>
+<text x="203.0" y="137.5" text-anchor="middle">Preparazione della</text>
+<text x="203.0" y="152.5" text-anchor="middle">pre-proposta di un</text>
+<text x="203.0" y="167.5" text-anchor="middle">change</text>
+<ellipse cx="497.0" cy="76.5" rx="82.0" ry="34.5" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="497.0" y="65.5" text-anchor="middle" font-size="12" font-weight="bold">UC4.1</text>
+<text x="497.0" y="80.5" text-anchor="middle">Lettura degli</text>
+<text x="497.0" y="95.5" text-anchor="middle">ingressi</text>
+<rect x="328.5" y="90.7" width="53.4" height="15.0" fill="#fff"/>
+<text x="355.2" y="102.2" text-anchor="middle" font-size="11.5" font-style="italic">«include»</text>
+<g stroke="#000" stroke-width="1.2" fill="none">
+<circle cx="47.0" cy="117.0" r="7"/>
+<line x1="47.0" y1="124.0" x2="47.0" y2="147.0"/>
+<line x1="34.0" y1="132.0" x2="60.0" y2="132.0"/>
+<line x1="47.0" y1="147.0" x2="36.0" y2="164.0"/>
+<line x1="47.0" y1="147.0" x2="58.0" y2="164.0"/>
+</g>
+<text x="47.0" y="179.0" text-anchor="middle">Sviluppatore</text>
+<g stroke="#000" stroke-width="1.2" fill="none">
+<circle cx="653.0" cy="117.0" r="7"/>
+<line x1="653.0" y1="124.0" x2="653.0" y2="147.0"/>
+<line x1="640.0" y1="132.0" x2="666.0" y2="132.0"/>
+<line x1="653.0" y1="147.0" x2="642.0" y2="164.0"/>
+<line x1="653.0" y1="147.0" x2="664.0" y2="164.0"/>
+</g>
+<text x="653.0" y="179.0" text-anchor="middle">Modello</text>
+<text x="653.0" y="194.0" text-anchor="middle">linguistico</text>
+</svg>
