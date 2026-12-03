@@ -1,5 +1,6 @@
 versione,data,autore,verificatore,descrizione
-0.7.0,2026-12-02,Oussama Mahdi,Patrizio Eleuteri,Normazione dell'analisi dei requisiti e aggiunta di draw.io agli strumenti (VI-2026-12-01.10)
+0.8.0,2026-12-03,Oussama Mahdi,Patrizio Eleuteri,Normazione dell'analisi dei requisiti e aggiunta di draw.io agli strumenti (VI-2026-12-01.10)
+0.7.0,2026-12-02,Matteo Bellato,Patrizio Eleuteri,Norma della progettazione con decisioni di progettazione e lista di controllo (VI-2026-12-01.11)
 0.6.1,2026-11-23,Alessandro Paduret,Davide Baraldo,Controllo dell'ambiente del prodotto affidato a npm e al workflow Verifica e licenza MIT
 0.6.0,2026-11-23,Alessandro Paduret,Davide Baraldo,Strumenti del PoC e repository del prodotto con le regole di codifica (VE-2026-11-17.8)
 0.5.0,2026-11-15,Matteo Bellato,David Sirbu,Procedura di miglioramento continuo dei processi (VI-2026-11-02.4)
