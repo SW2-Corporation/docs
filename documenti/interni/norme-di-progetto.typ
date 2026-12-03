@@ -31,9 +31,9 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-web("Capitolato C9: SpecCheck – Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
 - #rif-doc("Verbale interno 2026-10-16", "1.0.0"), con le decisioni sul modo di lavorare del gruppo.
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
-- #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.6, VE-2026-11-17.8).
+- #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni di normare l'analisi dei requisiti e la progettazione (VI-2026-12-01.10, VI-2026-12-01.11).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -170,7 +170,7 @@ Regole:
 - Una decisione può coprire più tecnologie legate tra loro. L'architettura del PoC sta invece in una sola decisione, che cita il perimetro dell'Analisi dei Requisiti e contiene solo i componenti che servono ai suoi casi d'uso.
 
 Notazione dei diagrammi:
-- Strumento: Mermaid, nei blocchi `mermaid` della decisione, perché GitHub lo mostra nei file Markdown e i diagrammi restano testo, confrontabile nelle pull request. È uno strumento della documentazione: il formato dei diagrammi che SpecCheck legge si sceglie con una decisione propria.
+- Strumento: Mermaid, nei blocchi `mermaid` della decisione, perché GitHub lo mostra nei file Markdown e i diagrammi restano testo, confrontabile nelle pull request. È uno strumento della documentazione: il formato dei diagrammi che SpecCheck legge si sceglie con una decisione propria. Per i casi d'uso letti da SpecCheck il formato è Mermaid, in file Markdown scritti secondo `modello-casi-d-uso/modello.md` del repository del prodotto (VE-2026-11-17.3, VI-2026-12-01.14).
 - Tipi: i diagrammi seguono UML 2.5.1. Nel periodo della RTB se ne usano due: il diagramma dei componenti per la struttura, scritto come diagramma delle classi di Mermaid, e il diagramma di sequenza per le interazioni.
 - Struttura: ogni componente del PoC è una classe `<<component>>` senza attributi né operazioni. OpenCode, la CLI di OpenSpec e i modelli LLM sono classi `<<interface>>` con le sole operazioni che il PoC usa. Le relazioni sono solo dipendenze «use» e realizzazioni. Il `namespace` di Mermaid non si usa.
 - Sequenza: lo scenario principale di un caso d'uso del perimetro, tra attori, componenti e sistemi esterni. Un messaggio sincrono si scrive `->>`, la risposta `-->>`, un messaggio asincrono `-)`.
@@ -199,15 +199,26 @@ Strumenti: repository del prodotto, Mermaid, mermaid-cli. Metriche: MPC-02, MPC-
 Quando: a ogni modifica del codice nel repository del prodotto. Ingressi: la issue con i criteri di accettazione. Uscite: codice e test integrati su `main`.
 
 Regole:
+- Le regole su linguaggio di programmazione, tipi, import e test valgono per il codice del prodotto: `src/`, `test/` e `.opencode/plugins/speccheck/`. Gli script della prova dei formati, in `modello-casi-d-uso/prova-formati/`, non fanno parte del prodotto e non seguono queste regole: il file `README.md` della prova ne spiega l'uso e riporta il comando che li esegue.
 - Il codice è in TypeScript. Il controllo dei tipi usa la modalità `strict` del file `tsconfig.json` del repository.
 - Il codice usa solo sintassi che Node.js toglie senza trasformarla (`erasableSyntaxOnly`): niente `enum`, `namespace` né proprietà dichiarate nei parametri dei costruttori.
 - Gli import locali riportano l'estensione `.ts`, per esempio `import { descriviStato } from "./stato.ts"`.
 - Nomi, commenti e messaggi sono in italiano. Restano in inglese i nomi imposti dalle interfacce di OpenCode e di OpenSpec.
 - Solo il punto d'ingresso del plugin e gli adattatori verso l'esterno usano l'interfaccia dei plugin di OpenCode. Il resto del codice non dipende da OpenCode.
 - La logica si prova con test automatici che non richiedono OpenCode né un LLM. I test stanno in `test/`, in file con il suffisso `.test.ts`, e usano il modulo `node:test` di Node.js.
+- I casi d'uso dei progetti di prova di `esempi/` seguono il formato dei casi d'uso letti da SpecCheck, fissato nella norma della progettazione.
 - L'architettura del prodotto e le motivazioni delle tecnologie seguono la norma della progettazione. Queste regole non le fissano.
 - Il repository non contiene segreti. Chiavi, password e token stanno nelle variabili d'ambiente o nella configurazione locale di OpenCode.
-- Ogni dipendenza ha la versione esatta in `package.json` e in `package-lock.json`. Una dipendenza nuova entra solo dopo che la tabella degli strumenti di queste norme la riporta.
+- Ogni dipendenza ha la versione esatta in `package.json` e in `package-lock.json`. Una dipendenza nuova entra solo dopo che la tabella degli strumenti di queste norme la riporta. La regola vale anche per il `package.json` di `modello-casi-d-uso/`.
+
+Modelli LLM (VE-2026-11-17.5, VI-2026-12-01.14):
+- Per lo sviluppo e le prove del PoC si usano i modelli gratuiti di OpenCode, modelli open-weight eseguiti in locale e, con la procedura che segue, i modelli sulle macchine di Zucchetti.
+- Il modello che usa il PoC lo sceglie una decisione di progettazione, tra quelli ammessi per lo sviluppo e le prove.
+
+Accesso ai modelli di Zucchetti:
++ Chi ha bisogno di un modello che i membri non possono eseguire apre una issue con il modello, l'uso previsto e la prova o la decisione che lo richiede, e la assegna al Responsabile.
++ Il Responsabile chiede l'accesso a Zucchetti dalla casella del gruppo e riporta nella issue la richiesta e la risposta.
++ Se Zucchetti concede l'accesso, il modello si usa per lo sviluppo e le prove come gli altri modelli ammessi.
 
 Procedura:
 + Il Programmatore apre nel repository del prodotto il branch della issue.
@@ -215,7 +226,7 @@ Procedura:
 + Il Programmatore esegue in locale `npm run verifica`, cioè controllo dei tipi e test, e corregge ogni errore.
 + Il Programmatore apre la pull request secondo la procedura della gestione della configurazione.
 
-Strumenti: Node.js, npm, TypeScript, OpenCode, CLI di OpenSpec, repository del prodotto. Metriche: MPC-02, MPC-05.
+Strumenti: Node.js, npm, TypeScript con `@types/node`, OpenCode, CLI di OpenSpec, modelli LLM ammessi, repository del prodotto, issue, casella email del gruppo. Metriche: MPC-02, MPC-05.
 
 = Processi di supporto
 
@@ -332,9 +343,10 @@ La struttura del repository del prodotto è fissa:
 - `test/`: i test automatici;
 - `.opencode/plugins/speccheck/`: il punto d'ingresso da cui OpenCode carica il plugin;
 - `esempi/`: i progetti di prova, con casi d'uso e modifiche proposte di OpenSpec con discrepanze note (VE-2026-11-17.7);
+- `modello-casi-d-uso/`: il modello di scrittura dei casi d'uso letti da SpecCheck (`modello.md`), lo scheletro da copiare (`scheletro.md`), un caso d'uso d'esempio in `esempio/` e, in `prova-formati/`, la prova che motiva la scelta del formato dei diagrammi, con sorgenti, script e risposte degli LLM;
 - `.github/`: workflow e modelli di issue e pull request;
 - `decisioni/`: le decisioni di progettazione, una per file;
-- `package.json`, `package-lock.json` e `.npmrc`: le dipendenze, con le versioni esatte, e la versione di Node.js;
+- `package.json`, `package-lock.json` e `.npmrc`: le dipendenze del prodotto, con le versioni esatte, e la versione di Node.js. La cartella `modello-casi-d-uso/` ha un `package.json` e un `package-lock.json` propri, con le sole dipendenze della prova dei formati;
 - `README.md`: installazione e avvio dell'ambiente, esecuzione dei test e delle skill;
 - `LICENSE`: il testo della licenza MIT.
 
@@ -406,7 +418,7 @@ Il verificatore controlla una decisione di progettazione con questa lista, che r
 + La scelta non contraddice requisiti, decisioni dei verbali o altre decisioni accettate.
 + Le alternative seguono le regole della norma: per una scelta non imposta, almeno due opzioni in tabella con gli stessi criteri, presi da requisiti o vincoli di progetto; per una imposta, le opzioni che il vincolo esclude.
 + Le conseguenze riportano i vincoli sull'architettura, i limiti e i rischi.
-+ Per una scelta di tecnologia, la decisione riporta la versione provata. Le fonti riportano la prova nel PoC, con il link e il comando che la ripete.
++ Per una scelta di tecnologia, la decisione riporta la versione provata. Le fonti riportano la prova nel PoC, con il link, il comando che la ripete e la versione degli strumenti usati solo nella prova.
 + La decisione sull'architettura del PoC cita il perimetro dell'Analisi dei Requisiti, e ogni componente serve ad almeno uno dei suoi casi d'uso.
 + I diagrammi passano il controllo con mermaid-cli e nelle immagini rispettano la notazione.
 
@@ -546,12 +558,13 @@ Strumenti: Telegram, issue.
 
     [Node.js], [Ambiente di esecuzione di test, controlli e CLI; esegue TypeScript senza compilarlo], [26 LTS],
     [npm], [Installazione delle dipendenze con le versioni esatte di `package-lock.json`], [quella di Node.js 26],
+    [`@types/node`], [Tipi di Node.js per il controllo dei tipi di `tsc`], [26.6.6],
     [Mermaid],
-    [Diagrammi delle decisioni di progettazione, nei blocchi `mermaid` dei file Markdown: documentazione, non il prodotto; pacchetto npm `mermaid`, eseguito da mermaid-cli. GitHub li mostra con una sua versione],
+    [Diagrammi delle decisioni di progettazione, nei blocchi `mermaid` dei file Markdown, e diagrammi dei casi d'uso del modello in `modello-casi-d-uso/`; pacchetto npm `mermaid`, eseguito da mermaid-cli e fissato in `modello-casi-d-uso/package.json`. GitHub mostra i diagrammi con una sua versione],
     [12.3.0],
 
     [mermaid-cli],
-    [Controllo dei diagrammi Mermaid delle decisioni di progettazione con il comando `mmdc`, eseguito con `npx` senza installarlo nel repository del prodotto; pacchetto npm `@mermaid-js/mermaid-cli`],
+    [Controllo dei diagrammi Mermaid delle decisioni di progettazione con il comando `mmdc`, eseguito con `npx`. Nel repository del prodotto è una dipendenza della sola cartella `modello-casi-d-uso/`, fissata nel suo `package.json`, non della radice. Al primo avvio scarica un browser senza interfaccia; pacchetto npm `@mermaid-js/mermaid-cli`],
     [12.2.0],
 
     [Discord], [Riunioni], [--],
@@ -563,9 +576,9 @@ Strumenti: Telegram, issue.
 
 Ogni membro installa Git, Typst e Python, clona il repository della documentazione e imposta nome e cognome nella configurazione git del clone. Il file `README.md` del repository spiega i comandi: `make` compila i documenti, `make verifica` esegue i controlli, `make test` esegue i test, `make sito` genera il sito in locale.
 
-Per il repository del prodotto ogni membro installa anche Node.js 26. Il file `.npmrc` del repository contiene `engine-strict=true`, così npm non installa le dipendenze con una versione di Node.js diversa. Nel clone il membro esegue `npm ci`, che installa OpenCode, la CLI di OpenSpec e TypeScript nelle versioni della tabella. Avvia OpenCode dal clone con `npm run opencode`, che usa la versione fissata e non un'eventuale installazione globale. Il file `README.md` del repository del prodotto spiega i comandi.
+Per il repository del prodotto ogni membro installa anche Node.js 26. Il file `.npmrc` del repository contiene `engine-strict=true`, così npm non installa le dipendenze con una versione di Node.js diversa. Nel clone il membro esegue `npm ci`, che installa OpenCode, la CLI di OpenSpec, TypeScript e `@types/node` nelle versioni della tabella. Avvia OpenCode dal clone con `npm run opencode`, che usa la versione fissata e non un'eventuale installazione globale. Il file `README.md` del repository del prodotto spiega i comandi.
 
-Chi introduce uno strumento nuovo scrive prima la norma che ne regola l'uso in questo documento.
+Chi introduce uno strumento nuovo scrive prima la norma che ne regola l'uso in questo documento. Uno strumento usato solo in una prova, che il repository non installa, non entra nella tabella: lo riportano, con la versione, il resoconto della prova e le fonti della decisione di progettazione che la cita.
 
 == Miglioramento
 
