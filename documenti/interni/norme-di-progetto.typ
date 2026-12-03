@@ -31,9 +31,9 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-web("Capitolato C9: SpecCheck – Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
 - #rif-doc("Verbale interno 2026-10-16", "1.0.0"), con le decisioni sul modo di lavorare del gruppo.
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
-- #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode e sull'avvio dello sviluppo (VE-2026-11-17.2, VE-2026-11-17.8).
+- #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con la decisione di normare la progettazione (VI-2026-12-01.11).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni di normare l'analisi dei requisiti e la progettazione (VI-2026-12-01.10, VI-2026-12-01.11).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -102,12 +102,51 @@ Strumenti: repository della documentazione, sito, casella email del gruppo. Metr
 === Scopo e aspettative
 Il processo di sviluppo produce il software del capitolato: prima il #g("PoC"), poi l'MVP. Dal 2026-11-17 il gruppo sviluppa il PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8). Il gruppo si aspetta tecnologie motivate e dimostrate dal PoC, e codice tipizzato, provato da test automatici e integrato su `main` solo dopo una verifica indipendente.
 
-Il gruppo norma ogni attività prima di avviarla. Le norme di analisi dei requisiti entrano in questo documento prima dello sprint che le prevede.
+Il gruppo norma ogni attività prima di avviarla.
+
+=== Analisi dei requisiti
+Quando: prima della #g("RTB") e poi prima della #g("PB"), nei periodi di `dati/pianificazione.toml`. Ingressi: il capitolato e la sua presentazione, i verbali degli incontri con il proponente, gli esiti delle prove del PoC. Uscite: l'Analisi dei Requisiti, con casi d'uso, requisiti e tracciamento.
+
+L'Analisi dei Requisiti è un documento tecnico esterno con registro. Dopo l'introduzione (che può includere l'evoluzione del documento) ha queste sezioni, in quest'ordine:
+- descrizione generale: obiettivi e funzioni del prodotto, utenti, piattaforma di esecuzione, vincoli generali, fonti del capitolato con i loro codici, decisioni con il proponente, perimetro delle consegne, assunzioni da confermare con il proponente e ciò che resta fuori ambito;
+- attori;
+- casi d'uso, preceduti dalle relative convenzioni e raggruppati per area;
+- requisiti, preceduti dalle relative convenzioni e divisi per tipo, con eventuali formati aggiuntivi e un riepilogo per tipo e priorità;
+- specifiche in OpenSpec (quando il prodotto si integra con OpenSpec): struttura e flusso, forma di un requisito, capacità, change e consegne;
+- tracciamento.
+
+Regole dei casi d'uso:
+- Un caso d'uso segue la notazione UML 2 e descrive gli scenari in cui un attore raggiunge un obiettivo. Ha il codice UCn, con n progressivo. Un sottocaso, legato al caso base da un'inclusione, un'estensione o una generalizzazione, ha il codice UCn.m. Un codice non si riusa e non si rinumera.
+- Ogni caso d'uso ha una scheda con queste righe, in quest'ordine: priorità, attore o attori primari, attori secondari, precondizioni, postcondizioni, evento scatenante, scenario principale, scenari alternativi, note, relazioni, diagramma e requisiti che ne derivano. Le righe attori secondari, scenari alternativi, note e relazioni si omettono quando non hanno contenuto. La riga diagramma segue le regole dei diagrammi.
+- I passi dello scenario principale sono numerati. Uno scenario alternativo prende il numero del passo da cui parte e una lettera, per esempio 3a, e riporta solo i passi che cambiano. L'asterisco indica uno scenario che può partire da qualunque passo.
+- La priorità di un caso d'uso è la più alta tra quelle dei requisiti che ne derivano. Un caso incluso non ha un attore primario proprio (lo esegue il caso base); un'estensione o una specializzazione che non interagisce con un attore primario eredita gli attori primari dei casi base e li riporta nella riga Attori primari. Gli attori secondari di un caso d'uso comprendono quelli dei casi che include.
+
+Regole dei diagrammi:
+- Ogni area ha un diagramma con i suoi casi d'uso di primo livello. Un caso di primo livello con inclusioni ha un diagramma che le mostra, dopo la sua scheda, e la riga diagramma della scheda lo richiama. La scheda di un sottocaso rimanda al diagramma del suo caso di primo livello. Un caso di primo livello senza inclusioni compare solo nel diagramma della sua area, e la sua scheda non ha la riga diagramma.
+- Un attore primario è collegato solo ai casi d'uso che avvia. Un attore secondario è collegato al caso d'uso in cui il sistema lo interpella oppure, se il diagramma non mostra quel caso, al caso che lo include.
+- La freccia «extend» non riporta né il punto di estensione né la condizione, che stanno nelle relazioni della scheda.
+- I diagrammi si disegnano con draw.io (salvandone il sorgente `.drawio` ed esportando il diagramma in formato `.svg` incluso dal sorgente Typst nella cartella dedicata accanto al documento), oppure direttamente in Typst nel sorgente del documento. Ogni strumento o pacchetto Typst usato per i diagrammi entra prima nella tabella degli strumenti, con la sua versione.
+
+Regole dei requisiti:
+- Il codice di un requisito è la lettera R, la lettera del tipo, un trattino e un numero progressivo per tipo, per esempio RF-12. I tipi sono F funzionale, Q di qualità, P prestazionale e V di vincolo. I requisiti di vincolo si dividono in vincoli di prodotto e vincoli di progetto. Un codice non si riusa e non si rinumera, e non contiene la priorità.
+- Le priorità sono tre, con la loro sigla. Obbligatorio (O): il capitolato o una decisione presa con il proponente lo chiede come obbligatorio, oppure senza di esso un altro requisito obbligatorio non funziona o non si può verificare. Desiderabile (D): porta un valore aggiunto riconoscibile ed è negoziabile in base all'avanzamento. Opzionale (Z): non è atteso e dà valore in più al prodotto.
+- Ogni requisito esprime un solo comportamento o una sola proprietà, ha un nome breve e un criterio di verifica osservabile (nella forma «quando…, …») ed è accertato con uno dei quattro metodi ISO/IEC/IEEE 29148: test, dimostrazione, ispezione o analisi.
+- Ogni requisito ha almeno una fonte: una fonte del capitolato con il suo codice, una diapositiva della presentazione, una decisione di un verbale, un'assunzione, un caso d'uso oppure una scelta interna motivata. Un requisito obbligatorio ha almeno una fonte nel capitolato o in una decisione presa con il proponente.
+
+Il tracciamento ha due tabelle principali, ricavate dalle fonti dei requisiti: dalle fonti ai requisiti e dai casi d'uso ai requisiti, e può aggiungere il riepilogo dai requisiti alle consegne. Ogni fonte del capitolato ha almeno un requisito, ogni assunzione è citata da almeno un requisito e ogni caso d'uso è fonte di almeno un requisito.
+
+Procedura:
++ L'Analista apre la issue e il branch `documento/analisi-requisiti` (o `documento/analisi-requisiti-argomento` per modifiche mirate).
++ L'Analista scrive casi d'uso e requisiti con queste regole. Un'assunzione resta tale finché il proponente non la conferma in un verbale esterno: da allora la decisione del verbale la sostituisce come fonte dei requisiti collegati. Se il proponente la smentisce, l'Analista corregge i requisiti che la citano.
++ L'Analista prepara le domande aperte per il proponente. Il Responsabile le invia dalla casella del gruppo, oppure il gruppo le pone all'incontro che precede la chiusura dell'Analisi dei Requisiti (VE-2026-11-17.6).
++ L'Analista segue la procedura per scrivere un documento con registro. Il verificatore controlla anche le fonti di ogni requisito e la completezza delle tabelle del tracciamento.
+
+Strumenti: Typst con il modello del gruppo, draw.io, repository della documentazione. Metriche: MPC-03.
 
 === Progettazione
 Quando: prima del codice che introduce o cambia una tecnologia, una libreria, un modello #g("LLM"), un componente, un'interfaccia tra componenti o verso l'esterno, oppure un formato di file che SpecCheck legge o scrive. Non la richiedono le modifiche interne a un componente né le prove di una scelta. Ingressi: i requisiti e il perimetro del PoC dell'Analisi dei Requisiti, le decisioni dei verbali, le prove del PoC. Uscite: le decisioni di progettazione verificate, nel repository del prodotto.
 
-Per il regolamento il PoC è una baseline tecnologica e non architetturale: la sua architettura non vincola quella dell'MVP. Nel periodo della #g("RTB") la progettazione motiva prima ogni tecnologia, framework, libreria e modello LLM del PoC, poi descrive l'architettura del PoC, limitata a come le tecnologie lavorano insieme.
+Per il regolamento il PoC è una baseline tecnologica e non architetturale: la sua architettura non vincola quella dell'MVP. Nel periodo della RTB la progettazione motiva prima ogni tecnologia, framework, libreria e modello LLM del PoC, poi descrive l'architettura del PoC, limitata a come le tecnologie lavorano insieme.
 
 Ogni decisione di progettazione è un file `decisioni/nn-titolo.md` del repository del prodotto, dove nn è un numero progressivo di due cifre che non si riusa. Segue il formato #g("Architecture Decision Record") (ADR) di M. Nygard, con in più le alternative e le fonti. Qui «decisione» indica una decisione di progettazione; quelle prese in riunione sono le decisioni dei verbali.
 
@@ -489,6 +528,7 @@ Strumenti: Telegram, issue.
     [GitHub Actions], [Workflow `Verifica` e `Pubblicazione`: controlli, test, compilazione e sito], [--],
     [GitHub Pages], [Sito della documentazione, con il cruscotto], [--],
     [Typst], [Compilazione dei documenti con il modello del gruppo], [0.15.1],
+    [draw.io], [Disegno dei diagrammi dei casi d'uso via `app.diagrams.net` (sorgenti `.drawio` ed esportazione `.svg` inclusa nei documenti Typst)], [--],
     [Python], [Controlli automatici, test e generazione del sito, senza librerie esterne], [3.11 o successiva],
     [Git], [Controllo di versione, con l'identità del membro], [--],
     [OpenCode], [Agente di harness che carica il plugin di SpecCheck; pacchetto npm `@opencode/cli`], [2.3.2],
