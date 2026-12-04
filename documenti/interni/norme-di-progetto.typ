@@ -322,9 +322,12 @@ Strumenti: repository della documentazione, controlli automatici, modello del di
 La gestione della configurazione conserva la storia di ogni prodotto del gruppo e ne controlla le modifiche. Il gruppo si aspetta che ogni modifica sia tracciata da una issue, passi da una pull request verificata e che il sito mostri solo versioni approvate.
 
 === Repository
-Il gruppo lavora nell'organizzazione GitHub SW2-Corporation, con due repository pubblici:
+Il gruppo lavora nell'organizzazione GitHub SW2-Corporation, con due repository pubblici e uno privato:
 - `docs`, il repository della documentazione: dati del gruppo, modello Typst, documenti, verbali, strumenti di controllo e workflow;
-- `speccheck`, il repository del prodotto: il codice di SpecCheck, a partire dal PoC.
+- `speccheck`, il repository del prodotto: il codice di SpecCheck, a partire dal PoC;
+- `lavoro`, il repository privato, accessibile a tutti i membri, che contiene esempi, dati di prova, bozze, appunti e l'elenco delle proposte per la retrospettiva.
+
+Il repository privato non contiene segreti né corrispondenza, che resta nella casella del gruppo. Il materiale di lavoro sta in `lavoro`; le issue servono solo a tracciare le attività.
 
 Il codice del repository del prodotto è distribuito con la licenza open source MIT, riportata nel file `LICENSE`.
 
@@ -604,13 +607,15 @@ Un ciclo parte da una di queste fonti:
 - un problema segnalato da un membro durante il lavoro, come una norma ambigua o una procedura che blocca il lavoro;
 - un problema che si ripete nei prodotti, per esempio lo stesso errore trovato in più verifiche, quando la causa sta in un processo.
 
+Chi propone un miglioramento lo scrive su Telegram e lo aggiunge all'elenco delle proposte nel repository `lavoro`.
+
 Un rilievo sul modo di lavorare riceve una risposta nel verbale della riunione successiva. Il gruppo lo recepisce con un ciclo oppure lo respinge con una motivazione.
 
 === Valutazione dei processi
 Quando: nella retrospettiva, cioè nella prima riunione di ogni sprint, sullo sprint appena concluso. Ingressi: il cruscotto, le metriche di processo, le proposte ricevute e i cicli con la verifica in scadenza. Uscite: il punto di retrospettiva del verbale, con decisioni e azioni.
 
 Procedura:
-+ Il Responsabile mette la retrospettiva al primo punto dell'ordine del giorno. Vi elenca le proposte ricevute e i cicli da verificare.
++ Il Responsabile mette la retrospettiva al primo punto dell'ordine del giorno. Vi elenca le proposte presenti nell'elenco nel repository `lavoro` e i cicli da verificare.
 + Il Responsabile dello sprint concluso presenta il cruscotto e le metriche di processo fuori soglia.
 + Ogni membro dice cosa ha funzionato e cosa no nel modo di lavorare, e perché.
 + Il gruppo verifica i cicli in scadenza, con la procedura del ciclo di miglioramento.
