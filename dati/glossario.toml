@@ -6,8 +6,8 @@
 
 # Versione e data dell'ultima modifica, come nei verbali: il glossario nasce alla 1.0.0 e ogni
 # modifica verificata fa crescere Y se aggiunge, toglie o cambia una voce, Z negli altri casi.
-versione = "1.1.0"
-aggiornato = 2026-11-27
+versione = "1.2.0"
+aggiornato = 2026-12-01
 
 [[voce]]
 termine = "Definition of Done"
@@ -43,3 +43,199 @@ sinonimi = ["ADR"]
 termine = "Large Language Model"
 definizione = "Modello di intelligenza artificiale addestrato su grandi quantità di testo, in grado di interpretare e generare linguaggio naturale. Le sue risposte sono probabilistiche: la stessa richiesta può dare risultati diversi."
 sinonimi = ["LLM"]
+
+[[voce]]
+termine = "OpenCode"
+definizione = "Agente di codifica a terminale estensibile tramite skill, comandi, tool e plugin, nel quale SpecCheck si installa e viene eseguito."
+
+[[voce]]
+termine = "OpenSpec"
+definizione = "Strumento per la gestione guidata delle specifiche software tramite specifiche principali per capacità e pacchetti di modifica (change)."
+
+[[voce]]
+termine = "agente di codifica"
+definizione = "Assistente basato su modello linguistico che legge e modifica i file di un progetto software tramite tool e comandi dell'utente."
+
+[[voce]]
+termine = "agente di OpenCode"
+definizione = "L'agente autonomo eseguito dentro OpenCode che attiva le skill e invoca i tool di SpecCheck durante il flusso di lavoro sul progetto verificato."
+
+[[voce]]
+termine = "ambito della verifica"
+definizione = "Sottoinsieme del progetto verificato selezionato per una verifica del tracciamento: l'intero progetto, un change, un singolo caso d'uso o un singolo requisito."
+
+[[voce]]
+termine = "avviso"
+definizione = "Segnalazione informativa non bloccante prodotta da SpecCheck, distinta dalle discrepanze (per esempio un requisito modificato da un change in corso o un ingresso facoltativo mancante)."
+
+[[voce]]
+termine = "capacità"
+definizione = "Area funzionale persistente di un progetto gestito con OpenSpec, descritta nella relativa specifica principale."
+
+[[voce]]
+termine = "cartella dei risultati"
+definizione = "Directory gestita da SpecCheck nel progetto verificato in cui vengono salvati pre-proposte registrate, cache dei giudizi e riepiloghi delle verifiche."
+
+[[voce]]
+termine = "casi d'uso da cercare"
+definizione = "Insieme dei casi d'uso associati a un change (letti dalla pre-proposta registrata oppure dalla sezione dei casi d'uso di proposal.md) di cui SpecCheck controlla la presenza nei documenti del change."
+
+[[voce]]
+termine = "caso d'uso"
+definizione = "Descrizione strutturata di un'interazione tra un attore e il sistema finalizzata a raggiungere un obiettivo osservabile."
+sinonimi = ["casi d'uso"]
+
+[[voce]]
+termine = "catalogo delle discrepanze attese"
+definizione = "Elenco documentato delle discrepanze intenzionali inserite nel progetto di prova, usato come riferimento per misurare copertura e accuratezza di SpecCheck."
+
+[[voce]]
+termine = "change"
+definizione = "Pacchetto di modifica di OpenSpec che raccoglie proposal.md, design.md, tasks.md ed eventuali specifiche delta relative a requisiti aggiunti, modificati o rimossi."
+
+[[voce]]
+termine = "collegamento dedotto"
+definizione = "Relazione tra casi d'uso, requisiti e codice proposta dal modello linguistico quando mancano collegamenti dichiarati; resta distinta negli esiti e nella dashboard."
+sinonimi = ["collegamenti dedotti"]
+
+[[voce]]
+termine = "collegamento dichiarato"
+definizione = "Riferimento esplicito presente negli ingressi del progetto verificato, come i casi d'uso citati da un requisito o i marcatori di tracciamento nel codice."
+sinonimi = ["collegamenti dichiarati"]
+
+[[voce]]
+termine = "comando"
+definizione = "Istruzione invocabile dall'utente in OpenCode (mediante file Markdown o plugin) per eseguire direttamente una funzione di SpecCheck."
+sinonimi = ["comandi"]
+
+[[voce]]
+termine = "configurazione della verifica"
+definizione = "File di configurazione nel progetto verificato che indica a SpecCheck i percorsi degli ingressi, il formato dei diagrammi, i limiti di esecuzione e le opzioni della verifica."
+
+[[voce]]
+termine = "consumo"
+definizione = "Misura delle risorse utilizzate nelle chiamate al modello linguistico (token o costo associato) registrata da SpecCheck per ciascuna operazione."
+
+[[voce]]
+termine = "controllo degli ingressi"
+definizione = "Analisi preliminare deterministica mostrata allo sviluppatore per segnalare ingressi mancanti, errori di lettura e discrepanze degli ingressi prima della verifica semantica."
+
+[[voce]]
+termine = "criterio di verifica"
+definizione = "Condizione osservabile e controllabile (espressa nella forma quando/allora) mediante cui viene accertato il soddisfacimento di un requisito."
+
+[[voce]]
+termine = "dashboard"
+definizione = "Vista testuale a caratteri presentata da SpecCheck in OpenCode per mostrare stato di avanzamento, esiti correnti, discrepanze ordinate per gravità e avvisi."
+
+[[voce]]
+termine = "diagramma dei casi d'uso"
+definizione = "Rappresentazione grafica o testuale (in Mermaid o PlantUML) degli attori, dei casi d'uso e delle relative relazioni di associazione, inclusione, estensione e generalizzazione."
+sinonimi = ["diagrammi dei casi d'uso"]
+
+[[voce]]
+termine = "discrepanza"
+definizione = "Mancata corrispondenza o incoerenza rilevata tra casi d'uso, specifiche dei requisiti e codice sorgente del progetto verificato."
+
+[[voce]]
+termine = "discrepanza degli ingressi"
+definizione = "Incoerenza strutturale individuata in modo deterministico durante la lettura degli ingressi, come identificativi duplicati o riferimenti a elementi inesistenti."
+sinonimi = ["discrepanze degli ingressi"]
+
+[[voce]]
+termine = "elemento delle specifiche"
+definizione = "Singolo requisito delle specifiche o documento di supporto di un change (proposal.md e design.md) esaminato insieme a un caso d'uso durante un giudizio."
+sinonimi = ["elementi delle specifiche"]
+
+[[voce]]
+termine = "errore di lettura"
+definizione = "Errore sintattico o strutturale nel caricamento di un file d'ingresso, segnalato con file e riga ed escluso dalla verifica successiva."
+sinonimi = ["errori di lettura"]
+
+[[voce]]
+termine = "esito"
+definizione = "Classificazione finita assegnata in modo deterministico a un caso d'uso, a un requisito o a un change in base ai giudizi raccolti e alle regole di aggregazione."
+
+[[voce]]
+termine = "esito corrente"
+definizione = "Esito più recente associato a un caso d'uso o a un requisito del progetto, aggiornato dalle verifiche di progetto o puntuali ma non dalle verifiche isolate di un change."
+
+[[voce]]
+termine = "evidenza"
+definizione = "Riferimento puntuale a file, sezioni o parti di codice riportato a supporto di un giudizio espresso sulla conformità."
+sinonimi = ["evidenze"]
+
+[[voce]]
+termine = "giudizio"
+definizione = "Valutazione strutturata prodotta dal modello linguistico e controllata nel formato da tool deterministici sulla rispondenza tra caso d'uso e specifiche o tra requisito e codice."
+
+[[voce]]
+termine = "gravità"
+definizione = "Livello di criticità associato a una discrepanza (alta o media) per ordinarla nella dashboard e determinare eventuali avvisi bloccanti su un change."
+
+[[voce]]
+termine = "ingresso mancante"
+definizione = "File o componente atteso dalla configurazione della verifica o dallo schema di OpenSpec che risulta assente nel progetto verificato."
+sinonimi = ["ingressi mancanti"]
+
+[[voce]]
+termine = "interpretazione dei casi d'uso"
+definizione = "Sintesi prodotta dal modello linguistico per i casi d'uso di una pre-proposta, comprendente attore primario, comportamento atteso ed eventuali ambiguità."
+
+[[voce]]
+termine = "lettura degli ingressi"
+definizione = "Acquisizione deterministica dei file di casi d'uso, specifiche OpenSpec, codice e test dal progetto verificato senza coinvolgere il modello linguistico."
+
+[[voce]]
+termine = "limite di consumo"
+definizione = "Soglia massima di consumo impostabile nella configurazione della verifica oltre la quale le richieste successive al modello si fermano."
+
+[[voce]]
+termine = "limite di dimensione"
+definizione = "Quantità massima configurabile di testo inviabile al modello linguistico in una singola operazione di giudizio, interpretazione o deduzione."
+
+[[voce]]
+termine = "marcatore di tracciamento"
+definizione = "Commento nel codice sorgente o nome di un caso di test contenente una parola chiave e l'identificativo del requisito implementato o provato."
+sinonimi = ["marcatori di tracciamento"]
+
+[[voce]]
+termine = "modello linguistico"
+definizione = "Modello generativo di linguaggio naturale utilizzato da OpenCode e SpecCheck per l'analisi semantica di testi e codice."
+sinonimi = ["modelli linguistici"]
+
+[[voce]]
+termine = "plugin"
+definizione = "Estensione TypeScript caricata da OpenCode che implementa tool deterministici, comandi e pannelli di interfaccia per SpecCheck."
+
+[[voce]]
+termine = "pre-proposta"
+definizione = "Documento generato da SpecCheck a monte di un change di OpenSpec con i casi d'uso coinvolti, i diagrammi e la loro interpretazione."
+
+[[voce]]
+termine = "progetto di prova"
+definizione = "Progetto fittizio predisposto dal gruppo con casi d'uso, specifiche e codice contenenti discrepanze note per valutare l'accuratezza di SpecCheck."
+
+[[voce]]
+termine = "progetto verificato"
+definizione = "Progetto software esterno su cui lo sviluppatore opera mediante OpenCode e di cui SpecCheck verifica il tracciamento."
+
+[[voce]]
+termine = "script di installazione"
+definizione = "Script automatico (bash o PowerShell) che installa le componenti di SpecCheck in OpenCode e configura le regole per OpenSpec."
+
+[[voce]]
+termine = "skill"
+definizione = "Pacchetto di istruzioni operative per OpenCode (file SKILL.md) caricato dall'agente per guidare l'esecuzione delle verifiche."
+
+[[voce]]
+termine = "tool"
+definizione = "Funzione deterministica dichiarata con schema JSON da un plugin di OpenCode e richiamabile dall'agente per leggere file, eseguire controlli e calcolare esiti."
+
+[[voce]]
+termine = "tracciamento"
+definizione = "Collegamento esplicito e verificabile che permette di seguire la corrispondenza tra casi d'uso, requisiti delle specifiche, codice sorgente e test."
+
+[[voce]]
+termine = "verifica del tracciamento"
+definizione = "Controllo eseguito da SpecCheck per accertare la coerenza e la copertura tra casi d'uso, specifiche dei requisiti e implementazione nel codice."
