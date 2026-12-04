@@ -934,15 +934,15 @@ modificato = [2]
 id = "RF-42"
 sezione = "verifica"
 nome = "Regola dell'esito di un caso d'uso"
-testo = "Il sistema calcola l'esito di ogni caso d'uso del progetto con la regola dell'assunzione A9: «non giudicato», «non coperto», «incoerente», «non determinabile», «parzialmente coperto» oppure «coperto»."
+testo = "Il sistema calcola l'esito di ogni caso d'uso del progetto applicando per precedenza (assunzione A9) lo stato tecnico «non giudicato» quando mancano giudizi o deduzioni necessari e, altrimenti, uno dei cinque esiti di verifica «non coperto», «incoerente», «non determinabile», «parzialmente coperto» o «coperto»."
 quando = "sette casi d'uso ricadono ciascuno in una regola diversa dell'assunzione A9"
 allora = "l'esito di ciascuno è quello della prima regola che vale per lui"
 priorita = "O"
-fonti = ["C9:CO-4", "C9:CO-5", "A9", "UC7", "UC9", "UC10"]
+fonti = ["C9:CO-4", "C9:CO-5", "VE-2026-11-26.2", "A9", "UC7", "UC9", "UC10"]
 capacita = "verifica-casi-requisiti"
 change = "poc-verifica-change"
 incremento = 1
-modificato = [2]
+modificato = [2, 5]
 
 [[req]]
 id = "RF-43"
@@ -2203,14 +2203,15 @@ modificato = [4]
 [[req]]
 id = "RF-115"
 sezione = "opzionali"
-nome = "Diagrammi in Mermaid"
-testo = "Il sistema legge i diagrammi dei casi d'uso anche scritti in Mermaid, con la sintassi dei diagrammi dei casi d'uso."
-quando = "lo stesso diagramma dei casi d'uso è scritto una volta in PlantUML e una volta in Mermaid"
+nome = "Secondo formato testuale per i diagrammi"
+testo = "Il sistema legge i diagrammi dei casi d'uso anche in un secondo formato testuale in Markdown oltre a Mermaid."
+quando = "lo stesso diagramma dei casi d'uso è scritto una volta in Mermaid e una volta in un secondo formato testuale"
 allora = "la lettura restituisce dalle due versioni gli stessi attori, casi d'uso e relazioni"
 priorita = "D"
 fonti = ["C9:CO-1", "PR:7", "A2", "UC4.1"]
 capacita = "lettura-casi-uso"
 incremento = 1
+modificato = [5]
 
 [[req]]
 id = "RF-116"
@@ -2285,6 +2286,18 @@ fonti = ["C9:OP-3", "A21", "UC4.1"]
 capacita = "lettura-casi-uso"
 incremento = 1
 modificato = [2]
+
+[[req]]
+id = "RF-171"
+sezione = "opzionali"
+nome = "Ingressi in inglese"
+testo = "Il sistema legge casi d'uso e dichiarazioni nelle specifiche dei requisiti anche in lingua inglese."
+quando = "le voci dei casi d'uso e le righe dichiarate nelle specifiche di OpenSpec (compresi i tipi `functional`, `quality`, `performance` e `constraint`) sono scritte in inglese"
+allora = "la lettura dà lo stesso risultato delle equivalenti in italiano"
+priorita = "D"
+fonti = ["C9:CO-2", "C9:CO-3", "VE-2026-11-26.1", "A27", "UC4.1"]
+capacita = "controllo-ingressi"
+incremento = 5
 
 
 # --- Requisiti di qualità ---
@@ -2650,8 +2663,8 @@ modificato = [2]
 [[req]]
 id = "RV-10"
 nome = "Formato dei diagrammi"
-testo = "I diagrammi dei casi d'uso sono scritti in PlantUML, in blocchi di codice dei file Markdown dei casi d'uso, con il sottoinsieme della sintassi dei diagrammi dei casi d'uso descritto nella documentazione dei formati di SpecCheck, in cui il nome di ogni caso d'uso comincia con il suo identificativo."
-quando = "un diagramma PlantUML usa una riga fuori dal sottoinsieme descritto nella documentazione dei formati"
+testo = "I diagrammi dei casi d'uso sono scritti in Mermaid (versione 12.3.0), in blocchi di codice dei file Markdown dei casi d'uso secondo `modello-casi-d-uso/modello.md`, in cui l'etichetta di ogni caso d'uso comincia con il suo identificativo."
+quando = "un diagramma Mermaid usa un costrutto fuori dalle regole di `modello-casi-d-uso/modello.md`"
 allora = "la lettura registra un errore di lettura con file e riga"
 priorita = "O"
 verifica = "T"
@@ -2659,7 +2672,7 @@ fonti = ["C9:CO-1", "VE-2026-11-17.3", "A2", "A3"]
 capacita = "lettura-casi-uso"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [2, 3, 4]
+modificato = [2, 3, 4, 5]
 
 [[req]]
 id = "RV-11"
@@ -2678,7 +2691,7 @@ modificato = [2, 4]
 [[req]]
 id = "RV-12"
 nome = "Formato delle specifiche dei requisiti"
-testo = "Le specifiche dei requisiti si scrivono con OpenSpec 2 e lo schema `spec-driven`: il nome di ogni requisito comincia con il suo identificativo e la descrizione può dichiarare i casi d'uso da cui il requisito deriva e il suo tipo (`funzionale`, `qualità`, `prestazionale` o `vincolo`, oppure gli equivalenti inglesi `functional`, `quality`, `performance` o `constraint`)."
+testo = "Le specifiche dei requisiti si scrivono con OpenSpec 2 e lo schema `spec-driven`: il nome di ogni requisito comincia con il suo identificativo e la descrizione può dichiarare i casi d'uso da cui il requisito deriva e il suo tipo (`funzionale`, `qualità`, `prestazionale` o `vincolo`)."
 quando = "un requisito delle specifiche ha un nome che non comincia con un identificativo"
 allora = "la lettura registra un errore di lettura con file e riga"
 priorita = "O"
@@ -2687,7 +2700,7 @@ fonti = ["C9:CO-3", "A5"]
 capacita = "lettura-specifiche"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [2, 3, 4]
+modificato = [2, 3, 4, 5]
 
 [[req]]
 id = "RV-13"
@@ -2697,10 +2710,11 @@ quando = "il progetto ha codice e test in TypeScript con marcatori di tracciamen
 allora = "la lettura ne ricava i marcatori e le parti collegate senza errori di lettura"
 priorita = "O"
 verifica = "T"
-fonti = ["C9:CO-6", "A11"]
+fonti = ["C9:CO-6", "VE-2026-11-26.3", "A11"]
 capacita = "lettura-codice"
 change = "mvp-lettura-ingressi"
 incremento = 1
+modificato = [5]
 
 [[req]]
 id = "RV-14"
@@ -2717,17 +2731,17 @@ incremento = 1
 
 [[req]]
 id = "RV-15"
-nome = "Ingressi in italiano o in inglese"
-testo = "Il sistema legge ingressi scritti in italiano o in inglese."
-quando = "le voci dei casi d'uso e le righe dei requisiti sono scritte in inglese"
-allora = "la lettura dà lo stesso risultato delle voci in italiano"
+nome = "Ingressi in italiano"
+testo = "Il sistema legge casi d'uso e dichiarazioni negli ingressi scritti in lingua italiana."
+quando = "casi d'uso e righe dichiarate nelle specifiche di OpenSpec sono scritti in italiano"
+allora = "la lettura li riconosce senza errori di lettura"
 priorita = "O"
 verifica = "T"
-fonti = ["C9:CO-2", "C9:CO-3", "A27"]
+fonti = ["C9:CO-2", "C9:CO-3", "VE-2026-11-26.1", "A27"]
 capacita = "controllo-ingressi"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [3]
+modificato = [3, 5]
 
 [[req]]
 id = "RV-16"
@@ -2749,11 +2763,11 @@ quando = "SpecCheck si installa in OpenCode 2.3.2"
 allora = "skill, comandi, tool e plugin si caricano e le verifiche del progetto di prova si eseguono"
 priorita = "O"
 verifica = "D"
-fonti = ["C9:CV-1", "VE-2026-11-17.2", "A22"]
+fonti = ["C9:CV-1", "VE-2026-11-17.2", "VE-2026-11-26.4", "A22"]
 capacita = "pacchetto"
 change = "poc-pacchetto"
 incremento = 1
-modificato = [2, 3]
+modificato = [2, 3, 5]
 
 [[req]]
 id = "RV-32"
