@@ -353,6 +353,8 @@ La struttura del repository del prodotto è fissa:
 === Branch e commit
 Il branch `main` contiene solo lavoro verificato. Nessuno scrive direttamente su `main`: ogni modifica nasce in un branch e arriva su `main` con una pull request.
 
+La storia su `main` non si riscrive, salvo per togliere materiale privato (§ Comunicazione). In quel caso, l'Amministratore sospende la protezione di `main` per il tempo necessario, riscrive la storia e avvisa il gruppo su Telegram, perché ognuno aggiorni il proprio clone locale.
+
 I branch prendono il nome dal tipo di lavoro:
 - `verbale/AAAA-MM-GG` per un verbale;
 - `diario/AAAA-MM-GG` per un diario di bordo, con la data della presentazione;
@@ -485,6 +487,7 @@ Procedura:
 - Con proponenti e docenti il gruppo scrive solo dalla casella sw2corporation\@gmail.com, gestita dal Responsabile in carica. La casella inoltra ogni messaggio a tutti i membri.
 - Le email ai docenti contengono solo link, mai allegati.
 - Le decisioni si prendono in riunione e stanno nei verbali. Una decisione presa in chat va confermata nel verbale successivo.
+- Repository, issue, pull request e sito sono pubblici e non contengono corrispondenza privata, cioè email e loro copie, allegati, schermate di chat, indirizzi e numeri personali. La corrispondenza resta nella casella del gruppo. Chi trova materiale privato in uno spazio pubblico lo rimuove, anche dalla cronologia delle modifiche, e avvisa il Responsabile.
 
 === Tracciamento delle attività
 Ogni attività del gruppo è una issue GitHub nella board del progetto. Una issue ha:
@@ -502,7 +505,7 @@ Dal 2026-11-03 ogni membro registra ogni settimana le ore produttive per ruolo e
 === Definition of Done
 La Definition of Done dice quando il lavoro è fatto. Il lavoro che non la soddisfa non è fatto: non esiste uno stato "quasi fatto" e il lavoro non fatto non entra nel valore conseguito del periodo. Fatto non vuol dire approvato: l'approvazione del Responsabile autorizza il rilascio di un documento e viene dopo.
 
-Una issue è fatta quando la sua pull request è integrata su `main`. La protezione di `main` permette l'integrazione solo con il controllo `verifica` verde, l'approvazione di un membro diverso dall'autore e tutte le conversazioni risolte. Una issue che non modifica il repository, per esempio un'email o un incontro, è fatta quando riporta l'evidenza del risultato e un altro membro la conferma con un commento.
+Una issue è fatta quando la sua pull request è integrata su `main`. La protezione di `main` permette l'integrazione solo con il controllo `verifica` verde, l'approvazione di un membro diverso dall'autore e tutte le conversazioni risolte. Una issue che non modifica il repository, per esempio un'email o un incontro, è fatta quando riporta l'evidenza del risultato e un altro membro la conferma con un commento. L'evidenza di un'email è una riga con data, oggetto, mittente e destinatari, indicati per nome e senza indirizzi. Chi conferma la issue controlla nella casella del gruppo che l'email esista e corrisponda alla riga.
 
 Una issue che modifica un documento è fatta solo se la versione e la data dell'ultimo aggiornamento del documento sono aggiornate con la modifica, secondo le regole del suo tipo. Il PDF le riporta e il sito le mostra quando il documento è pubblicato. La Lettera di Presentazione ha solo la data; le slide del diario di bordo solo la versione.
 
