@@ -7,6 +7,9 @@
   uso: "esterno",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro: csv("valutazione-capitolati.registro.csv"),
+  // la candidatura è per C8: la copertina non segue dati/gruppo.toml
+  capitolato: "C8 - Sonar",
+  proponente: "Halue S.r.l. SB",
 )
 
 = Introduzione
