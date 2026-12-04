@@ -244,9 +244,9 @@ Il testo richiama i riferimenti con la loro sigla: N per i normativi, I per gli 
 #elenco-riferimenti("N", (
   rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-11-16"),
   rif-web("Capitolato C9 - SpecCheck: sviluppo di skill per OpenCode per la verifica della tracciabilità end-to-end da casi d’uso a requisiti e codice sorgente, Zucchetti S.p.A.", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-16"),
-  rif-web([#rif-doc("Norme di Progetto", "0.5.0"), nel repository della documentazione del gruppo], "https://github.com/SW2-Corporation/docs", "2026-11-23"),
+  rif-web([#rif-doc("Norme di Progetto", "0.9.0"), nel repository della documentazione del gruppo], "https://github.com/SW2-Corporation/docs", "2026-12-04"),
   [Verbale interno del 2026-11-13, v1.0.0 del 2026-11-15, sul sito della documentazione del gruppo, con le decisioni da VI-2026-11-13.1 a VI-2026-11-13.4],
-  [#rif-doc("Glossario", "1.1.0") del 2026-11-23, nel repository della documentazione del gruppo, in verifica insieme a questo documento],
+  [#rif-doc("Glossario", "1.2.0") del 2026-12-01, nel repository della documentazione del gruppo, in verifica insieme a questo documento],
   [Verbale esterno del 2026-11-17 con Zucchetti S.p.A., v1.0.1 del 2026-11-19, approvato con firma il 2026-11-19, sul sito della documentazione del gruppo, con le decisioni da VE-2026-11-17.1 a VE-2026-11-17.8],
 ))
 
@@ -576,7 +576,7 @@ OpenCode, come applicazione che ospita SpecCheck e ne esegue i componenti, non �
 = Casi d’uso
 
 == Convenzioni
-Le Norme di Progetto [N3] non normano ancora l'analisi dei requisiti: le convenzioni di questa sezione e della sezione 5.1 sono la proposta del gruppo per quella norma e valgono per questo documento finché le Norme non le recepiscono.
+Le convenzioni di questa sezione e della sezione 5.1 attuano la norma sull'analisi dei requisiti delle Norme di Progetto [N3].
 
 #introduce[I casi d'uso seguono la notazione UML [I3]. Ciascuno descrive un insieme di scenari con lo stesso scopo, al livello dell'obiettivo dell'attore. I sottocasi, con codice UCn.m, sono legati ai casi base dalle relazioni UML:]
 - *inclusione* («include»): il caso base esegue sempre il caso incluso e ne conosce solo il risultato; il caso incluso non sa da chi è incluso, non ha un attore primario proprio né passi d'attore;
@@ -831,7 +831,7 @@ I vincoli di prodotto, elencati nella #tab(<tab-rv>), vengono dai vincoli del ca
 #tabella-requisiti("V", [Vincoli di prodotto], "tab-rv")
 
 == Vincoli di progetto
-I vincoli di progetto, elencati nella #tab(<tab-vp>), riguardano il modo di lavorare, i test, il materiale di prova e i prodotti da consegnare. Si verificano sul repository, sul progetto di prova, sui test e sulla documentazione. Le procedure che li attuano saranno materia delle Norme di Progetto [N3]; il controllo del consumo dei modelli sarà un impegno del Piano di Progetto.
+I vincoli di progetto, elencati nella #tab(<tab-vp>), riguardano il modo di lavorare, i test, il materiale di prova e i prodotti da consegnare. Si verificano sul repository, sul progetto di prova, sui test e sulla documentazione. Le procedure che li attuano seguono le Norme di Progetto [N3]; il controllo del consumo dei modelli sarà un impegno del Piano di Progetto.
 
 #tabella-requisiti("V", [Vincoli di progetto], "tab-vp", progetto: true)
 

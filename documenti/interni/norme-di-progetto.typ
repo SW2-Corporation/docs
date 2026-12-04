@@ -28,9 +28,12 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 
 === Riferimenti normativi
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-18").
-- Verbale interno 2026-10-16, con le decisioni sul modo di lavorare del gruppo.
-- Verbale interno 2026-11-02, con le decisioni sulle procedure operative.
-- Verbale esterno 2026-11-17, con le decisioni sull'estensione di OpenCode e sull'avvio dello sviluppo (VE-2026-11-17.2, VE-2026-11-17.8).
+- #rif-web("Capitolato C9: SpecCheck – Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
+- #rif-doc("Verbale interno 2026-10-16", "1.0.0"), con le decisioni sul modo di lavorare del gruppo.
+- #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
+- #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
+- #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -38,8 +41,13 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-web("K. Schwaber, J. Sutherland, The Scrum Guide, novembre 2020", "https://scrumguides.org/scrum-guide.html", "2026-10-20").
 - #rif-web("Processi di ciclo di vita, lezione T02 di Ingegneria del Software 2026/27", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T02.pdf", "2026-11-15").
 - #rif-web("Gestione di progetto, lezione T04 di Ingegneria del Software 2026/27", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf", "2026-11-15").
+- #rif-web("Progettazione software, lezione T06 di Ingegneria del Software 2026/27", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T06.pdf", "2026-12-02").
 - #rif-web("OpenCode, Plugins", "https://opencode.ai/docs/build/plugins/", "2026-11-23").
 - #rif-web("OpenSpec, Documentation", "https://openspec.dev/docs/", "2026-11-23").
+- #rif-web("Object Management Group, Unified Modeling Language, versione 2.5.1, dicembre 2017", "https://www.omg.org/spec/UML/2.5.1/", "2026-12-02").
+- #rif-web("M. Nygard, Documenting Architecture Decisions, novembre 2011", "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", "2026-12-02").
+- #rif-web("Mermaid, Class diagrams", "https://mermaid.js.org/syntax/classDiagram.html", "2026-12-02").
+- #rif-web("Mermaid, Sequence diagrams", "https://mermaid.js.org/syntax/sequenceDiagram.html", "2026-12-02").
 
 == Struttura del documento
 I processi seguono la tassonomia di ISO/IEC 12207:1995, adattata al progetto. Un processo è un insieme di attività, mai un documento o un prodotto. Ogni processo ha:
@@ -92,23 +100,125 @@ Strumenti: repository della documentazione, sito, casella email del gruppo. Metr
 == Sviluppo
 
 === Scopo e aspettative
-Il processo di sviluppo produce il software del capitolato: prima il #g("PoC"), poi l'MVP. Dal 2026-11-17 il gruppo sviluppa il PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8). Il gruppo si aspetta codice tipizzato, provato da test automatici e integrato su `main` solo dopo una verifica indipendente.
+Il processo di sviluppo produce il software del capitolato: prima il #g("PoC"), poi l'MVP. Dal 2026-11-17 il gruppo sviluppa il PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8). Il gruppo si aspetta tecnologie motivate e dimostrate dal PoC, e codice tipizzato, provato da test automatici e integrato su `main` solo dopo una verifica indipendente.
 
-Il gruppo norma ogni attività prima di avviarla. Le norme di analisi dei requisiti e di progettazione entrano in questo documento prima dello sprint che le prevede.
+Il gruppo norma ogni attività prima di avviarla.
+
+=== Analisi dei requisiti
+Quando: prima della #g("RTB") e poi prima della #g("PB"), nei periodi di `dati/pianificazione.toml`. Ingressi: il capitolato e la sua presentazione, i verbali degli incontri con il proponente, gli esiti delle prove del PoC. Uscite: l'Analisi dei Requisiti, con casi d'uso, requisiti e tracciamento.
+
+L'Analisi dei Requisiti è un documento tecnico esterno con registro. Dopo l'introduzione (che può includere l'evoluzione del documento) ha queste sezioni, in quest'ordine:
+- descrizione generale: obiettivi e funzioni del prodotto, utenti, piattaforma di esecuzione, vincoli generali, fonti del capitolato con i loro codici, decisioni con il proponente, perimetro delle consegne, assunzioni da confermare con il proponente e ciò che resta fuori ambito;
+- attori;
+- casi d'uso, preceduti dalle relative convenzioni e raggruppati per area;
+- requisiti, preceduti dalle relative convenzioni e divisi per tipo, con eventuali formati aggiuntivi e un riepilogo per tipo e priorità;
+- specifiche in OpenSpec (quando il prodotto si integra con OpenSpec): struttura e flusso, forma di un requisito, capacità, change e consegne;
+- tracciamento.
+
+Regole dei casi d'uso:
+- Un caso d'uso segue la notazione UML 2 e descrive gli scenari in cui un attore raggiunge un obiettivo. Ha il codice UCn, con n progressivo. Un sottocaso, legato al caso base da un'inclusione, un'estensione o una generalizzazione, ha il codice UCn.m. Un codice non si riusa e non si rinumera.
+- Ogni caso d'uso ha una scheda con queste righe, in quest'ordine: priorità, attore o attori primari, attori secondari, precondizioni, postcondizioni, evento scatenante, scenario principale, scenari alternativi, note, relazioni, diagramma e requisiti che ne derivano. Le righe attori secondari, scenari alternativi, note e relazioni si omettono quando non hanno contenuto. La riga diagramma segue le regole dei diagrammi.
+- I passi dello scenario principale sono numerati. Uno scenario alternativo prende il numero del passo da cui parte e una lettera, per esempio 3a, e riporta solo i passi che cambiano. L'asterisco indica uno scenario che può partire da qualunque passo.
+- La priorità di un caso d'uso è la più alta tra quelle dei requisiti che ne derivano. Un caso incluso non ha un attore primario proprio (lo esegue il caso base); un'estensione o una specializzazione che non interagisce con un attore primario eredita gli attori primari dei casi base e li riporta nella riga Attori primari. Gli attori secondari di un caso d'uso comprendono quelli dei casi che include.
+
+Regole dei diagrammi:
+- Ogni area ha un diagramma con i suoi casi d'uso di primo livello. Un caso di primo livello con inclusioni ha un diagramma che le mostra, dopo la sua scheda, e la riga diagramma della scheda lo richiama. La scheda di un sottocaso rimanda al diagramma del suo caso di primo livello. Un caso di primo livello senza inclusioni compare solo nel diagramma della sua area, e la sua scheda non ha la riga diagramma.
+- Un attore primario è collegato solo ai casi d'uso che avvia. Un attore secondario è collegato al caso d'uso in cui il sistema lo interpella oppure, se il diagramma non mostra quel caso, al caso che lo include.
+- La freccia «extend» non riporta né il punto di estensione né la condizione, che stanno nelle relazioni della scheda.
+- I diagrammi si disegnano con draw.io (salvandone il sorgente `.drawio` ed esportando il diagramma in formato `.svg` incluso dal sorgente Typst nella cartella dedicata accanto al documento), oppure direttamente in Typst nel sorgente del documento. Ogni strumento o pacchetto Typst usato per i diagrammi entra prima nella tabella degli strumenti, con la sua versione.
+
+Regole dei requisiti:
+- Il codice di un requisito è la lettera R, la lettera del tipo, un trattino e un numero progressivo per tipo, per esempio RF-12. I tipi sono F funzionale, Q di qualità, P prestazionale e V di vincolo. I requisiti di vincolo si dividono in vincoli di prodotto e vincoli di progetto. Un codice non si riusa e non si rinumera, e non contiene la priorità.
+- Le priorità sono tre, con la loro sigla. Obbligatorio (O): il capitolato o una decisione presa con il proponente lo chiede come obbligatorio, oppure senza di esso un altro requisito obbligatorio non funziona o non si può verificare. Desiderabile (D): porta un valore aggiunto riconoscibile ed è negoziabile in base all'avanzamento. Opzionale (Z): non è atteso e dà valore in più al prodotto.
+- Ogni requisito esprime un solo comportamento o una sola proprietà, ha un nome breve e un criterio di verifica osservabile (nella forma «quando…, …») ed è accertato con uno dei quattro metodi ISO/IEC/IEEE 29148: test, dimostrazione, ispezione o analisi.
+- Ogni requisito ha almeno una fonte: una fonte del capitolato con il suo codice, una diapositiva della presentazione, una decisione di un verbale, un'assunzione, un caso d'uso oppure una scelta interna motivata. Un requisito obbligatorio ha almeno una fonte nel capitolato o in una decisione presa con il proponente.
+
+Il tracciamento ha due tabelle principali, ricavate dalle fonti dei requisiti: dalle fonti ai requisiti e dai casi d'uso ai requisiti, e può aggiungere il riepilogo dai requisiti alle consegne. Ogni fonte del capitolato ha almeno un requisito, ogni assunzione è citata da almeno un requisito e ogni caso d'uso è fonte di almeno un requisito.
+
+Procedura:
++ L'Analista apre la issue e il branch `documento/analisi-requisiti` (o `documento/analisi-requisiti-argomento` per modifiche mirate).
++ L'Analista scrive casi d'uso e requisiti con queste regole. Un'assunzione resta tale finché il proponente non la conferma in un verbale esterno: da allora la decisione del verbale la sostituisce come fonte dei requisiti collegati. Se il proponente la smentisce, l'Analista corregge i requisiti che la citano.
++ L'Analista prepara le domande aperte per il proponente. Il Responsabile le invia dalla casella del gruppo, oppure il gruppo le pone all'incontro che precede la chiusura dell'Analisi dei Requisiti (VE-2026-11-17.6).
++ L'Analista segue la procedura per scrivere un documento con registro. Il verificatore controlla anche le fonti di ogni requisito e la completezza delle tabelle del tracciamento.
+
+Strumenti: Typst con il modello del gruppo, draw.io, repository della documentazione. Metriche: MPC-03.
+
+=== Progettazione
+Quando: prima del codice che introduce o cambia una tecnologia, una libreria, un modello #g("LLM"), un componente, un'interfaccia tra componenti o verso l'esterno, oppure un formato di file che SpecCheck legge o scrive. Non la richiedono le modifiche interne a un componente né le prove di una scelta. Ingressi: i requisiti e il perimetro del PoC dell'Analisi dei Requisiti, le decisioni dei verbali, le prove del PoC. Uscite: le decisioni di progettazione verificate, nel repository del prodotto.
+
+Per il regolamento il PoC è una baseline tecnologica e non architetturale: la sua architettura non vincola quella dell'MVP. Nel periodo della RTB la progettazione motiva prima ogni tecnologia, framework, libreria e modello LLM del PoC, poi descrive l'architettura del PoC, limitata a come le tecnologie lavorano insieme.
+
+Ogni decisione di progettazione è un file `decisioni/nn-titolo.md` del repository del prodotto, dove nn è un numero progressivo di due cifre che non si riusa. Segue il formato #g("Architecture Decision Record") (ADR) di M. Nygard, con in più le alternative e le fonti. Qui «decisione» indica una decisione di progettazione; quelle prese in riunione sono le decisioni dei verbali.
+
+Il file inizia con numero e titolo e ha queste sezioni, in ordine:
+- Stato: "proposta", "accettata" con la data, oppure "sostituita" con il numero della nuova decisione;
+- Contesto: il problema, i requisiti con la versione dell'Analisi dei Requisiti, le decisioni dei verbali e i criteri di confronto;
+- Decisione: la scelta, se riusa un prodotto esistente o lo costruisce, e la versione provata di ogni tecnologia;
+- Alternative: le opzioni confrontate e il motivo per cui ogni opzione non scelta è scartata;
+- Conseguenze: i vincoli sull'architettura, i limiti e i rischi, cosa cambia nel codice e nei test;
+- Fonti: le prove del PoC, con il link e il comando che le ripete, e la documentazione tecnica consultata. I riferimenti web hanno la data di ultimo accesso.
+
+Regole:
+- Una scelta non imposta confronta in una tabella almeno due opzioni che risolvono lo stesso problema, compresa quella scelta, con gli stessi criteri. I criteri vengono dai requisiti, anche non funzionali, e dai vincoli di progetto.
+- La conoscenza che il gruppo ha già di una tecnologia conta come vincolo di progetto, ma non basta da sola a motivare una scelta.
+- Una tecnologia imposta dal capitolato o da una decisione dei verbali esterni ha comunque la sua decisione. Il contesto cita il vincolo e le alternative dicono quali opzioni esclude.
+- Una scelta di tecnologia si accetta solo con una prova nel PoC che ne mostra adeguatezza e interoperabilità. Per una tecnologia già su `main` è un test o un esempio. Per una nuova è una pull request di prova, con il resoconto nella descrizione, che non si integra prima dell'accettazione.
+- La pull request del codice che dipende da una scelta, comprese le dipendenze nuove, cita la decisione accettata.
+- La versione in uso è quella della tabella degli strumenti. Serve una decisione nuova solo per cambiare tecnologia o versione principale.
+- Una decisione non contraddice le decisioni dei verbali: per cambiarne una serve prima una nuova decisione dei verbali.
+- Una decisione accettata cambia solo per errori di scrittura o per diventare "sostituita", quando una decisione nuova cambia la scelta.
+- Una decisione può coprire più tecnologie legate tra loro. L'architettura del PoC sta invece in una sola decisione, che cita il perimetro dell'Analisi dei Requisiti e contiene solo i componenti che servono ai suoi casi d'uso.
+
+Notazione dei diagrammi:
+- Strumento: Mermaid, nei blocchi `mermaid` della decisione, perché GitHub lo mostra nei file Markdown e i diagrammi restano testo, confrontabile nelle pull request. È uno strumento della documentazione: il formato dei diagrammi che SpecCheck legge si sceglie con una decisione propria. Per i casi d'uso letti da SpecCheck il formato è Mermaid, in file Markdown scritti secondo `modello-casi-d-uso/modello.md` del repository del prodotto (VE-2026-11-17.3, VI-2026-12-01.14).
+- Tipi: i diagrammi seguono UML 2.5.1. Nel periodo della RTB se ne usano due: il diagramma dei componenti per la struttura, scritto come diagramma delle classi di Mermaid, e il diagramma di sequenza per le interazioni.
+- Struttura: ogni componente del PoC è una classe `<<component>>` senza attributi né operazioni. OpenCode, la CLI di OpenSpec e i modelli LLM sono classi `<<interface>>` con le sole operazioni che il PoC usa. Le relazioni sono solo dipendenze «use» e realizzazioni. Il `namespace` di Mermaid non si usa.
+- Sequenza: lo scenario principale di un caso d'uso del perimetro, tra attori, componenti e sistemi esterni. Un messaggio sincrono si scrive `->>`, la risposta `-->>`, un messaggio asincrono `-)`.
+- Esclusi: Use Case Maps e Robustness Diagram (VE-2026-11-26.5), finché una decisione dei verbali non li adotta.
+- Controllo: il Progettista esegue questo comando dalla radice del clone, con le versioni della tabella degli strumenti. La cartella `../diagrammi/` sta fuori dal repository e va creata prima.
+  ```sh
+  npx -y -p @mermaid-js/mermaid-cli@12.2.0 -p mermaid@12.3.0 \
+    mmdc -i decisioni/nn-titolo.md -o ../diagrammi/nn-titolo.md
+  ```
+  Il comando trova solo gli errori di sintassi: il verificatore lo ripete e guarda le immagini.
+
+Procedura:
++ Chi ha bisogno di una decisione apre la issue nel repository del prodotto, con il problema e i requisiti coinvolti, e la assegna a un Progettista dello sprint.
++ Il Progettista scrive nella issue i criteri di confronto. Se una scelta di tecnologia non ha ancora una prova, apre la issue della prova per un Programmatore.
++ Il Progettista scrive la decisione nel branch `progettazione/argomento`, con lo stato "proposta". Apre la pull request e chiede la verifica a un Verificatore, che usa la lista di controllo dei prodotti di progettazione.
++ A esito positivo il Progettista porta lo stato ad "accettata", con la data. Se il numero è già usato su `main`, lo cambia con il successivo al più alto. Il verificatore controlla la modifica e integra la pull request.
+
+Scadenze:
+- Entro il 2026-12-09, la fine prevista del PoC, le scelte fatte prima di questa norma hanno la loro decisione, anche in una sola pull request.
+- Prima della candidatura alla RTB il Progettista controlla che ogni tecnologia, framework, libreria e modello LLM del PoC compaia in una decisione accettata, e apre una issue per ogni mancanza. Nella riunione successiva il gruppo conferma la baseline tecnologica con una decisione a verbale, che elenca le decisioni di progettazione accettate.
+- Entro il 2027-01-11 si norma la progettazione dell'MVP, con la Specifica Tecnica, prima di avviarla. La Specifica Tecnica riprende le decisioni accettate.
+
+Strumenti: repository del prodotto, Mermaid, mermaid-cli. Metriche: MPC-02, MPC-09.
 
 === Codifica del PoC
 Quando: a ogni modifica del codice nel repository del prodotto. Ingressi: la issue con i criteri di accettazione. Uscite: codice e test integrati su `main`.
 
 Regole:
+- Le regole su linguaggio di programmazione, tipi, import e test valgono per il codice del prodotto: `src/`, `test/` e `.opencode/plugins/speccheck/`. Gli script della prova dei formati, in `modello-casi-d-uso/prova-formati/`, non fanno parte del prodotto e non seguono queste regole: il file `README.md` della prova ne spiega l'uso e riporta il comando che li esegue.
 - Il codice è in TypeScript. Il controllo dei tipi usa la modalità `strict` del file `tsconfig.json` del repository.
 - Il codice usa solo sintassi che Node.js toglie senza trasformarla (`erasableSyntaxOnly`): niente `enum`, `namespace` né proprietà dichiarate nei parametri dei costruttori.
 - Gli import locali riportano l'estensione `.ts`, per esempio `import { descriviStato } from "./stato.ts"`.
 - Nomi, commenti e messaggi sono in italiano. Restano in inglese i nomi imposti dalle interfacce di OpenCode e di OpenSpec.
 - Solo il punto d'ingresso del plugin e gli adattatori verso l'esterno usano l'interfaccia dei plugin di OpenCode. Il resto del codice non dipende da OpenCode.
 - La logica si prova con test automatici che non richiedono OpenCode né un LLM. I test stanno in `test/`, in file con il suffisso `.test.ts`, e usano il modulo `node:test` di Node.js.
-- L'architettura del prodotto e le sue motivazioni stanno nella Specifica Tecnica. Queste regole non la fissano.
+- I casi d'uso dei progetti di prova di `esempi/` seguono il formato dei casi d'uso letti da SpecCheck, fissato nella norma della progettazione.
+- L'architettura del prodotto e le motivazioni delle tecnologie seguono la norma della progettazione. Queste regole non le fissano.
 - Il repository non contiene segreti. Chiavi, password e token stanno nelle variabili d'ambiente o nella configurazione locale di OpenCode.
-- Ogni dipendenza ha la versione esatta in `package.json` e in `package-lock.json`. Una dipendenza nuova entra solo dopo che la tabella degli strumenti di queste norme la riporta.
+- Ogni dipendenza ha la versione esatta in `package.json` e in `package-lock.json`. Una dipendenza nuova entra solo dopo che la tabella degli strumenti di queste norme la riporta. La regola vale anche per il `package.json` di `modello-casi-d-uso/`.
+
+Modelli LLM (VE-2026-11-17.5, VI-2026-12-01.14):
+- Per lo sviluppo e le prove del PoC si usano i modelli gratuiti di OpenCode, modelli open-weight eseguiti in locale e, con la procedura che segue, i modelli sulle macchine di Zucchetti.
+- Il modello che usa il PoC lo sceglie una decisione di progettazione, tra quelli ammessi per lo sviluppo e le prove.
+
+Accesso ai modelli di Zucchetti:
++ Chi ha bisogno di un modello che i membri non possono eseguire apre una issue con il modello, l'uso previsto e la prova o la decisione che lo richiede, e la assegna al Responsabile.
++ Il Responsabile chiede l'accesso a Zucchetti dalla casella del gruppo e riporta nella issue la richiesta e la risposta.
++ Se Zucchetti concede l'accesso, il modello si usa per lo sviluppo e le prove come gli altri modelli ammessi.
 
 Procedura:
 + Il Programmatore apre nel repository del prodotto il branch della issue.
@@ -116,7 +226,7 @@ Procedura:
 + Il Programmatore esegue in locale `npm run verifica`, cioè controllo dei tipi e test, e corregge ogni errore.
 + Il Programmatore apre la pull request secondo la procedura della gestione della configurazione.
 
-Strumenti: Node.js, npm, TypeScript, OpenCode, CLI di OpenSpec, repository del prodotto. Metriche: MPC-02, MPC-05.
+Strumenti: Node.js, npm, TypeScript con `@types/node`, OpenCode, CLI di OpenSpec, modelli LLM ammessi, repository del prodotto, issue, casella email del gruppo. Metriche: MPC-02, MPC-05.
 
 = Processi di supporto
 
@@ -233,8 +343,10 @@ La struttura del repository del prodotto è fissa:
 - `test/`: i test automatici;
 - `.opencode/plugins/speccheck/`: il punto d'ingresso da cui OpenCode carica il plugin;
 - `esempi/`: i progetti di prova, con casi d'uso e modifiche proposte di OpenSpec con discrepanze note (VE-2026-11-17.7);
+- `modello-casi-d-uso/`: il modello di scrittura dei casi d'uso letti da SpecCheck (`modello.md`), lo scheletro da copiare (`scheletro.md`), un caso d'uso d'esempio in `esempio/` e, in `prova-formati/`, la prova che motiva la scelta del formato dei diagrammi, con sorgenti, script e risposte degli LLM;
 - `.github/`: workflow e modelli di issue e pull request;
-- `package.json`, `package-lock.json` e `.npmrc`: le dipendenze, con le versioni esatte, e la versione di Node.js;
+- `decisioni/`: le decisioni di progettazione, una per file;
+- `package.json`, `package-lock.json` e `.npmrc`: le dipendenze del prodotto, con le versioni esatte, e la versione di Node.js. La cartella `modello-casi-d-uso/` ha un `package.json` e un `package-lock.json` propri, con le sole dipendenze della prova dei formati;
 - `README.md`: installazione e avvio dell'ambiente, esecuzione dei test e delle skill;
 - `LICENSE`: il testo della licenza MIT.
 
@@ -251,7 +363,8 @@ I branch prendono il nome dal tipo di lavoro:
 Nel repository del prodotto valgono le stesse regole, con altri tipi di lavoro:
 - `funzione/argomento` per una funzione nuova o estesa, per esempio `funzione/confronto-casi-d-uso`;
 - `correzione/argomento` per la correzione di un difetto;
-- `ambiente/argomento` per dipendenze, configurazione di OpenCode, controlli e workflow.
+- `ambiente/argomento` per dipendenze, configurazione di OpenCode, controlli e workflow;
+- `progettazione/argomento` per una decisione di progettazione.
 
 Ogni commit porta l'identità git del membro, con nome e cognome. Il messaggio è in italiano. La prima riga descrive la modifica in al massimo 72 caratteri. Il corpo cita la issue con il suo numero, per esempio "Rif. \#12".
 
@@ -259,7 +372,7 @@ Ogni commit porta l'identità git del membro, con nome e cognome. Il messaggio �
 Procedura:
 + L'autore apre la pull request verso `main`. Il titolo dice cosa cambia. La descrizione cita la issue nella forma `Closes #N`, così l'integrazione la chiude, e riporta il contenuto della modifica e come verificarla.
 + I controlli automatici devono risultare verdi. Un errore si corregge nel contenuto, mai nel controllo.
-+ L'autore chiede la verifica a un membro diverso da sé. Per un documento e per il codice del prodotto è un Verificatore, per il sito e gli strumenti l'Amministratore o un Verificatore.
++ L'autore chiede la verifica a un membro diverso da sé. Per un documento, per il codice e per le decisioni di progettazione del prodotto è un Verificatore, per il sito e gli strumenti l'Amministratore o un Verificatore.
 + Il verificatore controlla la modifica con la #g("Definition of Done") e scrive l'esito come revisione della pull request: approvata oppure con le modifiche richieste.
 + A esito positivo il verificatore integra la pull request con un commit di merge, senza riscrivere la storia.
 + L'integrazione chiude la issue collegata.
@@ -297,6 +410,19 @@ Il verificatore controlla il documento con questa lista:
 + le versioni e le righe del registro sono coerenti con la modifica.
 
 Il verificatore scrive l'esito nella pull request, punto per punto, con le correzioni richieste. L'autore corregge e chiede una nuova verifica.
+
+=== Verifica di un prodotto di progettazione
+Il verificatore controlla una decisione di progettazione con questa lista, che riprende i criteri di ISO/IEC 12207:1995 per la progettazione: tracciabilità, coerenza, adeguatezza dei metodi, fattibilità. Ogni punto si verifica con un sì o con un no.
++ Il file sta in `decisioni/`, con il nome e le sezioni della norma. I riferimenti web hanno la data di ultimo accesso.
++ Il contesto cita i requisiti, con la versione dell'Analisi dei Requisiti, e le decisioni dei verbali da cui la scelta dipende.
++ La scelta non contraddice requisiti, decisioni dei verbali o altre decisioni accettate.
++ Le alternative seguono le regole della norma: per una scelta non imposta, almeno due opzioni in tabella con gli stessi criteri, presi da requisiti o vincoli di progetto; per una imposta, le opzioni che il vincolo esclude.
++ Le conseguenze riportano i vincoli sull'architettura, i limiti e i rischi.
++ Per una scelta di tecnologia, la decisione riporta la versione provata. Le fonti riportano la prova nel PoC, con il link, il comando che la ripete e la versione degli strumenti usati solo nella prova.
++ La decisione sull'architettura del PoC cita il perimetro dell'Analisi dei Requisiti, e ogni componente serve ad almeno uno dei suoi casi d'uso.
++ I diagrammi passano il controllo con mermaid-cli e nelle immagini rispettano la notazione.
+
+Il verificatore scrive l'esito nella pull request, punto per punto, con le correzioni richieste.
 
 === Verifica di un verbale
 + Ordine del giorno, sintesi, decisioni e azioni sono presenti e coerenti tra loro.
@@ -414,14 +540,33 @@ Strumenti: Telegram, issue.
     [GitHub Actions], [Workflow `Verifica` e `Pubblicazione`: controlli, test, compilazione e sito], [--],
     [GitHub Pages], [Sito della documentazione, con il cruscotto], [--],
     [Typst], [Compilazione dei documenti con il modello del gruppo], [0.15.1],
+    [draw.io], [Disegno dei diagrammi dei casi d'uso via `app.diagrams.net` (sorgenti `.drawio` ed esportazione `.svg` inclusa nei documenti Typst)], [--],
     [Python], [Controlli automatici, test e generazione del sito, senza librerie esterne], [3.11 o successiva],
     [Git], [Controllo di versione, con l'identità del membro], [--],
     [OpenCode], [Agente di harness che carica il plugin di SpecCheck; pacchetto npm `@opencode/cli`], [2.3.2],
-    [Interfaccia dei plugin di OpenCode], [Scrittura del plugin con `Plugin.define`; pacchetto npm `@opencode/plugin`], [2.3.2],
-    [CLI di OpenSpec], [Sistema di specifiche con cui SpecCheck si integra: generazione e lettura delle modifiche proposte nelle prove e nei progetti di prova (VE-2026-11-17.2, VE-2026-11-17.7); pacchetto npm `@fission-ai/openspec`], [2.1.1],
-    [TypeScript], [Linguaggio del plugin e della logica di SpecCheck, con il controllo dei tipi di `tsc`. Il plugin lo esegue OpenCode, test e controlli li esegue Node.js], [7.0.2],
+    [Interfaccia dei plugin di OpenCode],
+    [Scrittura del plugin con `Plugin.define`; pacchetto npm `@opencode/plugin`],
+    [2.3.2],
+
+    [CLI di OpenSpec],
+    [Sistema di specifiche con cui SpecCheck si integra: generazione e lettura delle modifiche proposte nelle prove e nei progetti di prova (VE-2026-11-17.2, VE-2026-11-17.7); pacchetto npm `@fission-ai/openspec`],
+    [2.1.1],
+
+    [TypeScript],
+    [Linguaggio del plugin e della logica di SpecCheck, con il controllo dei tipi di `tsc`. Il plugin lo esegue OpenCode, test e controlli li esegue Node.js],
+    [7.0.2],
+
     [Node.js], [Ambiente di esecuzione di test, controlli e CLI; esegue TypeScript senza compilarlo], [26 LTS],
     [npm], [Installazione delle dipendenze con le versioni esatte di `package-lock.json`], [quella di Node.js 26],
+    [`@types/node`], [Tipi di Node.js per il controllo dei tipi di `tsc`], [26.6.6],
+    [Mermaid],
+    [Diagrammi delle decisioni di progettazione, nei blocchi `mermaid` dei file Markdown, e diagrammi dei casi d'uso del modello in `modello-casi-d-uso/`; pacchetto npm `mermaid`, eseguito da mermaid-cli e fissato in `modello-casi-d-uso/package.json`. GitHub mostra i diagrammi con una sua versione],
+    [12.3.0],
+
+    [mermaid-cli],
+    [Controllo dei diagrammi Mermaid delle decisioni di progettazione con il comando `mmdc`, eseguito con `npx`. Nel repository del prodotto è una dipendenza della sola cartella `modello-casi-d-uso/`, fissata nel suo `package.json`, non della radice. Al primo avvio scarica un browser senza interfaccia; pacchetto npm `@mermaid-js/mermaid-cli`],
+    [12.2.0],
+
     [Discord], [Riunioni], [--],
     [Telegram], [Coordinamento interno], [--],
     [Casella email del gruppo], [Comunicazioni con proponenti e docenti], [--],
@@ -431,9 +576,9 @@ Strumenti: Telegram, issue.
 
 Ogni membro installa Git, Typst e Python, clona il repository della documentazione e imposta nome e cognome nella configurazione git del clone. Il file `README.md` del repository spiega i comandi: `make` compila i documenti, `make verifica` esegue i controlli, `make test` esegue i test, `make sito` genera il sito in locale.
 
-Per il repository del prodotto ogni membro installa anche Node.js 26. Il file `.npmrc` del repository contiene `engine-strict=true`, così npm non installa le dipendenze con una versione di Node.js diversa. Nel clone il membro esegue `npm ci`, che installa OpenCode, la CLI di OpenSpec e TypeScript nelle versioni della tabella. Avvia OpenCode dal clone con `npm run opencode`, che usa la versione fissata e non un'eventuale installazione globale. Il file `README.md` del repository del prodotto spiega i comandi.
+Per il repository del prodotto ogni membro installa anche Node.js 26. Il file `.npmrc` del repository contiene `engine-strict=true`, così npm non installa le dipendenze con una versione di Node.js diversa. Nel clone il membro esegue `npm ci`, che installa OpenCode, la CLI di OpenSpec, TypeScript e `@types/node` nelle versioni della tabella. Avvia OpenCode dal clone con `npm run opencode`, che usa la versione fissata e non un'eventuale installazione globale. Il file `README.md` del repository del prodotto spiega i comandi.
 
-Chi introduce uno strumento nuovo scrive prima la norma che ne regola l'uso in questo documento.
+Chi introduce uno strumento nuovo scrive prima la norma che ne regola l'uso in questo documento. Uno strumento usato solo in una prova, che il repository non installa, non entra nella tabella: lo riportano, con la versione, il resoconto della prova e le fonti della decisione di progettazione che la cita.
 
 == Miglioramento
 
@@ -502,14 +647,59 @@ Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici
   table(
     columns: (auto, 1.1fr, 1.5fr, 1.3fr, 1fr),
     table.header([Codice], [Nome], [Formula], [Scopo], [Strumento]),
-    [MPC-01], [Puntualità dei verbali], [Ore tra la fine della riunione e l'apertura della pull request del verbale], [Verbali scritti entro 48 ore], [Orari del verbale e della pull request],
-    [MPC-02], [Tempo di ciclo delle pull request], [Ore tra apertura e integrazione di una pull request], [Verifiche rapide, lavoro non bloccato], [GitHub],
-    [MPC-03], [Indice di leggibilità], [89 + (300 × frasi − 10 × lettere) / parole, per documento], [Documenti leggibili], [`strumenti/verifica.py`],
-    [MPC-04], [Azioni tracciate], [Azioni dei verbali con issue / azioni totali], [Nessuna azione fuori dal tracciamento], [`strumenti/verifica.py`],
-    [MPC-05], [Errori dei controlli automatici], [Numero di errori segnalati dai controlli su `main`], [Repository sempre conforme alle norme], [Workflow `Verifica`],
-    [MPC-06], [Issue riaperte], [Issue riaperte nel periodo / issue fatte nel periodo], [Nessun lavoro dichiarato fatto senza esserlo], [Eventi delle issue su GitHub],
-    [MPC-07], [Cicli di miglioramento verificati], [Cicli con l'esito a verbale entro la data della verifica / cicli con la data della verifica scaduta], [Nessuna modifica ai processi senza misura dell'effetto], [Verbali],
-    [MPC-08], [Cicli di miglioramento efficaci], [Cicli chiusi con l'obiettivo raggiunto / cicli chiusi], [Modifiche ai processi utili], [Verbali],
+    [MPC-01],
+    [Puntualità dei verbali],
+    [Ore tra la fine della riunione e l'apertura della pull request del verbale],
+    [Verbali scritti entro 48 ore],
+    [Orari del verbale e della pull request],
+
+    [MPC-02],
+    [Tempo di ciclo delle pull request],
+    [Ore tra apertura e integrazione di una pull request],
+    [Verifiche rapide, lavoro non bloccato],
+    [GitHub],
+
+    [MPC-03],
+    [Indice di leggibilità],
+    [89 + (300 × frasi − 10 × lettere) / parole, per documento],
+    [Documenti leggibili],
+    [`strumenti/verifica.py`],
+
+    [MPC-04],
+    [Azioni tracciate],
+    [Azioni dei verbali con issue / azioni totali],
+    [Nessuna azione fuori dal tracciamento],
+    [`strumenti/verifica.py`],
+
+    [MPC-05],
+    [Errori dei controlli automatici],
+    [Numero di errori segnalati dai controlli su `main`],
+    [Repository sempre conforme alle norme],
+    [Workflow `Verifica`],
+
+    [MPC-06],
+    [Issue riaperte],
+    [Issue riaperte nel periodo / issue fatte nel periodo],
+    [Nessun lavoro dichiarato fatto senza esserlo],
+    [Eventi delle issue su GitHub],
+
+    [MPC-07],
+    [Cicli di miglioramento verificati],
+    [Cicli con l'esito a verbale entro la data della verifica / cicli con la data della verifica scaduta],
+    [Nessuna modifica ai processi senza misura dell'effetto],
+    [Verbali],
+
+    [MPC-08],
+    [Cicli di miglioramento efficaci],
+    [Cicli chiusi con l'obiettivo raggiunto / cicli chiusi],
+    [Modifiche ai processi utili],
+    [Verbali],
+
+    [MPC-09],
+    [Copertura della baseline tecnologica],
+    [Tecnologie, librerie e modelli LLM del PoC con una decisione di progettazione accettata / tecnologie, librerie e modelli LLM del PoC],
+    [Nessuna scelta tecnologica senza motivazione],
+    [`package.json` del prodotto, tabella degli strumenti, cartella `decisioni/`],
   ),
   caption: [Metriche di processo definite],
 )
