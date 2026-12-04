@@ -1,0 +1,1156 @@
+# Attori, casi d'uso e diagrammi dell'Analisi dei Requisiti di SpecCheck (capitolato C9).
+# Li legge analisi-requisiti.typ, che da qui costruisce le schede dei casi d'uso e il tracciamento.
+#
+# [[attore]]   id, nome, tipo ("primario" | "secondario"), descrizione.
+# [[area]]     sezione del documento: id, titolo, descrizione, diagramma, casi (di primo livello).
+# [[uc]]       id "UCn" o "UCn.m"; titolo con l'iniziale minuscola (segue il codice nel titolo);
+#              attori: gli attori primari che avviano il caso; un caso incluso non ne ha;
+#              secondari: i sistemi esterni che il caso interpella nei propri passi;
+#              pre, post (elenchi); trigger; scenario (passi); note (elenco facoltativo);
+#              [[uc.alternativo]] con titolo e passi; include (elenco di id, sempre eseguiti);
+#              estende, punto e condizione, solo per le estensioni; generalizza; diagramma.
+#              Un caso incluso non ha passi d'attore e non nomina i casi che lo includono.
+# [[diagramma]] id, titolo, casi: i casi d'uso disegnati. Con l'id di un caso d'uso il diagramma
+#              mostra quel caso e i casi in relazione con lui; gli altri sono diagrammi d'area.
+#
+# Nei testi «caso d'uso del progetto» e «requisito del progetto» indicano gli elementi del
+# progetto verificato che SpecCheck legge; i codici UCn e RF-n indicano casi d'uso e requisiti
+# di questo documento.
+
+sistema = "SpecCheck"
+
+[[attore]]
+id = "sviluppatore"
+nome = "Sviluppatore"
+tipo = "primario"
+descrizione = "Persona che usa OpenCode per sviluppare il progetto verificato. Installa e configura SpecCheck, prepara le pre-proposte dei change di OpenSpec, chiede la verifica tra casi d'uso e requisiti, quella tra requisiti e codice e quella di un change, con un comando o a parole all'agente, e consulta la dashboard e i dettagli."
+
+[[attore]]
+id = "agente"
+nome = "Agente di OpenCode"
+tipo = "primario"
+descrizione = "Il ruolo di OpenCode quando, durante una sessione di lavoro sul progetto verificato, chiede da sé una verifica a SpecCheck come passo del proprio lavoro: prima di applicare un change di OpenSpec, oppure dopo aver scritto il codice di un requisito del progetto."
+
+[[attore]]
+id = "modello"
+nome = "Modello linguistico"
+tipo = "secondario"
+descrizione = "Il modello a cui SpecCheck chiede di comprendere testi e codice: interpreta i casi d'uso, propone i collegamenti mancanti e formula i giudizi di rispondenza e di implementazione. Può essere lo stesso modello che fa lavorare l'agente di OpenCode: come attore conta il ruolo. Non calcola conteggi, quote né esiti aggregati."
+
+# --- Aree del documento ---
+
+[[area]]
+id = "preparazione"
+titolo = "Preparazione"
+descrizione = "Lo sviluppatore installa SpecCheck nel progetto con un solo script (UC1) e lo rimuove quando non serve più (UC2). Crea la configurazione che indica dove si trovano i file da verificare (UC3) e controlla che SpecCheck li legga correttamente (UC4). La lettura degli ingressi (UC4.1) è comune al controllo, alla pre-proposta e alle verifiche."
+diagramma = "D1"
+casi = ["UC1", "UC2", "UC3", "UC4"]
+
+[[area]]
+id = "proposta"
+titolo = "Dai casi d'uso alla proposta"
+descrizione = "Lo sviluppatore prepara la pre-proposta di un change di OpenSpec: i casi d'uso del progetto da cui il change nasce, con i loro diagrammi e l'interpretazione del modello linguistico (UC5). OpenSpec ne ricava `proposal.md` e `design.md`. Se i casi d'uso mancano, lo sviluppatore può farseli proporre con un'intervista (UC6)."
+diagramma = "D2"
+casi = ["UC5", "UC6"]
+
+[[area]]
+id = "verifica"
+titolo = "Verifica del tracciamento"
+descrizione = "Lo sviluppatore verifica che le specifiche dei requisiti riportino i casi d'uso (UC7) e che il codice implementi i requisiti (UC8). Lo sviluppatore o l'agente di OpenCode verificano un change prima di applicarlo (UC9); l'agente verifica un requisito dopo averne scritto il codice (UC10). Il modello linguistico interviene solo nella deduzione dei collegamenti mancanti e nei giudizi."
+diagramma = "D3"
+casi = ["UC7", "UC8", "UC9", "UC10"]
+
+[[area]]
+id = "esiti"
+titolo = "Consultazione degli esiti"
+descrizione = "Lo sviluppatore consulta la dashboard con l'avanzamento e le discrepanze (UC11) e il dettaglio di un caso d'uso (UC12) o di un requisito del progetto (UC13), con motivazioni ed evidenze."
+diagramma = "D4"
+casi = ["UC11", "UC12", "UC13"]
+
+# --- Preparazione ---
+
+[[uc]]
+id = "UC1"
+titolo = "installazione di SpecCheck"
+attori = ["sviluppatore"]
+pre = ["OpenCode è installato sulla macchina dello sviluppatore."]
+post = ["I componenti di SpecCheck sono disponibili in OpenCode per il progetto verificato, nella versione dello script eseguito, e la configurazione di OpenSpec del progetto contiene le regole di SpecCheck."]
+trigger = "Lo sviluppatore ha scaricato lo script di installazione di SpecCheck."
+scenario = [
+  "Lo sviluppatore esegue lo script di installazione dalla cartella del progetto verificato.",
+  "Il sistema controlla i prerequisiti: versione di OpenCode supportata e ambiente di esecuzione richiesto (assunzione A22).",
+  "Il sistema installa i propri componenti nella configurazione di OpenCode del progetto (assunzione A23).",
+  "Il sistema aggiunge alla configurazione di OpenSpec del progetto le proprie regole: per `proposal.md` la sezione dei casi d'uso e la motivazione di ogni cambiamento con il caso d'uso da cui nasce, il formato dei requisiti e la verifica del change prima dell'applicazione (assunzione A23).",
+  "Il sistema mostra la versione installata e l'elenco dei comandi disponibili.",
+]
+note = [
+  "L'installazione scrive solo nella configurazione di OpenCode e in quella di OpenSpec del progetto (assunzione A24).",
+  "Tra le regole del passo 4 possono esserci anche quelle per `design.md` e `tasks.md` del modello formale dei documenti di un change (assunzione A35).",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Prerequisito mancante"
+passi = [
+  "Il sistema indica il prerequisito mancante, oppure la versione trovata e quella richiesta, e termina senza installare nulla.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. SpecCheck è già installato nella stessa versione o in una più recente"
+passi = [
+  "Il sistema indica la versione installata e non sostituisce i componenti.",
+  "Con la stessa versione lo scenario prosegue dal passo 4; con una versione più recente il sistema termina senza modificare nulla.",
+]
+
+[[uc.alternativo]]
+titolo = "3b. SpecCheck è installato in una versione precedente"
+passi = [
+  "Il sistema sostituisce i componenti con quelli della nuova versione e conserva configurazione e risultati delle verifiche.",
+  "Lo scenario prosegue dal passo 4.",
+]
+
+[[uc.alternativo]]
+titolo = "3c. Un componente non si installa"
+passi = [
+  "Il sistema riporta le configurazioni di OpenCode e di OpenSpec del progetto allo stato precedente, indica il componente e il motivo, e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "4a. Il progetto non usa OpenSpec"
+passi = [
+  "Il sistema indica che le regole non sono state aggiunte e come aggiungerle dopo aver inizializzato OpenSpec.",
+  "Lo scenario prosegue dal passo 5.",
+]
+
+[[uc.alternativo]]
+titolo = "4b. La configurazione di OpenSpec contiene già regole di SpecCheck"
+passi = [
+  "Il sistema le sostituisce con quelle della versione installata e lascia invariate le altre regole del progetto.",
+  "Lo scenario prosegue dal passo 5.",
+]
+
+[[uc.alternativo]]
+titolo = "4c. Le regole non si possono aggiungere alla configurazione di OpenSpec"
+passi = [
+  "Il sistema riporta le configurazioni di OpenCode e di OpenSpec del progetto allo stato precedente, indica il motivo e termina.",
+]
+
+[[uc]]
+id = "UC2"
+titolo = "rimozione di SpecCheck"
+attori = ["sviluppatore"]
+pre = ["Lo script di installazione di SpecCheck è disponibile sulla macchina dello sviluppatore."]
+post = ["I componenti di SpecCheck non sono più disponibili in OpenCode per il progetto e la configurazione di OpenSpec non contiene più le regole di SpecCheck; configurazione e risultati delle verifiche restano."]
+trigger = "Lo sviluppatore ha deciso di non usare più SpecCheck nel progetto."
+scenario = [
+  "Lo sviluppatore esegue lo script di installazione chiedendo la rimozione.",
+  "Il sistema rimuove i propri componenti dalla configurazione di OpenCode del progetto e le proprie regole dalla configurazione di OpenSpec.",
+  "Il sistema conserva la configurazione della verifica e la cartella dei risultati e lo indica.",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Lo sviluppatore chiede anche di cancellare configurazione e risultati"
+passi = [
+  "Al passo 3 il sistema cancella anche la configurazione della verifica e la cartella dei risultati.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. SpecCheck non è installato nel progetto"
+passi = [
+  "Il sistema lo indica e termina senza modificare nulla.",
+]
+
+[[uc]]
+id = "UC3"
+titolo = "creazione della configurazione della verifica"
+attori = ["sviluppatore"]
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["La configurazione della verifica indica dove si trovano i casi d'uso, le specifiche di OpenSpec e il codice del progetto, con il limite di dimensione e il limite di consumo."]
+trigger = "SpecCheck è appena stato installato, oppure i file del progetto sono stati spostati."
+scenario = [
+  "Lo sviluppatore chiede di creare la configurazione della verifica.",
+  "Il sistema cerca nel progetto i file nei formati concordati e propone per ogni tipo di ingresso i percorsi trovati, con i valori predefiniti del limite di dimensione e del limite di consumo.",
+  "Lo sviluppatore conferma i valori proposti oppure li modifica.",
+  "Il sistema salva la configurazione nel file previsto (assunzione A7).",
+]
+note = [
+  "La configurazione si può anche scrivere a mano: questo caso d'uso la crea in modo guidato.",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Esiste già una configurazione"
+passi = [
+  "Il sistema mostra la configurazione esistente e chiede se sostituirla.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore non conferma la sostituzione"
+passi = [
+  "Il sistema termina senza modificare la configurazione.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Per un tipo di ingresso non si trova alcun file"
+passi = [
+  "Il sistema lo indica per quel tipo e chiede il percorso, che può restare vuoto.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Un percorso indicato dallo sviluppatore non esiste"
+passi = [
+  "Il sistema lo indica e chiede di correggerlo o di lasciarlo vuoto.",
+]
+
+[[uc]]
+id = "UC4"
+titolo = "controllo degli ingressi"
+attori = ["sviluppatore"]
+include = ["UC4.1"]
+diagramma = "UC4"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Lo sviluppatore sa che cosa SpecCheck legge dei file del progetto e quali errori e discrepanze degli ingressi ci sono."]
+trigger = "La configurazione della verifica è stata creata o modificata, oppure i file del progetto sono cambiati."
+scenario = [
+  "Lo sviluppatore chiede il controllo degli ingressi.",
+  "Il sistema esegue la lettura degli ingressi (UC4.1).",
+  "Il sistema mostra il riepilogo: numero di casi d'uso, requisiti, change di OpenSpec, collegamenti dichiarati verso i casi d'uso e marcatori di tracciamento letti, ingressi mancanti, errori di lettura, discrepanze degli ingressi e avvisi.",
+]
+note = [
+  "Il controllo è deterministico: non interpella il modello linguistico e sugli stessi file dà sempre lo stesso risultato.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema lo indica, rimanda a come crearla e termina.",
+]
+
+[[uc]]
+id = "UC4.1"
+titolo = "lettura degli ingressi"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Il sistema ha ricavato dagli ingressi casi d'uso, requisiti, change di OpenSpec con la sezione dei casi d'uso di `proposal.md`, collegamenti dichiarati e marcatori di tracciamento, con gli ingressi mancanti, gli errori di lettura e le discrepanze degli ingressi."]
+trigger = "Servono gli ingressi del progetto verificato."
+scenario = [
+  "Il sistema legge dalla configurazione della verifica i percorsi dei tre tipi di ingresso (assunzione A7).",
+  "Il sistema legge i diagrammi nei file dei casi d'uso e ne ricava attori, casi d'uso e relazioni (assunzioni A2 e A3).",
+  "Il sistema legge il testo dei casi d'uso e ne ricava le voci, i passi e gli scenari (assunzione A4).",
+  "Il sistema associa il testo di ogni caso d'uso al caso d'uso dei diagrammi con lo stesso identificativo.",
+  "Il sistema legge le specifiche di OpenSpec: i requisiti delle specifiche principali e dei change non archiviati, ciascuno con i casi d'uso dichiarati come origine, e il `proposal.md`, con la sua sezione dei casi d'uso, e il `design.md` di ogni change non archiviato (assunzione A5).",
+  "Il sistema legge nel codice e nei test i marcatori di tracciamento e ne ricava le parti di codice collegate ai requisiti (assunzioni A11 e A12).",
+  "Il sistema confronta gli identificativi letti e rileva le discrepanze degli ingressi (assunzione A28).",
+]
+note = [
+  "La lettura non interpella il modello linguistico.",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema annota che la configurazione della verifica manca e termina senza leggere altri file.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Non si trova alcun file dei casi d'uso"
+passi = [
+  "Il sistema registra i casi d'uso come ingresso mancante e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "2b. Un diagramma dei casi d'uso non rispetta il formato concordato"
+passi = [
+  "Il sistema registra un errore di lettura con file, riga e motivo, esclude i casi d'uso che non riesce a leggere e prosegue con gli altri file (assunzione A8).",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Il testo di un caso d'uso non rispetta il formato concordato"
+passi = [
+  "Il sistema registra un errore di lettura con file, riga e motivo, esclude il testo che non riesce a leggere e prosegue con gli altri file (assunzione A8).",
+]
+
+[[uc.alternativo]]
+titolo = "5a. Non si trova la cartella di OpenSpec"
+passi = [
+  "Il sistema registra le specifiche come ingresso mancante e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "5b. Il `proposal.md` di un change non ha la sezione dei casi d'uso"
+passi = [
+  "Il sistema registra l'avviso «change senza casi d'uso» e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "5c. Un change non archiviato non ha `proposal.md` o `design.md`"
+passi = [
+  "Il sistema registra il file come ingresso mancante del change e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "5d. Un file delle specifiche non rispetta il formato concordato"
+passi = [
+  "Il sistema registra un errore di lettura con file, riga e motivo, esclude i requisiti che non riesce a leggere e prosegue con gli altri file (assunzione A8).",
+]
+
+[[uc.alternativo]]
+titolo = "6a. Non si trova alcun file di codice"
+passi = [
+  "Il sistema registra il codice come ingresso mancante e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "6b. Un file di codice non rispetta il formato concordato"
+passi = [
+  "Il sistema registra un errore di lettura con file, riga e motivo, esclude i marcatori di quel file e prosegue con gli altri file (assunzione A8).",
+]
+
+# --- Dai casi d'uso alla proposta ---
+
+[[uc]]
+id = "UC5"
+titolo = "preparazione della pre-proposta di un change"
+attori = ["sviluppatore"]
+secondari = ["modello"]
+include = ["UC4.1"]
+diagramma = "UC5"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Il sistema ha registrato la pre-proposta del change: i casi d'uso del progetto indicati, con i loro diagrammi e l'interpretazione del modello linguistico, nella forma che la sezione dei casi d'uso di `proposal.md` deve riportare."]
+trigger = "Lo sviluppatore ha scelto i casi d'uso del progetto da realizzare con un nuovo change di OpenSpec."
+scenario = [
+  "Lo sviluppatore chiede la pre-proposta di un change, indicandone il nome e i casi d'uso del progetto da cui nasce.",
+  "Il sistema esegue la lettura degli ingressi (UC4.1).",
+  "Il sistema raccoglie diagramma e testo di ogni caso d'uso indicato.",
+  "Per ogni caso d'uso il sistema invia al modello linguistico diagramma e testo e chiede l'interpretazione: l'obiettivo dell'attore primario, il comportamento atteso nello scenario principale e negli scenari alternativi, le ambiguità che il testo lascia aperte.",
+  "Il modello linguistico restituisce l'interpretazione, indicando per ogni parte i passi o gli scenari del caso d'uso a cui si riferisce.",
+  "Il sistema controlla la risposta: passi e scenari citati esistenti nel caso d'uso.",
+  "Il sistema compone la pre-proposta: per ogni caso d'uso identificativo, titolo, diagramma e interpretazione, nella forma della sezione dei casi d'uso di `proposal.md` (assunzione A5).",
+  "Il sistema registra la pre-proposta nella cartella dei risultati con il nome del change.",
+  "Il sistema mostra la pre-proposta allo sviluppatore, con l'indicazione di avviare a partire da essa la proposta di OpenSpec e di dare al change lo stesso nome della pre-proposta.",
+]
+note = [
+  "La proposta la scrive OpenSpec: le regole di SpecCheck nella sua configurazione chiedono di riportare la pre-proposta in `proposal.md` (assunzione A17). SpecCheck non scrive i file del change (assunzione A24).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Esiste già una pre-proposta con lo stesso nome"
+passi = [
+  "Il sistema mostra la pre-proposta esistente e chiede se sostituirla.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore non conferma la sostituzione"
+passi = [
+  "Il sistema termina senza modificare la pre-proposta.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una pre-proposta.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Un identificativo indicato non esiste"
+passi = [
+  "Il sistema indica che l'identificativo non esiste, elenca gli identificativi letti e termina senza registrare una pre-proposta.",
+]
+
+[[uc.alternativo]]
+titolo = "3b. Un caso d'uso indicato ne include altri"
+passi = [
+  "Il sistema raccoglie anche diagramma e testo dei casi d'uso inclusi.",
+]
+
+[[uc.alternativo]]
+titolo = "4a. I testi da inviare per un caso d'uso superano il limite di dimensione"
+passi = [
+  "Il sistema non invia la richiesta per quel caso d'uso e annota che l'interpretazione non è stata ottenuta, con il motivo (assunzione A15).",
+]
+
+[[uc.alternativo]]
+titolo = "6a. La risposta non supera il controllo"
+passi = [
+  "Il sistema ripete una volta la richiesta, indicando al modello linguistico che cosa non va.",
+  "Se anche la seconda risposta non supera il controllo, il sistema annota che l'interpretazione non è stata ottenuta, con il motivo.",
+]
+
+[[uc.alternativo]]
+titolo = "7a. L'interpretazione di un caso d'uso non è stata ottenuta"
+passi = [
+  "Il sistema riporta il caso d'uso senza interpretazione, con il motivo, e al passo 9 lo indica allo sviluppatore.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Il modello linguistico non risponde"
+passi = [
+  "Il sistema non invia altre richieste e annota per ogni caso d'uso non ancora interpretato che l'interpretazione non è stata ottenuta, con il motivo (assunzione A19).",
+  "Lo scenario prosegue dal passo 7.",
+]
+
+[[uc.alternativo]]
+titolo = "*b. Il consumo raggiunge il limite di consumo configurato"
+passi = [
+  "Il sistema non invia altre richieste e annota per ogni caso d'uso non ancora interpretato che l'interpretazione non è stata ottenuta, con il motivo (assunzione A19).",
+  "Lo scenario prosegue dal passo 7.",
+]
+
+[[uc]]
+id = "UC6"
+titolo = "elicitazione dei casi d'uso"
+attori = ["sviluppatore"]
+secondari = ["modello"]
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Lo sviluppatore dispone del testo di nuovi casi d'uso nel formato concordato, da salvare tra i casi d'uso del progetto."]
+trigger = "Lo sviluppatore ha un obiettivo del progetto per cui non esistono ancora casi d'uso."
+scenario = [
+  "Lo sviluppatore chiede l'elicitazione dei casi d'uso, descrivendo l'obiettivo.",
+  "Il sistema chiede al modello linguistico la prossima domanda su attori, obiettivi, scenari ed eccezioni, e la mostra allo sviluppatore.",
+  "Lo sviluppatore risponde alla domanda.",
+  "I passi 2 e 3 si ripetono finché il modello linguistico non ha più domande.",
+  "Il sistema chiede al modello linguistico i casi d'uso nel formato concordato, con diagramma e testo.",
+  "Il sistema controlla la forma dei casi d'uso proposti con le regole della lettura degli ingressi.",
+  "Il sistema mostra i casi d'uso proposti e i loro errori di lettura, senza salvarli nel progetto.",
+]
+note = [
+  "Nasce dalla proposta del proponente di una skill che intervista l'utente (decisione VE-2026-11-17.1). Lo sviluppatore salva i casi d'uso che approva: SpecCheck non scrive i file del progetto (assunzione A24).",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Lo sviluppatore chiede di concludere l'intervista"
+passi = [
+  "Lo scenario prosegue dal passo 5 con le risposte date fin qui.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Il modello linguistico non risponde"
+passi = [
+  "Il sistema lo indica, mostra le risposte date fin qui e termina.",
+]
+
+# --- Verifica del tracciamento ---
+
+[[uc]]
+id = "UC7"
+titolo = "verifica tra casi d'uso e requisiti"
+attori = ["sviluppatore"]
+include = ["UC4.1", "UC7.1", "UC7.2"]
+diagramma = "UC7"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Il sistema ha registrato una verifica tra casi d'uso e requisiti con l'esito di ogni caso d'uso del progetto nel suo ambito, le discrepanze e gli avvisi, e ha aggiornato l'esito corrente di quei casi d'uso."]
+trigger = "Sono cambiati i casi d'uso o le specifiche dei requisiti del progetto."
+scenario = [
+  "Lo sviluppatore chiede la verifica tra casi d'uso e requisiti di tutto il progetto.",
+  "Il sistema esegue la lettura degli ingressi (UC4.1).",
+  "Il sistema raccoglie i collegamenti dichiarati tra i casi d'uso del progetto dell'ambito e i requisiti del progetto (assunzione A5).",
+  "Il sistema esegue la deduzione dei collegamenti tra casi d'uso e requisiti (UC7.1).",
+  "Per ogni caso d'uso del progetto dell'ambito con almeno un requisito collegato il sistema esegue il giudizio di rispondenza (UC7.2).",
+  "Il sistema calcola l'esito di ogni caso d'uso del progetto dell'ambito con la regola dell'assunzione A9.",
+  "Il sistema ricava dagli esiti le discrepanze e gli avvisi (assunzione A16).",
+  "Il sistema registra la verifica con data, ambito, esiti, discrepanze e avvisi.",
+  "Il sistema aggiorna l'esito corrente dei casi d'uso del progetto dell'ambito (assunzione A20).",
+  "Il sistema mostra il riepilogo della verifica: casi d'uso per esito, discrepanze per gravità e avvisi.",
+]
+note = [
+  "SpecCheck verifica e non corregge: il riepilogo indica che cosa non va e non modifica i file del progetto (assunzione A24).",
+  "Se registrati, il riepilogo mostra anche il modello usato e il consumo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore indica un modello linguistico per questa verifica"
+passi = [
+  "La deduzione e i giudizi di questa verifica usano il modello indicato (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1c. Lo sviluppatore chiede la verifica di un solo caso d'uso del progetto"
+passi = [
+  "L'ambito della verifica è quel caso d'uso, con tutti i requisiti del progetto come candidati della deduzione.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "2b. Non si legge alcun caso d'uso o alcun requisito"
+passi = [
+  "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Il caso d'uso indicato nello scenario 1c non esiste"
+passi = [
+  "Il sistema indica che l'identificativo non esiste, elenca gli identificativi letti e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "6a. Un giudizio o una deduzione non sono stati ottenuti perché il modello linguistico non ha risposto o il consumo ha raggiunto il limite"
+passi = [
+  "Al passo 8 il sistema registra la verifica come incompleta, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Lo sviluppatore interrompe la verifica"
+passi = [
+  "Il sistema non invia altre richieste al modello linguistico.",
+  "Lo scenario prosegue dal passo 6; al passo 8 il sistema registra la verifica come interrotta, con i giudizi già ottenuti.",
+]
+
+[[uc]]
+id = "UC7.1"
+titolo = "deduzione dei collegamenti tra casi d'uso e requisiti"
+secondari = ["modello"]
+pre = ["Il sistema ha raccolto i collegamenti dichiarati tra i casi d'uso e i requisiti del progetto."]
+post = ["Il sistema ha registrato i collegamenti dedotti, distinti da quelli dichiarati, oppure ha annotato perché non ha potuto dedurli."]
+trigger = "Servono i collegamenti che gli ingressi non dichiarano."
+scenario = [
+  "Il sistema individua, nell'ambito della verifica in corso, i casi d'uso del progetto senza requisiti dichiarati e i requisiti funzionali del progetto senza casi d'uso dichiarati.",
+  "Per ogni caso d'uso individuato il sistema invia al modello linguistico il caso d'uso e l'elenco dei requisiti candidati, con identificativo e testo, e chiede quali lo riportano, con la motivazione.",
+  "Per ogni requisito individuato il sistema invia al modello linguistico il requisito e l'elenco dei casi d'uso candidati, con identificativo e titolo, e chiede da quali deriva, con la motivazione.",
+  "Il modello linguistico restituisce i collegamenti proposti, ciascuno con la motivazione.",
+  "Il sistema scarta le proposte che citano identificativi inesistenti e registra le altre come collegamenti dedotti (assunzione A6).",
+]
+note = [
+  "I requisiti candidati sono tutti i requisiti del progetto oppure, nella verifica di un change, i requisiti del change. I casi d'uso candidati sono quelli dell'ambito della verifica oppure, nella verifica di un requisito, tutti quelli del progetto. Il sistema non modifica i file del progetto (assunzione A24).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Nell'ambito non ci sono casi d'uso senza requisiti dichiarati né requisiti funzionali senza casi d'uso dichiarati"
+passi = [
+  "Il sistema termina la deduzione senza interpellare il modello linguistico.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Il consumo della verifica ha già raggiunto il limite, oppure il modello linguistico non ha risposto a una richiesta precedente della stessa verifica"
+passi = [
+  "Il sistema non invia richieste e annota per ogni caso d'uso e requisito individuato che la deduzione non è stata eseguita, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "2a. I testi da inviare per un caso d'uso superano il limite di dimensione"
+passi = [
+  "Il sistema non invia la richiesta e annota per quel caso d'uso che la deduzione non è stata eseguita, con il motivo (assunzione A15).",
+]
+
+[[uc.alternativo]]
+titolo = "3a. I testi da inviare per un requisito superano il limite di dimensione"
+passi = [
+  "Il sistema non invia la richiesta e annota per quel requisito che la deduzione non è stata eseguita, con il motivo (assunzione A15).",
+]
+
+[[uc.alternativo]]
+titolo = "4a. Il modello linguistico non propone alcun collegamento per un caso d'uso o per un requisito"
+passi = [
+  "Il sistema annota che per quel caso d'uso o requisito la deduzione è stata eseguita senza collegamenti.",
+]
+
+[[uc.alternativo]]
+titolo = "5a. Il sistema ha registrato collegamenti dedotti"
+passi = [
+  "Il sistema propone per ogni collegamento dedotto il testo con cui dichiararlo negli ingressi.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Il modello linguistico non risponde"
+passi = [
+  "Il sistema non invia altre richieste e annota per ogni caso d'uso e requisito non ancora esaminato che la deduzione non è stata eseguita, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "*b. Il consumo della verifica raggiunge il limite di consumo configurato"
+passi = [
+  "Il sistema non invia altre richieste e annota per ogni caso d'uso e requisito non ancora esaminato che la deduzione non è stata eseguita, con il motivo (assunzione A19).",
+]
+
+[[uc]]
+id = "UC7.2"
+titolo = "giudizio di rispondenza di un caso d'uso"
+secondari = ["modello"]
+pre = ["Il caso d'uso del progetto ha almeno un elemento delle specifiche collegato."]
+post = ["Il sistema ha registrato il giudizio di rispondenza del caso d'uso, con l'esito di ogni elemento delle specifiche collegato, i passi e gli scenari scoperti, le motivazioni e le citazioni, oppure ha annotato perché non l'ha ottenuto."]
+trigger = "Serve il giudizio di rispondenza di un caso d'uso del progetto."
+scenario = [
+  "Il sistema invia al modello linguistico il caso d'uso del progetto, cioè attori, relazioni e testo, con il testo di tutti gli elementi delle specifiche collegati.",
+  "Il modello linguistico restituisce per ogni elemento delle specifiche un esito, con la motivazione e le citazioni dei testi che la sostengono, e l'elenco dei passi e degli scenari del caso d'uso che nessun elemento delle specifiche riporta.",
+  "Il sistema controlla la risposta: esiti ammessi, motivazioni presenti, citazioni che compaiono testualmente nei testi inviati, identificativi esistenti.",
+  "Il sistema registra il giudizio.",
+]
+note = [
+  "Gli esiti di un elemento delle specifiche rispetto al caso d'uso sono: «coerente», «incoerente», «non pertinente», «non determinabile». La mancata coincidenza del capitolato è «non determinabile» se non si capisce se i testi trattano lo stesso argomento, «non pertinente» se trattano argomenti diversi (assunzione A9).",
+  "Il giudizio riguarda sempre il caso d'uso con tutti i suoi elementi delle specifiche collegati. Il sistema registra con il giudizio il modello linguistico che lo ha formulato e il consumo della richiesta (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Caso d'uso ed elementi delle specifiche collegati sono invariati dall'ultimo giudizio con lo stesso modello"
+passi = [
+  "Il sistema riusa il giudizio precedente senza interpellare il modello linguistico, lo segna come riusato e termina (assunzione A26).",
+]
+
+[[uc.alternativo]]
+titolo = "1b. I testi da inviare superano il limite di dimensione"
+passi = [
+  "Il sistema non invia la richiesta, annota che il giudizio non è stato ottenuto, con il motivo, e termina (assunzione A15).",
+]
+
+[[uc.alternativo]]
+titolo = "1c. Il consumo della verifica ha già raggiunto il limite, oppure il modello linguistico non ha risposto a una richiesta precedente della stessa verifica"
+passi = [
+  "Il sistema non invia la richiesta, annota che il giudizio non è stato ottenuto, con il motivo, e termina (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "3a. La risposta non supera il controllo"
+passi = [
+  "Il sistema ripete una volta la richiesta, indicando al modello linguistico che cosa non va.",
+  "Se anche la seconda risposta non supera il controllo, il sistema annota che il giudizio non è stato ottenuto, con il motivo.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Il modello linguistico non risponde"
+passi = [
+  "Il sistema annota che il giudizio non è stato ottenuto, con il motivo.",
+]
+
+[[uc]]
+id = "UC8"
+titolo = "verifica tra requisiti e codice"
+attori = ["sviluppatore"]
+include = ["UC4.1", "UC8.1", "UC8.2"]
+diagramma = "UC8"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Il sistema ha registrato una verifica tra requisiti e codice con l'esito di ogni requisito del progetto, le discrepanze e gli avvisi, e ha aggiornato l'esito corrente dei requisiti."]
+trigger = "È cambiato il codice del progetto."
+scenario = [
+  "Lo sviluppatore chiede la verifica tra requisiti e codice di tutto il progetto.",
+  "Il sistema esegue la lettura degli ingressi (UC4.1).",
+  "Il sistema raccoglie per ogni requisito del progetto le parti di codice e i test collegati dai marcatori di tracciamento (assunzione A12).",
+  "Il sistema esegue la deduzione del codice collegato ai requisiti (UC8.1).",
+  "Per ogni requisito funzionale con codice collegato il sistema esegue il giudizio di implementazione (UC8.2).",
+  "Il sistema assegna gli esiti che non richiedono il modello, cioè «non implementato», «non verificabile sul codice» e «non giudicato» (assunzioni A9 e A14).",
+  "Il sistema ricava dagli esiti avanzamento, discrepanze e avvisi (assunzione A16).",
+  "Il sistema registra la verifica con data, ambito, esiti, discrepanze e avvisi.",
+  "Il sistema aggiorna l'esito corrente dei requisiti del progetto (assunzione A20).",
+  "Il sistema mostra il riepilogo della verifica: requisiti per esito, discrepanze per gravità e avvisi.",
+]
+note = [
+  "SpecCheck verifica e non corregge: il riepilogo indica che cosa non va e non modifica i file del progetto (assunzione A24).",
+  "Se registrati, il riepilogo mostra anche il modello usato e il consumo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore indica un modello linguistico per questa verifica"
+passi = [
+  "La deduzione e i giudizi di questa verifica usano il modello indicato (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1c. Lo sviluppatore chiede anche il codice che non deriva dai requisiti"
+passi = [
+  "Dopo il passo 5 il sistema individua le parti del codice che non derivano da alcun requisito del progetto e al passo 10 le mostra nel riepilogo.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "2b. Non si legge alcun requisito o alcun file di codice"
+passi = [
+  "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "6a. Un giudizio o una deduzione non sono stati ottenuti perché il modello linguistico non ha risposto o il consumo ha raggiunto il limite"
+passi = [
+  "Al passo 8 il sistema registra la verifica come incompleta, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "7a. Un requisito è modificato o rimosso da un change non archiviato"
+passi = [
+  "Il sistema registra per quel requisito l'avviso «modifica in corso», con il nome del change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Lo sviluppatore interrompe la verifica"
+passi = [
+  "Il sistema non invia altre richieste al modello linguistico.",
+  "Lo scenario prosegue dal passo 6; al passo 8 il sistema registra la verifica come interrotta, con i giudizi già ottenuti.",
+]
+
+[[uc]]
+id = "UC8.1"
+titolo = "deduzione del codice collegato ai requisiti"
+secondari = ["modello"]
+pre = ["Il sistema ha raccolto le parti di codice collegate dai marcatori di tracciamento."]
+post = ["Il sistema ha registrato le parti di codice collegate per deduzione, distinte da quelle dichiarate, oppure ha annotato perché non ha potuto dedurle."]
+trigger = "Servono le parti di codice che i marcatori non collegano."
+scenario = [
+  "Il sistema individua, nell'ambito della verifica in corso, i requisiti funzionali del progetto senza marcatori di tracciamento.",
+  "Per ogni requisito individuato il sistema invia al modello linguistico il testo del requisito e una descrizione sintetica del codice del progetto (assunzione A6).",
+  "Il modello linguistico indica le parti di codice che realizzano il requisito, con la motivazione.",
+  "Il sistema scarta le proposte che indicano parti di codice inesistenti e registra le altre come collegamenti dedotti.",
+]
+note = [
+  "Il sistema non modifica i file del progetto (assunzione A24).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Ogni requisito funzionale dell'ambito ha marcatori di tracciamento"
+passi = [
+  "Il sistema termina la deduzione senza interpellare il modello linguistico.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Il consumo della verifica ha già raggiunto il limite, oppure il modello linguistico non ha risposto a una richiesta precedente della stessa verifica"
+passi = [
+  "Il sistema non invia richieste e annota per ogni requisito individuato che la deduzione non è stata eseguita, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "2a. I testi da inviare per un requisito superano il limite di dimensione"
+passi = [
+  "Il sistema non invia la richiesta e annota per quel requisito che la deduzione non è stata eseguita, con il motivo (assunzione A15).",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Il modello linguistico non indica alcuna parte di codice per un requisito"
+passi = [
+  "Il sistema annota che per quel requisito la deduzione è stata eseguita senza collegamenti.",
+]
+
+[[uc.alternativo]]
+titolo = "4a. Il sistema ha registrato collegamenti dedotti"
+passi = [
+  "Il sistema propone per ogni collegamento dedotto il marcatore da aggiungere nel codice.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Il modello linguistico non risponde"
+passi = [
+  "Il sistema non invia altre richieste e annota per ogni requisito non ancora esaminato che la deduzione non è stata eseguita, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "*b. Il consumo della verifica raggiunge il limite di consumo configurato"
+passi = [
+  "Il sistema non invia altre richieste e annota per ogni requisito non ancora esaminato che la deduzione non è stata eseguita, con il motivo (assunzione A19).",
+]
+
+[[uc]]
+id = "UC8.2"
+titolo = "giudizio di implementazione di un requisito"
+secondari = ["modello"]
+pre = ["Il requisito funzionale del progetto ha codice collegato."]
+post = ["Il sistema ha registrato il giudizio di implementazione del requisito, con esito, descrizione del comportamento del codice, parti del requisito non realizzate, parti di codice non pertinenti, motivazione ed evidenze, oppure ha annotato perché non l'ha ottenuto."]
+trigger = "Serve il giudizio di implementazione di un requisito funzionale del progetto."
+scenario = [
+  "Il sistema invia al modello linguistico il testo del requisito, con i suoi scenari, i casi d'uso del progetto da cui deriva e le parti di codice e i test collegati.",
+  "Il modello linguistico restituisce per ogni parte collegata se riguarda il requisito, la descrizione del comportamento delle parti che lo riguardano, l'esito del confronto con il requisito con la motivazione, le parti del requisito non realizzate e le evidenze, ciascuna con file e righe.",
+  "Il sistema controlla la risposta: esito ammesso, descrizione e motivazione presenti, file e righe esistenti tra quelli inviati.",
+  "Il sistema registra il giudizio.",
+]
+note = [
+  "Gli esiti sono: «implementato», «parzialmente implementato», «non conforme» (il codice collegato realizza un comportamento diverso da quello richiesto), «non implementato» (il codice collegato non realizza il requisito), «non determinabile» (assunzione A14).",
+  "Il sistema non esegue il codice né i test del progetto: il giudizio nasce dalla lettura (assunzione A13). Il sistema registra con il giudizio il modello linguistico che lo ha formulato e il consumo della richiesta (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Requisito e codice collegato sono invariati dall'ultimo giudizio con lo stesso modello"
+passi = [
+  "Il sistema riusa il giudizio precedente senza interpellare il modello linguistico, lo segna come riusato e termina (assunzione A26).",
+]
+
+[[uc.alternativo]]
+titolo = "1b. I testi e il codice da inviare superano il limite di dimensione"
+passi = [
+  "Il sistema non invia la richiesta, annota che il giudizio non è stato ottenuto, con il motivo, e termina (assunzione A15).",
+]
+
+[[uc.alternativo]]
+titolo = "1c. Il consumo della verifica ha già raggiunto il limite, oppure il modello linguistico non ha risposto a una richiesta precedente della stessa verifica"
+passi = [
+  "Il sistema non invia la richiesta, annota che il giudizio non è stato ottenuto, con il motivo, e termina (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "3a. La risposta non supera il controllo"
+passi = [
+  "Il sistema ripete una volta la richiesta, indicando al modello linguistico che cosa non va.",
+  "Se anche la seconda risposta non supera il controllo, il sistema annota che il giudizio non è stato ottenuto, con il motivo.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Il modello linguistico non risponde"
+passi = [
+  "Il sistema annota che il giudizio non è stato ottenuto, con il motivo.",
+]
+
+[[uc]]
+id = "UC9"
+titolo = "verifica di un change"
+attori = ["sviluppatore", "agente"]
+include = ["UC4.1", "UC7.1", "UC7.2"]
+diagramma = "UC9"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Il sistema ha registrato una verifica di un change, con l'esito di ogni caso d'uso da cercare, i casi d'uso non trovati nella proposta, le discrepanze e gli avvisi, come ultima verifica del change."]
+trigger = "Un change di OpenSpec è pronto per l'applicazione."
+scenario = [
+  "Lo sviluppatore o l'agente di OpenCode chiede la verifica di un change, indicandone il nome.",
+  "Il sistema esegue la lettura degli ingressi (UC4.1).",
+  "Il sistema raccoglie i casi d'uso da cercare: quelli della pre-proposta registrata con il nome del change oppure, se non c'è, quelli della sezione dei casi d'uso di `proposal.md` (assunzione A9).",
+  "Il sistema raccoglie come elementi delle specifiche collegati a ogni caso d'uso da cercare `proposal.md`, senza la sua sezione dei casi d'uso, `design.md` e i requisiti del change che lo dichiarano come origine.",
+  "Il sistema esegue la deduzione dei collegamenti tra casi d'uso e requisiti (UC7.1) nell'ambito del change.",
+  "Per ogni caso d'uso da cercare il sistema esegue il giudizio di rispondenza (UC7.2).",
+  "Il sistema calcola l'esito di ogni caso d'uso con la regola dell'assunzione A9.",
+  "Il sistema ricava dagli esiti le discrepanze e gli avvisi, compresi i casi d'uso non trovati nella proposta (assunzione A16).",
+  "Il sistema registra la verifica di un change con data, esiti, discrepanze e avvisi.",
+  "Il sistema sostituisce con questa verifica l'ultima verifica del change (assunzione A20).",
+  "Il sistema mostra in forma testuale il riepilogo: esiti dei casi d'uso con le motivazioni, casi d'uso non trovati nella proposta, discrepanze per gravità e avvisi.",
+]
+note = [
+  "La verifica precede l'applicazione del change: le regole di SpecCheck nella configurazione di OpenSpec e la skill della verifica di un change la chiedono all'agente prima di scrivere il codice (decisione VE-2026-11-17.4, assunzioni A23 e A25).",
+  "Quando la chiede l'agente, il riepilogo arriva all'agente, che lo riferisce allo sviluppatore. SpecCheck verifica e non corregge (assunzione A24).",
+  "Se registrati, il riepilogo mostra anche il modello usato e il consumo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Il change indicato non esiste"
+passi = [
+  "Il sistema lo indica, elenca i change letti e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "3b. Il change non ha né una pre-proposta registrata con il suo nome né la sezione dei casi d'uso in `proposal.md`"
+passi = [
+  "Il sistema lo indica e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "3c. Nessuna pre-proposta è registrata con il nome del change, ma `proposal.md` ha la sezione dei casi d'uso"
+passi = [
+  "Il sistema registra l'avviso «pre-proposta non registrata» e prosegue con i casi d'uso della sezione di `proposal.md`.",
+]
+
+[[uc.alternativo]]
+titolo = "3d. Un caso d'uso della pre-proposta registrata non compare nella sezione dei casi d'uso di `proposal.md`"
+passi = [
+  "Il sistema registra per quel caso d'uso la discrepanza alta «caso d'uso non trovato nella proposta» e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "3e. Un caso d'uso da cercare non esiste tra i casi d'uso letti"
+passi = [
+  "Il sistema registra la discrepanza degli ingressi per quel caso d'uso, non lo giudica e prosegue.",
+]
+
+[[uc.alternativo]]
+titolo = "7a. Un giudizio o una deduzione non sono stati ottenuti perché il modello linguistico non ha risposto o il consumo ha raggiunto il limite"
+passi = [
+  "Al passo 9 il sistema registra la verifica come incompleta, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "8a. La verifica ha almeno una discrepanza alta"
+passi = [
+  "Al passo 11 il riepilogo indica di non applicare il change finché le discrepanze alte non sono risolte.",
+]
+
+[[uc.alternativo]]
+titolo = "*a. Lo sviluppatore interrompe la verifica"
+passi = [
+  "Il sistema non invia altre richieste al modello linguistico.",
+  "Lo scenario prosegue dal passo 7; al passo 9 il sistema registra la verifica come interrotta, con i giudizi già ottenuti.",
+]
+
+[[uc]]
+id = "UC10"
+titolo = "verifica di un requisito"
+attori = ["agente"]
+include = ["UC4.1", "UC7.1", "UC7.2", "UC8.1", "UC8.2"]
+diagramma = "UC10"
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Il sistema ha registrato una verifica di un requisito, con ambito il requisito e i casi d'uso collegati, ha aggiornato l'esito corrente del requisito e dei casi d'uso collegati e ha restituito all'agente esiti, motivazioni, evidenze e discrepanze."]
+trigger = "L'agente di OpenCode ha scritto o modificato il codice di un requisito del progetto."
+scenario = [
+  "L'agente di OpenCode chiede la verifica di un requisito del progetto, indicandone l'identificativo.",
+  "Il sistema esegue la lettura degli ingressi (UC4.1).",
+  "Il sistema raccoglie i casi d'uso del progetto che il requisito dichiara come origine, le parti di codice e i test che lo citano con un marcatore di tracciamento e, come candidati per la deduzione, tutti i casi d'uso del progetto.",
+  "Il sistema esegue la deduzione dei collegamenti tra casi d'uso e requisiti (UC7.1).",
+  "Il sistema esegue la deduzione del codice collegato ai requisiti (UC8.1).",
+  "Per ogni caso d'uso collegato al requisito il sistema esegue il giudizio di rispondenza (UC7.2), con tutti i requisiti collegati a quel caso d'uso: dichiarati, dedotti in questa verifica o dedotti in verifiche precedenti.",
+  "Se il requisito è funzionale e ha codice collegato, il sistema esegue il giudizio di implementazione (UC8.2).",
+  "Il sistema calcola gli esiti con le regole delle assunzioni A9 e A14, compresi quelli che non richiedono il modello.",
+  "Il sistema ricava dagli esiti avanzamento, discrepanze e avvisi (assunzione A16).",
+  "Il sistema registra la verifica di un requisito con data, ambito, esiti, discrepanze e avvisi.",
+  "Il sistema aggiorna l'esito corrente del requisito e dei casi d'uso collegati (assunzione A20).",
+  "Il sistema restituisce all'agente, in forma testuale, gli esiti, le motivazioni, le evidenze e le discrepanze.",
+]
+note = [
+  "L'agente riferisce l'esito allo sviluppatore nella sessione. La skill della verifica di un requisito descrive all'agente quando chiederla (assunzione A25). SpecCheck verifica e non corregge (assunzione A24).",
+]
+
+[[uc.alternativo]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema restituisce all'agente il rifiuto con il motivo e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema restituisce all'agente l'indicazione che manca la configurazione della verifica, con il rimando a come crearla, e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "2b. Non si legge alcun requisito o alcun file di codice"
+passi = [
+  "Il sistema restituisce all'agente l'indicazione dell'ingresso mancante e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. L'identificativo indicato non esiste"
+passi = [
+  "Il sistema restituisce all'agente l'errore e gli identificativi dei requisiti letti, e termina senza registrare una verifica.",
+]
+
+[[uc.alternativo]]
+titolo = "6a. Il requisito è funzionale, non ha casi d'uso collegati e la deduzione è stata eseguita"
+passi = [
+  "Il sistema registra la discrepanza «requisito funzionale senza caso d'uso».",
+  "Lo scenario prosegue dal passo 7.",
+]
+
+[[uc.alternativo]]
+titolo = "6b. Il requisito è funzionale, non ha casi d'uso collegati e la deduzione non è stata eseguita"
+passi = [
+  "Il sistema registra l'avviso «non giudicato», con il motivo.",
+  "Lo scenario prosegue dal passo 7.",
+]
+
+[[uc.alternativo]]
+titolo = "6c. Il requisito non è funzionale e non ha casi d'uso collegati"
+passi = [
+  "Lo scenario prosegue dal passo 7.",
+]
+
+[[uc.alternativo]]
+titolo = "8a. Un giudizio o una deduzione non sono stati ottenuti perché il modello linguistico non ha risposto o il consumo ha raggiunto il limite"
+passi = [
+  "Al passo 10 il sistema registra la verifica come incompleta, con il motivo (assunzione A19).",
+]
+
+[[uc.alternativo]]
+titolo = "9a. Il requisito è modificato da un change non archiviato"
+passi = [
+  "Il sistema registra l'avviso «modifica in corso», con il nome del change, al posto della discrepanza «requisito non conforme» (assunzione A16).",
+]
+
+# --- Consultazione degli esiti ---
+
+[[uc]]
+id = "UC11"
+titolo = "consultazione della dashboard"
+attori = ["sviluppatore"]
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Lo sviluppatore vede l'avanzamento, le discrepanze e gli avvisi secondo gli esiti correnti e gli esiti delle verifiche dei change."]
+trigger = "Una verifica è terminata, oppure lo sviluppatore riprende il lavoro sul progetto."
+scenario = [
+  "Lo sviluppatore apre la dashboard da OpenCode.",
+  "Il sistema mostra per ogni tipo di verifica la data, l'ambito e lo stato dell'ultima verifica registrata.",
+  "Il sistema mostra l'avanzamento: casi d'uso del progetto per esito corrente, con la quota di quelli coperti, e requisiti per esito corrente sul codice, con la quota di quelli implementati; quanti casi d'uso e requisiti dell'ultima lettura degli ingressi non sono mai stati verificati e quanti esiti si basano su collegamenti dedotti.",
+  "Il sistema mostra per ogni change di OpenSpec non archiviato la data e lo stato dell'ultima verifica del change, con i casi d'uso per esito e quelli non trovati nella proposta.",
+  "Il sistema mostra la catena del tracciamento: per ogni caso d'uso del progetto i requisiti collegati e, per ciascuno, l'esito sul codice e il numero di test collegati.",
+  "Il sistema mostra le discrepanze in ordine di gravità, ciascuna con gravità, tipo, casi d'uso, requisiti o file coinvolti e una motivazione breve, e poi gli avvisi.",
+]
+note = [
+  "La dashboard non interpella il modello linguistico ed è a caratteri, salvo la dashboard grafica opzionale dello scenario 1b (assunzioni A1 e A20).",
+  "L'esito corrente di un caso d'uso viene dall'ultima verifica tra casi d'uso e requisiti o di un requisito che lo comprende; quello di un requisito dall'ultima verifica tra requisiti e codice o di un requisito che lo comprende. Le verifiche di un change non lo cambiano (assunzione A20).",
+  "Gravità delle discrepanze e avvisi sono fissati dall'assunzione A16.",
+]
+
+[[uc.alternativo]]
+titolo = "1a. Lo sviluppatore apre la dashboard dal terminale, fuori da OpenCode"
+passi = [
+  "Il sistema mostra lo stesso contenuto nel terminale.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore apre la dashboard grafica"
+passi = [
+  "Il sistema mostra lo stesso contenuto in una pagina HTML, in cui lo sviluppatore esplora le discrepanze.",
+]
+
+[[uc.alternativo]]
+titolo = "2a. Non è stata registrata alcuna verifica"
+passi = [
+  "Il sistema lo indica, propone i comandi per avviare una verifica e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "2b. I file del progetto sono cambiati dopo l'ultima verifica"
+passi = [
+  "Il sistema avvisa che gli esiti mostrati possono non essere aggiornati e indica i file cambiati.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Esiste una verifica precedente dello stesso tipo e dello stesso ambito"
+passi = [
+  "Il sistema mostra accanto all'avanzamento che cosa è cambiato: discrepanze nuove, discrepanze risolte ed esiti cambiati.",
+]
+
+[[uc.alternativo]]
+titolo = "4a. Un change non archiviato non è mai stato verificato"
+passi = [
+  "Il sistema lo indica come mai verificato.",
+]
+
+[[uc.alternativo]]
+titolo = "5a. Il progetto fornisce un rapporto di esecuzione dei test"
+passi = [
+  "Il sistema mostra anche l'ultimo esito dei test collegati a ogni requisito.",
+]
+
+[[uc]]
+id = "UC12"
+titolo = "consultazione del dettaglio di un caso d'uso del progetto"
+attori = ["sviluppatore"]
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Lo sviluppatore vede il tracciamento del caso d'uso fino al codice, con motivazioni ed evidenze."]
+trigger = "La dashboard mostra una discrepanza o un esito su un caso d'uso del progetto."
+scenario = [
+  "Lo sviluppatore chiede il dettaglio di un caso d'uso del progetto, indicandone l'identificativo.",
+  "Il sistema mostra il caso d'uso: identificativo, titolo, file di origine, attori e relazioni letti dai diagrammi, esito corrente con la data della verifica.",
+  "Il sistema mostra per ogni requisito collegato il tipo di collegamento, dichiarato o dedotto, l'esito, la motivazione e le citazioni.",
+  "Il sistema mostra i passi e gli scenari del caso d'uso che nessun requisito riporta.",
+  "Il sistema mostra per ogni requisito collegato l'esito corrente sul codice.",
+]
+
+[[uc.alternativo]]
+titolo = "1a. L'identificativo non ha un esito corrente"
+passi = [
+  "Il sistema lo indica, elenca gli identificativi con un esito e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore chiede il dettaglio dal terminale, fuori da OpenCode"
+passi = [
+  "Il sistema mostra lo stesso contenuto nel terminale.",
+]
+
+[[uc]]
+id = "UC13"
+titolo = "consultazione del dettaglio di un requisito del progetto"
+attori = ["sviluppatore"]
+pre = ["SpecCheck è installato nel progetto verificato."]
+post = ["Lo sviluppatore vede il tracciamento del requisito verso i casi d'uso e verso il codice, con motivazioni ed evidenze."]
+trigger = "La dashboard mostra una discrepanza o un esito su un requisito del progetto."
+scenario = [
+  "Lo sviluppatore chiede il dettaglio di un requisito del progetto, indicandone l'identificativo.",
+  "Il sistema mostra il requisito: identificativo, nome, testo, tipo, file di origine e casi d'uso collegati con il loro esito corrente.",
+  "Il sistema mostra le parti di codice e i test collegati, ciascuno con file, righe e tipo di collegamento, dichiarato o dedotto.",
+  "Il sistema mostra l'ultimo giudizio di implementazione: esito, descrizione del comportamento del codice, parti del requisito non realizzate, parti di codice non pertinenti, motivazione ed evidenze.",
+]
+
+[[uc.alternativo]]
+titolo = "1a. L'identificativo non ha un esito corrente"
+passi = [
+  "Il sistema lo indica, elenca gli identificativi con un esito e termina.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. Lo sviluppatore chiede il dettaglio dal terminale, fuori da OpenCode"
+passi = [
+  "Il sistema mostra lo stesso contenuto nel terminale.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Il requisito ha collegamenti dedotti"
+passi = [
+  "Il sistema mostra per ogni collegamento dedotto il testo con cui dichiararlo: la riga dei casi d'uso da completare nel requisito o il marcatore da aggiungere nel codice (assunzione A6).",
+]
+
+[[uc.alternativo]]
+titolo = "4a. Il requisito non ha un giudizio di implementazione"
+passi = [
+  "Il sistema mostra l'esito corrente e il motivo per cui il giudizio manca.",
+]
+
+# --- Diagrammi ---
+
+[[diagramma]]
+id = "D1"
+titolo = "Preparazione"
+casi = ["UC1", "UC2", "UC3", "UC4"]
+
+[[diagramma]]
+id = "D2"
+titolo = "Dai casi d'uso alla proposta"
+casi = ["UC5", "UC6"]
+
+[[diagramma]]
+id = "D3"
+titolo = "Verifica del tracciamento"
+casi = ["UC7", "UC8", "UC9", "UC10"]
+
+[[diagramma]]
+id = "D4"
+titolo = "Consultazione degli esiti"
+casi = ["UC11", "UC12", "UC13"]
+
+[[diagramma]]
+id = "UC4"
+titolo = "Controllo degli ingressi"
+casi = ["UC4", "UC4.1"]
+
+[[diagramma]]
+id = "UC5"
+titolo = "Preparazione della pre-proposta di un change"
+casi = ["UC5", "UC4.1"]
+
+[[diagramma]]
+id = "UC7"
+titolo = "Verifica tra casi d'uso e requisiti"
+casi = ["UC7", "UC4.1", "UC7.1", "UC7.2"]
+
+[[diagramma]]
+id = "UC8"
+titolo = "Verifica tra requisiti e codice"
+casi = ["UC8", "UC4.1", "UC8.1", "UC8.2"]
+
+[[diagramma]]
+id = "UC9"
+titolo = "Verifica di un change"
+casi = ["UC9", "UC4.1", "UC7.1", "UC7.2"]
+
+[[diagramma]]
+id = "UC10"
+titolo = "Verifica di un requisito"
+casi = ["UC10", "UC4.1", "UC7.1", "UC7.2", "UC8.1", "UC8.2"]
