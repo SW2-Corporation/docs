@@ -48,7 +48,7 @@ Il Piano di Progetto raccoglie l'analisi e la gestione dei rischi, il modello di
 == Scopo del prodotto
 SpecCheck è un sistema per la verifica automatica della conformità tra casi d'uso, specifiche OpenSpec (`proposal.md` e `design.md`) e codice sorgente, integrato nell'ambiente OpenCode (versione 2.3.2) tramite estensioni e skill dedicate.
 
-I casi d'uso sono redatti inizialmente in italiano in formato Markdown con diagrammi dichiarativi Mermaid o PlantUML (scelta aperta alla issue `#141`, dopo che Zucchetti S.p.A. ha confermato l'assenza di preferenze aziendali nel verbale esterno 2026-11-26) e organizzati secondo una struttura di file definita autonomamente dal gruppo (VE-2026-11-26.1). Il sistema classifica ogni caso d'uso secondo cinque esiti finiti (`coperto`, `parzialmente coperto`, `non coperto`, `incoerente`, `non determinabile`) (VE-2026-11-26.2) e concentra le prime prove di verifica del codice sul linguaggio TypeScript (VE-2026-11-26.3).
+I casi d'uso sono redatti inizialmente in italiano in formato Markdown con diagrammi dichiarativi Mermaid secondo il modello del gruppo (VI-2026-12-01.14 e Norme di Progetto v0.9.0, dopo che Zucchetti S.p.A. ha confermato l'assenza di preferenze aziendali nel verbale esterno 2026-11-26) e organizzati secondo una struttura di file definita autonomamente dal gruppo (VE-2026-11-26.1). Il sistema classifica ogni caso d'uso secondo cinque esiti finiti (`coperto`, `parzialmente coperto`, `non coperto`, `incoerente`, `non determinabile`) (VE-2026-11-26.2) e concentra le prime prove di verifica del codice sul linguaggio TypeScript (VE-2026-11-26.3).
 
 == Glossario
 I termini tecnici o con significato specifico nel contesto del progetto sono raccolti nel glossario del gruppo. Alla prima occorrenza nel testo portano il pedice G e rimandano alla voce corrispondente sul sito del gruppo. I titoli delle sezioni non contengono marcature.
@@ -57,7 +57,7 @@ I termini tecnici o con significato specifico nel contesto del progetto sono rac
 
 === Riferimenti normativi
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-29").
-- #rif-doc("Norme di Progetto", "0.6.1").
+- #rif-doc("Norme di Progetto", "0.9.0").
 - Verbale interno 2026-10-16, con le decisioni sugli sprint e sulla rotazione dei ruoli (VI-2026-10-16.3 e VI-2026-10-16.4).
 - Verbale interno 2026-11-03, con il recepimento dei rilievi di candidatura sulla flessibilità della ripartizione oraria per ruolo (VI-2026-11-03.2).
 - Verbale interno 2026-11-13, con la delibera di passaggio al capitolato C9 e la rideterminazione di preventivo e pianificazione (VI-2026-11-13.1, VI-2026-11-13.2 e VI-2026-11-13.3).
@@ -85,7 +85,7 @@ Per ciascun rischio sono indicati probabilità e impatto stimati (Bassa, Media, 
     columns: (3.8em, 8.6em, 1fr, auto, auto, 1.15fr),
     table.header([Codice], [Nome], [Descrizione e contesto], [Prob.], [Imp.], [Mitigazione e rilevamento]),
     [RT-01], [Non determinismo dei modelli linguistici], [La componente semantica basata su #g("Large Language Model") (LLM) può produrre risposte variabili sui controlli di conformità.], [Media], [Alta], [Architettura a due livelli con verifiche sintattiche deterministiche e schemi JSON vincolanti; misure di accuratezza su progetto di prova con discrepanze note (VE-2026-11-17.7).],
-    [RT-02], [Parsing dei diagrammi e TypeScript], [Complessità nella decodifica di diagrammi testuali o nell'estrazione strutturale da codice TypeScript.], [Media], [Media], [Valutazione nel #g("Proof of Concept") (PoC) di Mermaid o PlantUML (issue `#141` aperta al 2026-11-30, VE-2026-11-26), regole fisse per il testo dei casi d'uso e prove mirate su TypeScript (VE-2026-11-26.3).],
+    [RT-02], [Parsing dei diagrammi e TypeScript], [Complessità nella decodifica di diagrammi testuali o nell'estrazione strutturale da codice TypeScript.], [Media], [Media], [Scelta di Mermaid per i diagrammi dei casi d'uso (issue `#141` conclusa con Norme di Progetto v0.9.0, VI-2026-12-01.14), regole fisse per il testo e prove mirate su TypeScript (VE-2026-11-26.3).],
     [RT-03], [Integrazione OpenCode e OpenSpec], [Evoluzione rapida o modifiche alle interfacce di OpenCode e della CLI di OpenSpec.], [Bassa], [Alta], [Versioni fissate nelle Norme di Progetto (OpenCode 2.3.2, OpenSpec 2.1.1, VE-2026-11-26.4) e isolamento della logica del prodotto dagli adattatori del plugin.],
     [RO-01], [Riallineamento da C8 a C9], [Il cambio di capitolato del 2026-11-13 riduce di circa tre settimane il tempo utile per completare la prima baseline.], [Alta], [Media], [Isolamento a costo zero (0,00\u{a0}€ sul budget C9) delle attività preliminari su C8; incontro di avvio con Zucchetti il 2026-11-17; avvio del PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8).],
     [RO-02], [Comunicazione asincrona], [Disallineamenti informativi tra i membri durante il lavoro distribuito.], [Bassa], [Media], [Canale Telegram per coordinamento rapido, issue GitHub con assegnatario e scadenza, due riunioni settimanali su Discord e verbalizzazione regolare.],
@@ -144,7 +144,7 @@ Le attività di progetto sono organizzate in sei pacchetti di lavoro nella Work 
     columns: (auto, 1.4fr, 2.8fr),
     table.header([Codice WBS], [Macro-attività], [Descrizione dei pacchetti di lavoro]),
     [WBS 1], [Gestione di progetto], [Coordinamento, pianificazione degli sprint, diari di bordo, controllo economico EVM e gestione dei rischi.],
-    [WBS 2], [Analisi dei requisiti], [Studio dei casi d'uso in italiano (Markdown e diagrammi Mermaid o PlantUML), valutazione esplorativa di Use Case Maps e Robustness Diagram (`#158`), raccolta requisiti con i cinque esiti di verifica (`#161`) e tracciamento.],
+    [WBS 2], [Analisi dei requisiti], [Studio dei casi d'uso in italiano (Markdown e diagrammi Mermaid), valutazione esplorativa di Use Case Maps e Robustness Diagram (`#158`), raccolta requisiti con i cinque esiti di verifica (`#161`) e tracciamento.],
     [WBS 3], [Progettazione architetturale], [Architettura logica e di integrazione con OpenCode 2.3.2 e OpenSpec 2.1.1, contratti delle interfacce e Specifica Tecnica.],
     [WBS 4], [Sviluppo del software], [Realizzazione del PoC su OpenCode e OpenSpec per la RTB, implementazione dell'analisi su TypeScript e del confronto semantico LLM per l'MVP.],
     [WBS 5], [Verifica e validazione], [Esecuzione dei test di unità, di integrazione, di sistema e di accettazione, prove sul progetto inventato a discrepanze note (VE-2026-11-17.7) e validazione con il proponente.],

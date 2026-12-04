@@ -150,10 +150,11 @@ ore_previste = 234
   inizio_effettivo = 2026-11-16
 
   [[fase.attivita]]
-  nome = "Modello casi d'uso (Markdown, Mermaid o PlantUML)"
+  nome = "Modello casi d'uso (Markdown e Mermaid)"
   inizio = 2026-11-24
   fine = 2026-12-04
   inizio_effettivo = 2026-11-25
+  fine_effettiva = 2026-12-03
 
   [[fase.attivita]]
   nome = "Secondo incontro con Zucchetti (vincoli ed esiti)"

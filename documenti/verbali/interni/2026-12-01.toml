@@ -1,0 +1,306 @@
+tipo = "interno"
+data = 2026-12-01
+versione = "1.0.0"
+aggiornato = 2026-12-01
+inizio = "12:45"
+fine = "14:20"
+luogo = "Discord"
+redattore = "Matteo Bellato"
+verificatore = "Patrizio Eleuteri"
+partecipanti = [
+  "Davide Baraldo",
+  "Matteo Bellato",
+  "Patrizio Eleuteri",
+  "Oussama Mahdi",
+  "Alessandro Paduret",
+  "David Sirbu",
+]
+assenti = []
+titolo = "Retrospettiva dello sprint 2 e lacune delle Norme di Progetto prima della RTB"
+ordine_del_giorno = [
+  "Retrospettiva dello sprint 2",
+  "Lacune delle Norme di Progetto prima della RTB",
+]
+
+[[punto]]
+titolo = "Retrospettiva dello sprint 2"
+sintesi = """La retrospettiva valuta lo sprint 2, dal 2026-11-17 al 2026-11-30. Non ci sono cicli di miglioramento con la verifica in scadenza.
+
+Ha funzionato la ripartenza sul capitolato C9: due incontri con Zucchetti, la Dichiarazione degli impegni v2.0.0 approvata e le Norme di Progetto aggiornate per il PoC.
+
+Non hanno funzionato cinque aspetti del modo di lavorare, segnalati durante lo sprint. Per ognuno il gruppo ha cercato la causa e ha deciso di aprire un ciclo di miglioramento, con la decisione indicata tra parentesi.
+
+1. Riservatezza (VI-2026-12-01.1). Il 2026-11-20 è stata tolta da due issue la copia in PDF di un'email di Zucchetti, allegata come evidenza. Causa: la Definition of Done chiede l'evidenza di un'email senza dirne la forma, e nessuna norma tiene la corrispondenza fuori dagli spazi pubblici.
+
+2. Issue aperte e cambio di ruolo (VI-2026-12-01.2). A fine sprint restano aperte otto issue con il ruolo dello sprint 2, e dal 2026-12-01 tutti i loro assegnatari hanno un altro ruolo. Causa: le norme non dicono cosa succede a una issue in corso quando il suo assegnatario cambia ruolo.
+
+3. Versione dei documenti (VI-2026-12-01.3). La versione si scrive all'apertura della pull request e cambia durante la revisione, o quando un'altra pull request sullo stesso documento entra prima su main. Causa: il modello di pull request chiede la versione già aggiornata, ma non come deve cambiare.
+
+4. Copia firmata del verbale esterno (VI-2026-12-01.4). Il 2026-11-19 non era chiaro chi dovesse salvare la copia firmata da Zucchetti, chi dovesse modificare il TOML e quando chiudere la pull request. Causa: la procedura divide un solo passaggio tra Amministratore e redattore, non dice chi avvisa né entro quando e riguarda solo gli incontri esplorativi.
+
+5. Materiale di lavoro (VI-2026-12-01.5). Esempi, dati, bozze e appunti, come l'elenco dei punti di questa retrospettiva, non hanno un posto condiviso che non sia pubblico. Quando il materiale passa fuori da GitHub nasce confusione: non è chiaro quale sia la versione valida, né chi l'abbia verificata. Il lavoro esce così da issue e pull request, e diventa più facile non rispettare le Norme di Progetto. Causa: il gruppo dispone solo dei due repository e del sito, che sono pubblici, e di Telegram, dove i messaggi si perdono."""
+
+[[punto]]
+titolo = "Lacune delle Norme di Progetto prima della RTB"
+sintesi = """Le proposte preparate per la riunione confrontano le Norme di Progetto v0.6.1 con i verbali fino al 2026-11-26, la pianificazione, la Dichiarazione degli impegni v2.0.0, il regolamento e il repository speccheck. La pianificazione chiude le Norme di Progetto il 2026-12-09 e la candidatura alla RTB è il 2026-12-11.
+
+Le lacune trovate, con le decisioni tra parentesi:
+
+• norme che le stesse Norme di Progetto promettevano entro il 2026-11-02: accertamento della qualità, rischi e problemi, ciclo dello sprint (VI-2026-12-01.7–9);
+
+• norme delle attività già in corso: analisi dei requisiti, progettazione, verifica del codice, rapporti con Zucchetti dopo l'aggiudicazione (VI-2026-12-01.10–13);
+
+• strumenti della pull request #1 di speccheck, assenti dalla tabella degli strumenti (VI-2026-12-01.14);
+
+• metriche di prodotto, valore conseguito e misure del cruscotto, fonte delle soglie (VI-2026-12-01.15–17);
+
+• punti minori: il Glossario tra i tipi di documento, il rinvio alla PB delle norme di test e rilascio, le parti superate (VI-2026-12-01.18–20).
+
+Organizzazione del lavoro:
+
+• il gruppo ha deciso per prima cosa chi scrive le modifiche alle norme (VI-2026-12-01.6), perché le altre assegnazioni ne dipendono;
+
+• le decisioni di questo punto valgono circa 22,5 ore sulle 84 dello sprint 3, e l'unico Verificatore non riceve azioni perché verifica tutte le pull request;
+
+• le pull request sulle Norme di Progetto modificano lo stesso registro: la versione si assegna all'integrazione, nell'ordine in cui entrano su main (VI-2026-12-01.3), e chi ha più azioni può raccoglierle in una sola pull request, con un Closes per issue."""
+
+[[decisione]]
+id = "VI-2026-12-01.1"
+testo = "Aprire un ciclo di miglioramento sulla comunicazione e sulla Definition of Done. Modifica: repository, issue, pull request e sito, che sono pubblici, non contengono corrispondenza privata, cioè email e loro copie, allegati, schermate di chat, indirizzi e numeri personali; la corrispondenza resta nella casella del gruppo. L'evidenza di un'email in una issue è una riga con data, oggetto, mittente e destinatari, senza indirizzi, e chi conferma la issue la controlla nella casella. Chi trova materiale privato in uno spazio pubblico lo toglie, anche dalla cronologia delle modifiche, e avvisa il Responsabile. Obiettivo: nessun contenuto privato negli spazi pubblici. Metrica: contenuti privati trovati in issue, pull request e repository pubblici nello sprint 3. Verifica: nella retrospettiva del 2026-12-15."
+motivazione = "Il 2026-11-20 è stata tolta da due issue la copia in PDF di un'email di Zucchetti, allegata come evidenza per chiudere la issue. La Definition of Done chiede l'evidenza di un'email senza dirne la forma, e le norme vietano i dati privati nei verbali ma non negli altri spazi pubblici."
+
+[[decisione]]
+id = "VI-2026-12-01.2"
+testo = "Aprire un ciclo di miglioramento sulla rotazione dei ruoli e sul ciclo dello sprint. Modifica: una issue non passa a un altro membro a metà lavoro. Se alla chiusura di uno sprint restano issue in corso, il Responsabile, sentito il gruppo, prolunga lo sprint e i turni fino alla loro chiusura, al più di quattro giorni, con una decisione a verbale e la nuova data di fine in dati/ruoli.csv; lo sprint successivo comincia il giorno dopo e mantiene la fine prevista. La regola vale dalla chiusura dello sprint 3; per le otto issue ancora aperte dello sprint 2 decide il Responsabile, sentiti gli assegnatari, entro il 2026-12-02. Obiettivo: nessuna issue riassegnata alla chiusura dello sprint 3. Metrica: numero di issue riassegnate. Verifica: nella retrospettiva del 2026-12-15."
+motivazione = "A fine sprint 2 restano aperte otto issue con il ruolo dello sprint 2, e dal 2026-12-01 tutti i loro assegnatari hanno un altro ruolo. Le norme fanno passare le consegne di ruolo all'apertura dello sprint, ma non dicono cosa succede a una issue in corso, e i controlli automatici accettano le ore solo con il ruolo di dati/ruoli.csv. Il dubbio, emerso il 2026-11-22, è stato posto nel diario di bordo del 2026-11-23: il committente ha risposto che è preferibile uno sprint di durata variabile al passaggio di una issue a un altro membro a metà sprint."
+
+[[decisione]]
+id = "VI-2026-12-01.3"
+testo = "Aprire un ciclo di miglioramento sulla documentazione e sulle pull request. Modifica: la descrizione della pull request indica, per ogni documento con versione, come cambia la versione se la verifica è positiva, cioè X, Y o Z, con la regola del tipo di documento che lo giustifica, e il verificatore la controlla. La nuova versione, la data dell'ultimo aggiornamento e la riga del registro si scrivono solo dopo l'esito positivo, nell'ultimo commit, sul branch aggiornato con main: il numero segue così l'ordine di integrazione. Il modello di pull request riporta la voce. Obiettivo: tutte le pull request su documenti con versione integrate nello sprint 3 seguono la regola. Metrica: quota di quelle che la seguono. Verifica: nella retrospettiva del 2026-12-15."
+motivazione = "Nella pull request #155 della Dichiarazione degli impegni le righe del registro erano già scritte all'apertura, con le versioni 1.1.0 e 1.2.0, e dopo la revisione sono diventate una sola riga 1.1.0. Nello sprint 3 più pull request modificano le Norme di Progetto e il loro registro: una versione scritta all'apertura diventa sbagliata appena un'altra entra su main. La procedura fa scrivere la riga dopo la verifica, ma il modello di pull request chiede la versione già aggiornata e non dice come deve cambiare."
+
+[[decisione]]
+id = "VI-2026-12-01.4"
+testo = "Aprire un ciclo di miglioramento sui verbali esterni. Modifica: quando il proponente approva un verbale esterno o lo rimanda firmato, il Responsabile avvisa in giornata il redattore su Telegram. Il redattore, in un solo branch, salva l'eventuale copia firmata accanto al verbale, registra l'approvazione nel TOML con la nuova versione e apre la pull request; un Verificatore la verifica e la integra. Se il redattore è indisponibile, lo sostituisce l'Amministratore. La procedura vale per ogni verbale esterno, e il § Ruoli non affida più la copia firmata all'Amministratore. Obiettivo: ogni approvazione integrata su main entro 72 ore dalla risposta del proponente. Metrica: ore tra la risposta del proponente e l'integrazione della pull request, per ogni approvazione ricevuta. Verifica: nella retrospettiva del 2026-12-15."
+motivazione = "Il 2026-11-19, quando Zucchetti ha rimandato firmato il verbale del 2026-11-17, nessuno sapeva con certezza chi apre il branch con la copia firmata, chi modifica il TOML e quando si chiude la pull request; è stato segnalato che in un caso precedente nessuno aveva svolto il passaggio. La procedura divide un solo passaggio tra Amministratore e redattore, non dice chi avvisa né entro quando e sta tra gli incontri esplorativi, che precedono l'aggiudicazione."
+
+[[decisione]]
+id = "VI-2026-12-01.5"
+testo = "Aprire un ciclo di miglioramento sulla gestione della configurazione e sulla comunicazione. Modifica: l'organizzazione SW2-Corporation ha un repository privato, lavoro, per il materiale che non va negli spazi pubblici: esempi, dati di prova, bozze, appunti e l'elenco delle proposte per la retrospettiva. Le issue servono solo a tracciare le attività. Chi propone un miglioramento lo scrive su Telegram e lo aggiunge all'elenco, da cui il Responsabile ricava l'ordine del giorno della retrospettiva. Il repository privato non contiene segreti né corrispondenza, che resta nella casella del gruppo. Obiettivo: nessun materiale di lavoro negli spazi pubblici e l'elenco per la retrospettiva dello sprint 3 tenuto nel repository privato. Metrica: issue e commenti dei repository pubblici usati per materiale di lavoro nello sprint 3. Verifica: nella retrospettiva del 2026-12-15."
+motivazione = "Esempi, dati, bozze e appunti, come l'elenco dei punti di questa retrospettiva, non hanno un posto condiviso che non sia pubblico: restano le issue, che sono pubbliche e tracciano le attività, oppure Telegram, dove si perdono. Un repository privato su GitHub non introduce strumenti nuovi e tiene il materiale accanto a issue e pull request, dove valgono le norme."
+
+[[decisione]]
+id = "VI-2026-12-01.6"
+testo = "Stabilire chi scrive le modifiche alle Norme di Progetto. L'Amministratore ne resta responsabile: ne cura la coerenza e di regola ne scrive le modifiche, con tre eccezioni. La norma di un'attività svolta da un altro ruolo la scrive quel ruolo: il Responsabile per pianificazione, rischi e rapporti con il proponente, l'Analista per l'analisi dei requisiti, il Progettista per la progettazione, il Programmatore per la codifica. La norma di uno strumento nuovo la scrive chi lo introduce. Se il ruolo indicato non ha ore sufficienti nello sprint, il Responsabile assegna la modifica a un altro membro e ne scrive il motivo nella issue. Ogni modifica segue la procedura per scrivere un documento con registro e passa dalla verifica di un Verificatore. Il § Ruoli riporta queste regole e toglie il contrasto con il § Infrastruttura sugli strumenti. La regola vale da questa decisione, senza attendere l'integrazione su main. È un ciclo di miglioramento sulla gestione dei processi e sulla documentazione. Obiettivo: tutte le issue delle decisioni da VI-2026-12-01.7 a VI-2026-12-01.20 fatte entro la loro scadenza. Metrica: issue di quelle decisioni fatte entro la scadenza, sul totale. Verifica: nella retrospettiva del 2026-12-15."
+motivazione = "Le norme non dicono chi scrive la norma di un'attività nuova e si contraddicono sugli strumenti: il § Ruoli affida la norma all'Amministratore, il § Infrastruttura a chi introduce lo strumento. Il regolamento chiede all'Amministratore l'efficienza di procedure, strumenti e tecnologie, ma non dice chi scrive le norme."
+
+[[decisione]]
+id = "VI-2026-12-01.7"
+testo = "Normare l'accertamento della qualità: chi misura ogni metrica, quando e dove registra la misura, come si aggiorna il cruscotto e come una misura fuori soglia porta a una correzione o a un ciclo di miglioramento."
+motivazione = "Le Norme di Progetto promettevano questa norma entro il 2026-11-02, ma la sezione contiene ancora solo la promessa. Il regolamento chiede un cruscotto che misuri il grado di raggiungimento dei risultati attesi."
+
+[[decisione]]
+id = "VI-2026-12-01.8"
+testo = "Normare l'analisi dei rischi e la gestione dei problemi: la forma dei codici dei rischi, gli indicatori, le mitigazioni, la registrazione degli eventi, chi li controlla e con quale cadenza."
+motivazione = "Le norme promettevano questa norma entro il 2026-11-02, ma la sezione contiene ancora solo la promessa. I cinque rischi della Dichiarazione degli impegni hanno impatto e mitigazioni, ma non hanno codici né indicatori."
+
+[[decisione]]
+id = "VI-2026-12-01.9"
+testo = "Normare apertura e chiusura dello sprint. All'apertura: il passaggio delle consegne di ruolo, l'aggiornamento di dati/ruoli.csv e la scelta delle issue con il preventivo di periodo. Alla chiusura: il consuntivo, le issue non fatte che tornano da fare con la stima residua, salvo il prolungamento della VI-2026-12-01.2, e il preventivo a finire. La retrospettiva resta quella già normata."
+motivazione = "Le norme promettevano il ciclo dello sprint entro il 2026-11-02, ma è normata solo la retrospettiva. Dicono che le consegne di ruolo si passano all'apertura dello sprint, ma non come, né chi aggiorna dati/ruoli.csv: il 2026-12-01 il file su main non riporta ancora i ruoli dello sprint 3."
+
+[[decisione]]
+id = "VI-2026-12-01.10"
+testo = "Normare l'analisi dei requisiti prima che l'Analisi dei Requisiti entri su main: la struttura del documento, il formato e i codici dei casi d'uso, i codici, i tipi e le priorità dei requisiti, il tracciamento tra fonti, casi d'uso e requisiti e la notazione dei diagrammi."
+motivazione = "Le norme di analisi dei requisiti dovevano entrare prima dello sprint che le prevede, ma l'attività è pianificata dal 2026-11-04 al 2026-12-09 e le norme non ci sono. Senza di esse la verifica dell'Analisi dei Requisiti non ha un riferimento per la struttura del documento."
+
+[[decisione]]
+id = "VI-2026-12-01.11"
+testo = "Normare la progettazione prima dei primi prodotti di progettazione dello sprint 3: cosa produce nel periodo della RTB, cioè l'architettura del PoC e la motivazione delle tecnologie, dove si registra prima della Specifica Tecnica, con quale notazione e come si verifica."
+motivazione = "Le norme chiedono di normare un'attività prima di avviarla, e nello sprint 3 la matrice di rotazione prevede 16 ore da Progettista. Per la RTB il regolamento chiede di motivare tecnologie, framework e librerie e di dimostrarne l'adeguatezza con il PoC. Le norme rimandano architettura e motivazioni alla Specifica Tecnica, che la pianificazione colloca dal 2027-01-11."
+
+[[decisione]]
+id = "VI-2026-12-01.12"
+testo = "Aggiungere alla sezione Verifica una lista di controllo per le pull request del codice del prodotto."
+motivazione = "Il verificatore approva una pull request solo se il prodotto supera la lista di controllo del suo tipo, ma le liste esistono solo per documenti e verbali, mentre le pull request del PoC sono già aperte. La lista riprende soprattutto le regole di codifica, quindi la scrive il Programmatore (VI-2026-12-01.6)."
+
+[[decisione]]
+id = "VI-2026-12-01.13"
+testo = "Normare nella Fornitura due attività: gli incontri di avanzamento con il proponente e la candidatura alle revisioni di avanzamento, RTB e PB."
+motivazione = "La Fornitura norma solo gli incontri esplorativi, tra la scelta della rosa e la scelta del capitolato, e la candidatura del 2026-10-30. La VE-2026-11-17.6 chiede di incontrare il proponente almeno prima della chiusura dell'Analisi dei Requisiti, del PoC e dell'MVP. La Dichiarazione degli impegni chiude l'Analisi dei Requisiti entro la candidatura alla RTB del 2026-12-11, e il verbale del 2026-11-26 non fissa un incontro successivo."
+
+[[decisione]]
+id = "VI-2026-12-01.14"
+testo = "Riportare nelle Norme di Progetto la struttura e gli strumenti che introduce la pull request #1 di speccheck, il formato dei diagrammi dei casi d'uso scelto con la #141 e i modelli LLM per sviluppo e test. I modelli che la VE-2026-11-17.5 non prevede, come Claude Haiku 5.5 e Claude Sonnet 5.5, si usano solo nelle prove comparative, con modello, versione e impostazioni documentati, e mai nei test automatici né come requisito del prodotto. La stessa modifica aggiunge @types/node alla tabella degli strumenti."
+motivazione = "Le norme ammettono una dipendenza nuova solo dopo che la tabella degli strumenti la riporta, chiedono a chi introduce uno strumento di scriverne prima la norma e fissano la struttura del repository del prodotto. La pull request #1 aggiunge la cartella modello-casi-d-uso con vari nuovi strumenti. La VE-2026-11-17.5 prevede solo i modelli gratuiti di OpenCode e quelli open-weight eseguiti in locale. Su main di speccheck c'è già @types/node 26.6.6, che non è nella tabella."
+
+[[decisione]]
+id = "VI-2026-12-01.15"
+testo = "Definire le prime metriche di prodotto: la quota di discrepanze note che SpecCheck rileva nel progetto di prova e la quota di segnalazioni corrette."
+motivazione = "Le norme prevedono metriche di prodotto con il codice MPD-nn, ma non ne definiscono nessuna. La VE-2026-11-17.7 sceglie un progetto con discrepanze note proprio per misurare quante ne rileva SpecCheck, e l'elenco delle discrepanze è in preparazione con la #144. Le misure vengono dalle prove del PoC, che svolge il Programmatore."
+
+[[decisione]]
+id = "VI-2026-12-01.16"
+testo = "Definire nelle Metriche il valore conseguito e le misure che il cruscotto già mostra, con le formule di strumenti/sito.py: giorni usati e previsti per fase e attività, ore consumate e previste, scostamento delle ore."
+motivazione = "La Definition of Done cita il valore conseguito del periodo, che però non è definito. Il cruscotto confronta ore consumate e previste e giorni usati e previsti, ma nessuna di queste misure è tra le metriche."
+
+[[decisione]]
+id = "VI-2026-12-01.17"
+testo = "Indicare dati/gruppo.toml come unica fonte delle soglie, da cui le leggono il cruscotto e i controlli automatici e da cui le riporterà il Piano di Qualifica, e correggere i punti delle norme che le collocano altrove."
+motivazione = "Le norme mettono le soglie nel Piano di Qualifica, nel modello per l'indice di leggibilità e in dati/gruppo.toml per il cruscotto. In pratica le soglie stanno in dati/gruppo.toml: la soglia Gulpease la legge strumenti/verifica.py, quella dello scostamento delle ore il cruscotto."
+
+[[decisione]]
+id = "VI-2026-12-01.18"
+testo = "Aggiungere il Glossario ai tipi di documento, con la regola di versione già in uso e la procedura per aggiungere, cambiare o togliere una voce."
+motivazione = "La VI-2026-11-03.1 ha introdotto il versionamento formale del Glossario, ma la regola sta solo in un commento di dati/glossario.toml. Il § Tipi di documento non elenca il Glossario, che il regolamento mette tra i documenti gestionali interni."
+
+[[decisione]]
+id = "VI-2026-12-01.19"
+testo = "Rinviare alla PB le norme di test, validazione dell'MVP, versione e rilascio del prodotto, entro il 2027-01-22, e scrivere subito nelle norme entro quando saranno normate."
+motivazione = "La pianificazione colloca le norme per codifica e test dal 2027-01-11 al 2027-01-22. Le norme chiedono che la sezione di un'attività non ancora normata dica entro quando lo sarà."
+
+[[decisione]]
+id = "VI-2026-12-01.20"
+testo = "Aggiornare le parti superate delle norme: lo Scopo del prodotto, con il capitolato C9 SpecCheck di Zucchetti; scopo e aspettative della Fornitura, per il periodo dopo l'aggiudicazione; le regole di rotazione, allineate alla Dichiarazione degli impegni v2.0.0."
+motivazione = "Lo Scopo del prodotto parla del capitolato aggiudicato il 2026-11-03 e non nomina C9 (VI-2026-11-13.1). Lo scopo della Fornitura parla della candidatura del 2026-10-30. Le norme chiedono a ogni membro almeno uno sprint per ruolo, mentre la Dichiarazione degli impegni v2.0.0 parla di turni, ammette turni più brevi con una decisione a verbale e conta la copertura dei ruoli dallo sprint 2 (VI-2026-11-13.3)."
+
+[[azione]]
+decisione = "VI-2026-12-01.1"
+descrizione = "Riportare nelle Norme di Progetto la regola sulla corrispondenza privata negli spazi pubblici e la forma dell'evidenza di un'email."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-04
+issue = "#174"
+
+[[azione]]
+decisione = "VI-2026-12-01.2"
+descrizione = "Riportare nelle Norme di Progetto la regola sulle issue in corso alla chiusura dello sprint."
+assegnatario = "Alessandro Paduret"
+scadenza = 2026-12-09
+issue = "#175"
+
+[[azione]]
+decisione = "VI-2026-12-01.3"
+descrizione = "Riportare nelle Norme di Progetto e nel modello di pull request come si indica e quando si scrive la nuova versione di un documento."
+assegnatario = "Matteo Bellato"
+scadenza = 2026-12-04
+issue = "#176"
+
+[[azione]]
+decisione = "VI-2026-12-01.4"
+descrizione = "Riportare nelle Norme di Progetto chi registra l'approvazione di un verbale esterno e ne salva la copia firmata."
+assegnatario = "Matteo Bellato"
+scadenza = 2026-12-07
+issue = "#177"
+
+[[azione]]
+decisione = "VI-2026-12-01.5"
+descrizione = "Aprire il repository privato lavoro e riportarne l'uso nelle Norme di Progetto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-04
+issue = "#178"
+
+[[azione]]
+decisione = "VI-2026-12-01.6"
+descrizione = "Riportare nel § Ruoli delle Norme di Progetto chi scrive le modifiche alle norme."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-04
+issue = "#179"
+
+[[azione]]
+decisione = "VI-2026-12-01.7"
+descrizione = "Normare l'accertamento della qualità nelle Norme di Progetto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-09
+issue = "#180"
+
+[[azione]]
+decisione = "VI-2026-12-01.8"
+descrizione = "Normare l'analisi dei rischi e la gestione dei problemi nelle Norme di Progetto."
+assegnatario = "Alessandro Paduret"
+scadenza = 2026-12-09
+issue = "#181"
+
+[[azione]]
+decisione = "VI-2026-12-01.9"
+descrizione = "Normare apertura e chiusura dello sprint nelle Norme di Progetto."
+assegnatario = "Alessandro Paduret"
+scadenza = 2026-12-09
+issue = "#182"
+
+[[azione]]
+decisione = "VI-2026-12-01.10"
+descrizione = "Normare l'analisi dei requisiti nelle Norme di Progetto."
+assegnatario = "Oussama Mahdi"
+scadenza = 2026-12-04
+issue = "#183"
+
+[[azione]]
+decisione = "VI-2026-12-01.11"
+descrizione = "Normare la progettazione nelle Norme di Progetto."
+assegnatario = "Matteo Bellato"
+scadenza = 2026-12-04
+issue = "#184"
+
+[[azione]]
+decisione = "VI-2026-12-01.12"
+descrizione = "Aggiungere alle Norme di Progetto la lista di controllo per il codice del prodotto."
+assegnatario = "Davide Baraldo"
+scadenza = 2026-12-04
+issue = "#185"
+
+
+[[azione]]
+decisione = "VI-2026-12-01.13"
+descrizione = "Normare nelle Norme di Progetto gli incontri di avanzamento e la candidatura alle revisioni di avanzamento."
+assegnatario = "Alessandro Paduret"
+scadenza = 2026-12-07
+issue = "#186"
+
+[[azione]]
+decisione = "VI-2026-12-01.14"
+descrizione = "Riportare nelle Norme di Progetto gli strumenti e la struttura della pull request #1 di speccheck."
+assegnatario = "Matteo Bellato"
+scadenza = 2026-12-04
+issue = "#187"
+
+[[azione]]
+decisione = "VI-2026-12-01.15"
+descrizione = "Definire nelle Norme di Progetto le metriche di accuratezza di SpecCheck."
+assegnatario = "Davide Baraldo"
+scadenza = 2026-12-09
+issue = "#188"
+
+[[azione]]
+decisione = "VI-2026-12-01.16"
+descrizione = "Definire nelle Norme di Progetto il valore conseguito e le misure del cruscotto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-09
+issue = "#189"
+
+[[azione]]
+decisione = "VI-2026-12-01.17"
+descrizione = "Allineare le Norme di Progetto sulla fonte delle soglie."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-09
+issue = "#190"
+
+[[azione]]
+decisione = "VI-2026-12-01.18"
+descrizione = "Aggiungere il Glossario ai tipi di documento delle Norme di Progetto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-09
+issue = "#191"
+
+[[azione]]
+decisione = "VI-2026-12-01.19"
+descrizione = "Scrivere nelle Norme di Progetto entro quando saranno normati test, validazione dell'MVP, versione e rilascio del prodotto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-09
+issue = "#192"
+
+[[azione]]
+decisione = "VI-2026-12-01.20"
+descrizione = "Aggiornare le parti superate delle Norme di Progetto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-09
+issue = "#193"
