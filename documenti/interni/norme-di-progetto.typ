@@ -356,7 +356,7 @@ La struttura del repository del prodotto è fissa:
 === Branch e commit
 Il branch `main` contiene solo lavoro verificato. Nessuno scrive direttamente su `main`: ogni modifica nasce in un branch e arriva su `main` con una pull request.
 
-La storia su `main` non si riscrive, salvo per togliere materiale privato (§ Comunicazione). In quel caso, l'Amministratore sospende la protezione di `main` per il tempo necessario, riscrive la storia e avvisa il gruppo su Telegram, perché ognuno aggiorni il proprio clone locale.
+La storia su `main` non si riscrive, salvo per togliere materiale privato (sezione Comunicazione). In quel caso, l'Amministratore sospende la protezione di `main` per il tempo necessario, riscrive la storia e avvisa il gruppo su Telegram, perché ognuno aggiorni il proprio clone locale.
 
 I branch prendono il nome dal tipo di lavoro:
 - `verbale/AAAA-MM-GG` per un verbale;
@@ -453,11 +453,18 @@ La gestione dei processi organizza il lavoro del gruppo: chi fa cosa, quando ci 
 === Ruoli
 Il gruppo usa i sei ruoli del regolamento.
 - Responsabile: pianifica e coordina il lavoro, manda l'ordine del giorno delle riunioni, gestisce la casella email del gruppo, approva i rilasci, presenta il diario di bordo.
-- Amministratore: cura repository, strumenti, controlli automatici, sito, board delle issue ed etichette; salva nel repository i verbali firmati dai proponenti; norma gli strumenti prima di introdurli; aggiorna queste norme con i miglioramenti approvati; presenta il diario di bordo in assenza del Responsabile.
+- Amministratore: cura repository, strumenti, controlli automatici, sito, board delle issue ed etichette; salva nel repository i verbali firmati dai proponenti; è responsabile di queste norme, ne cura la coerenza e di regola ne scrive le modifiche, compresi i miglioramenti approvati; presenta il diario di bordo in assenza del Responsabile.
 - Analista: studia capitolati e requisiti, scrive la Valutazione dei capitolati e l'Analisi dei Requisiti, prepara le domande per i proponenti.
 - Progettista: definisce l'architettura e la progettazione di dettaglio.
 - Programmatore: scrive codice e test.
 - Verificatore: verifica i prodotti degli altri membri e le pull request.
+
+Le modifiche a queste norme le scrive di regola l'Amministratore, con tre eccezioni:
+- la norma di un'attività svolta da un altro ruolo la scrive quel ruolo: il Responsabile per pianificazione, rischi e rapporti con il proponente, l'Analista per l'analisi dei requisiti, il Progettista per la progettazione, il Programmatore per la codifica;
+- la norma di uno strumento nuovo la scrive chi lo introduce, come dice la sezione Infrastruttura;
+- se il ruolo indicato non ha ore sufficienti nello sprint, il Responsabile assegna la modifica a un altro membro e ne scrive il motivo nella issue.
+
+Ogni modifica segue la procedura per scrivere un documento con registro e passa dalla verifica di un Verificatore.
 
 === Rotazione dei ruoli
 - Ogni membro ricopre un ruolo alla volta.
