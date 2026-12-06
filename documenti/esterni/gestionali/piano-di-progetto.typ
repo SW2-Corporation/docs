@@ -21,13 +21,15 @@
 #let ore-pb = fase-pb.ore_previste
 #let ore-totali = ripartizione.map(ore-membro).sum()
 
+#let righe-ore = csv("/dati/ore.csv").slice(1).filter(r => r.len() == 5)
+#let righe-ore-c8 = righe-ore.filter(r => r.at(0).trim() <= "2026-11-13")
+#let righe-ore-pre-c9 = righe-ore.filter(r => r.at(0).trim() <= "2026-11-23")
+
 #let controllo-coerenza = {
   assert.eq(ore-rtb + ore-pb, ore-totali, message: "Le ore RTB e PB di pianificazione.toml non sommano a 523")
   assert.eq(ore-totali, 523, message: "Il monte ore complessivo deve essere 523")
+  assert.eq(righe-ore-pre-c9.len(), 0, message: "Nessuna ora deve risultare contabilizzata prima del 2026-11-24")
 }
-
-#let righe-ore = csv("/dati/ore.csv").slice(1).filter(r => r.len() == 5)
-#let righe-ore-c8 = righe-ore.filter(r => r.at(0).trim() <= "2026-11-13")
 #let righe-ore-s2 = righe-ore.filter(r => r.at(0).trim() >= "2026-11-17" and r.at(0).trim() <= "2026-11-30")
 #let ore-consuntive-s2 = righe-ore-s2.map(r => float(r.at(3).trim())).sum(default: 0.0)
 #let costo-consuntivo-s2 = righe-ore-s2.map(r => float(r.at(3).trim()) * preventivo.tariffe.at(r.at(2).trim(), default: 0)).sum(default: 0.0)
@@ -57,16 +59,18 @@ I termini tecnici o con significato specifico nel contesto del progetto sono rac
 
 === Riferimenti normativi
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-29").
-- #rif-doc("Norme di Progetto", "0.9.0").
-- Verbale interno 2026-10-16, con le decisioni sugli sprint e sulla rotazione dei ruoli (VI-2026-10-16.3 e VI-2026-10-16.4).
-- Verbale interno 2026-11-03, con il recepimento dei rilievi di candidatura sulla flessibilità della ripartizione oraria per ruolo (VI-2026-11-03.2).
-- Verbale interno 2026-11-13, con la delibera di passaggio al capitolato C9 e la rideterminazione di preventivo e pianificazione (VI-2026-11-13.1, VI-2026-11-13.2 e VI-2026-11-13.3).
-- Verbale esterno 2026-11-17, approvato con firma il 2026-11-19, con le decisioni concordate con Zucchetti S.p.A. all'incontro di avvio (VE-2026-11-17.1 -- VE-2026-11-17.8).
-- Verbale esterno 2026-11-26 v1.0.0 (in attesa di approvazione esterna), con l'allineamento tecnico sui vincoli di SpecCheck e sull'estensione dei casi d'uso (VE-2026-11-26.1 -- VE-2026-11-26.5).
+- #rif-doc("Norme di Progetto", "0.10.0").
+- #rif-doc("Verbale interno 2026-10-16", "1.0.0"), con le decisioni sugli sprint e sulla rotazione dei ruoli (VI-2026-10-16.3 e VI-2026-10-16.4).
+- #rif-doc("Verbale interno 2026-11-03", "1.0.0"), con il recepimento dei rilievi di candidatura sulla flessibilità della ripartizione oraria per ruolo (VI-2026-11-03.2).
+- #rif-doc("Verbale interno 2026-11-13", "1.0.0"), con la delibera di passaggio al capitolato C9 e la rideterminazione di preventivo e pianificazione (VI-2026-11-13.1, VI-2026-11-13.2 e VI-2026-11-13.3).
+- #rif-doc("Verbale esterno 2026-11-17", "1.0.1") (approvato con firma il 2026-11-19), con le decisioni concordate con Zucchetti S.p.A. all'incontro di avvio (VE-2026-11-17.1 -- VE-2026-11-17.8).
+- #rif-doc("Verbale esterno 2026-11-26", "1.0.0") (in attesa di approvazione esterna), con l'allineamento tecnico sui vincoli di SpecCheck e sull'estensione dei casi d'uso (VE-2026-11-26.1 -- VE-2026-11-26.5).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con la formalizzazione del modello dei casi d'uso in italiano con diagrammi Mermaid (VI-2026-12-01.14).
 
 === Riferimenti informativi
 - #rif-web("Capitolato C9: SpecCheck -- Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
 - #rif-doc("Dichiarazione degli impegni", "2.0.0").
+- #rif-doc("Analisi dei Requisiti", "0.1.0"), prima stesura verificata con i casi d'uso, i requisiti e il tracciamento di SpecCheck.
 - Diario di bordo 2026-11-30 v1.0.0, con l'avanzamento settimanale al 2026-11-29 e gli obiettivi di chiusura dello sprint 2.
 - Standard ISO/IEC 12207:1995: Information Technology -- Software life cycle processes.
 - Standard ISO/IEC 9126:2001: Software engineering -- Product quality.
@@ -87,7 +91,7 @@ Per ciascun rischio sono indicati probabilità e impatto stimati (Bassa, Media, 
     [RT-01], [Non determinismo dei modelli linguistici], [La componente semantica basata su #g("Large Language Model") (LLM) può produrre risposte variabili sui controlli di conformità.], [Media], [Alta], [Architettura a due livelli con verifiche sintattiche deterministiche e schemi JSON vincolanti; misure di accuratezza su progetto di prova con discrepanze note (VE-2026-11-17.7).],
     [RT-02], [Parsing dei diagrammi e TypeScript], [Complessità nella decodifica di diagrammi testuali o nell'estrazione strutturale da codice TypeScript.], [Media], [Media], [Scelta di Mermaid per i diagrammi dei casi d'uso (issue `#141` conclusa con Norme di Progetto v0.9.0, VI-2026-12-01.14), regole fisse per il testo e prove mirate su TypeScript (VE-2026-11-26.3).],
     [RT-03], [Integrazione OpenCode e OpenSpec], [Evoluzione rapida o modifiche alle interfacce di OpenCode e della CLI di OpenSpec.], [Bassa], [Alta], [Versioni fissate nelle Norme di Progetto (OpenCode 2.3.2, OpenSpec 2.1.1, VE-2026-11-26.4) e isolamento della logica del prodotto dagli adattatori del plugin.],
-    [RO-01], [Riallineamento da C8 a C9], [Il cambio di capitolato del 2026-11-13 riduce di circa tre settimane il tempo utile per completare la prima baseline.], [Alta], [Media], [Isolamento a costo zero (0,00\u{a0}€ sul budget C9) delle attività preliminari su C8; incontro di avvio con Zucchetti il 2026-11-17; avvio del PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8).],
+    [RO-01], [Riallineamento da C8 a C9], [Il cambio di capitolato del 2026-11-13 riduce di circa tre settimane il tempo utile per completare la prima baseline.], [Alta], [Media], [Isolamento a costo zero (0,00\u{a0}€ sul budget C9) delle attività preliminari su C8; incontro di avvio con Zucchetti il 2026-11-17; avvio del #g("Proof of Concept") (PoC) in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8).],
     [RO-02], [Comunicazione asincrona], [Disallineamenti informativi tra i membri durante il lavoro distribuito.], [Bassa], [Media], [Canale Telegram per coordinamento rapido, issue GitHub con assegnatario e scadenza, due riunioni settimanali su Discord e verbalizzazione regolare.],
     [RO-03], [Stima errata del carico], [Sottostima delle ore necessarie per attività nuove con conseguente ritardo sulle milestone.], [Media], [Alta], [Decomposizione in issue con stima esplicita; monitoraggio settimanale in `dati/ore.csv` e controllo EVM di SV e CV a fine sprint.],
     [RP-01], [Sessione esami invernali], [Gli appelli d'esame tra gennaio e febbraio 2027 riducono la disponibilità oraria dei componenti.], [Alta], [Media], [Pianificazione a intensità ridotta (circa 3 ore settimanali a persona) negli sprint 5 -- 7 (2026-12-29 -- 2027-02-08); completamento di Analisi dei Requisiti e PoC entro la candidatura #g("Requirements and Technology Baseline") (RTB).],
@@ -144,7 +148,7 @@ Le attività di progetto sono organizzate in sei pacchetti di lavoro nella Work 
     columns: (auto, 1.4fr, 2.8fr),
     table.header([Codice WBS], [Macro-attività], [Descrizione dei pacchetti di lavoro]),
     [WBS 1], [Gestione di progetto], [Coordinamento, pianificazione degli sprint, diari di bordo, controllo economico EVM e gestione dei rischi.],
-    [WBS 2], [Analisi dei requisiti], [Studio dei casi d'uso in italiano (Markdown e diagrammi Mermaid), valutazione esplorativa di Use Case Maps e Robustness Diagram (`#158`), raccolta requisiti con i cinque esiti di verifica (`#161`) e tracciamento.],
+    [WBS 2], [Analisi dei requisiti], [Redazione dell'Analisi dei Requisiti di SpecCheck con casi d'uso UML (`draw.io`/`.svg`), definizione del formato di ingresso in italiano (Markdown e diagrammi Mermaid), valutazione esplorativa di Use Case Maps e Robustness Diagram (`#158`), raccolta requisiti con i cinque esiti di verifica (`#161`) e tracciamento.],
     [WBS 3], [Progettazione architetturale], [Architettura logica e di integrazione con OpenCode 2.3.2 e OpenSpec 2.1.1, contratti delle interfacce e Specifica Tecnica.],
     [WBS 4], [Sviluppo del software], [Realizzazione del PoC su OpenCode e OpenSpec per la RTB, implementazione dell'analisi su TypeScript e del confronto semantico LLM per l'MVP.],
     [WBS 5], [Verifica e validazione], [Esecuzione dei test di unità, di integrazione, di sistema e di accettazione, prove sul progetto inventato a discrepanze note (VE-2026-11-17.7) e validazione con il proponente.],
@@ -158,7 +162,7 @@ Le attività di progetto sono organizzate in sei pacchetti di lavoro nella Work 
 L'analisi delle dipendenze individua la sequenza critica di attività che vincola la data di consegna finale del 2027-03-19:
 1. *Studio C9 e avvio con Zucchetti (sprint 2)* $arrow.r$ *Analisi dei Requisiti e PoC (sprint 2 -- 3)*;
 2. *Incontro pre-RTB con Zucchetti, candidatura RTB (2026-12-11) e semaforo Cardin (2026-12-21)* $arrow.r$ *Colloquio RTB Vardanega (2027-01-08)*;
-3. *Specifica Tecnica (sprint 6)* $arrow.r$ *Sviluppo incrementale dell'MVP (sprint 7 -- 8)*;
+3. *Specifica Tecnica e avvio moduli MVP dal 2027-01-18 (sprint 6)* $arrow.r$ *Sviluppo incrementale dell'MVP (sprint 7 -- 8)*;
 4. *Suite di test e validazione con Zucchetti (2027-03-03)* $arrow.r$ *Candidatura PB (2027-03-08)*;
 5. *Semaforo Cardin PB (2027-03-12)* $arrow.r$ *Colloquio finale PB (2027-03-19)*.
 
@@ -200,8 +204,8 @@ Il cambio di capitolato ha comportato la perdita di circa tre settimane utili, m
 Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è stata dedicata alla ripartenza su C9 (studio del capitolato, incontro di avvio con Zucchetti e aggiornamento normativo) ed è esclusa dal computo di C9. La contabilizzazione in `dati/ore.csv` inizia il 2026-11-24 e copre la seconda settimana dello sprint 2.
 
 - *Ruoli assegnati (da `dati/ruoli.csv`):*
-  - Responsabile: Oussama Mahdi (60% dell'impegno settimanale);
-  - Amministratore: Alessandro Paduret (60% dell'impegno settimanale);
+  - Responsabile: Oussama Mahdi (circa il 60% delle ore medie dello sprint);
+  - Amministratore: Alessandro Paduret (circa il 60% delle ore medie dello sprint);
   - Analisti: Matteo Bellato, Patrizio Eleuteri;
   - Programmatore: David Sirbu;
   - Verificatore: Davide Baraldo.
@@ -209,8 +213,8 @@ Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è s
 === Obiettivi e stato al 2026-11-30
 1. Incontro di avvio con Zucchetti S.p.A. del 2026-11-17 (VE-2026-11-17, approvato con firma il 2026-11-19) e secondo incontro tecnico del 2026-11-26 (VE-2026-11-26, in attesa di approvazione esterna);
 2. Approvazione della Dichiarazione degli impegni v2.0.0 a #ore-totali ore e #euro(costo-totale) con consegna al 2027-03-19 (`#132`, chiusa) e riallineamento della pianificazione e del Piano di Progetto (`#131`, in corso al 2026-11-30);
-3. Aggiornamento di Norme di Progetto (v0.6.1) e dati del gruppo per C9 (`#145`, `#150`, `#151`, `#152`, chiuse);
-4. Avvio di Analisi dei Requisiti e PoC in parallelo (VE-2026-11-17.8): scelta aperta del formato diagrammi tra Mermaid e PlantUML alla issue `#141` (confermata l'assenza di preferenze aziendali in VE-2026-11-26 e riportata come attività aperta nel Diario di bordo 2026-11-30), recepimento dei cinque esiti (`#161`), valutazione esplorativa di Use Case Maps e Robustness Diagram (`#158`), ambiente PoC (`#140`), progetto di prova (`#144`) e prototipo su TypeScript (`#142`, `#157`).
+3. Aggiornamento di Norme di Progetto (v0.6.1 al 2026-11-30) e dati del gruppo per C9 (`#145`, PR `#150`, PR `#151`, `#152`, chiuse);
+4. Avvio di Analisi dei Requisiti e PoC in parallelo (VE-2026-11-17.8): definizione del formato diagrammi tra Mermaid e PlantUML alla issue `#141` (confermata l'assenza di preferenze aziendali in VE-2026-11-26, tracciata come aperta al 2026-11-29 nel Diario di bordo 2026-11-30 e chiusa la sera del 2026-11-30 a favore di Mermaid, poi formalizzata nelle Norme di Progetto v0.9.0 il 2026-12-03), recepimento dei cinque esiti (`#161`), valutazione esplorativa di Use Case Maps e Robustness Diagram (`#158`), ambiente PoC (`#140`), progetto di prova (`#144`) e prototipo su TypeScript (`#142`, `#157`).
 
 #figure(
   table(
@@ -221,11 +225,11 @@ Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è s
     [\#138], [Ruoli sprint 2], [Registrare in `dati/ruoli.csv` i ruoli assegnati per lo sprint 2], [AM], [Chiusa],
     [\#139], [Invio verbale VE-2026-11-17], [Inviare il verbale di avvio a Zucchetti chiedendo conferma su `proposal.md` e `design.md`], [RE], [Chiusa],
     [\#140], [Ambiente sviluppo PoC], [Allestire OpenCode 2.3.2 e CLI di OpenSpec 2.1.1 secondo le Norme di Progetto], [AM], [In corso],
-    [\#141], [Modello casi d'uso], [Definire il modello Markdown e concludere la scelta tra Mermaid e PlantUML], [AN], [In corso],
+    [\#141], [Modello casi d'uso], [Definire il modello Markdown e concludere la scelta tra Mermaid e PlantUML (aperta al 2026-11-29)], [AN], [Chiusa (2026-11-30 sera)],
     [\#142], [Prototipo skill PoC], [Sviluppare il prototipo di confronto tra casi d'uso, `proposal.md` e `design.md`], [PO], [In corso],
     [\#143], [Secondo incontro Zucchetti], [Concordare le date per il secondo allineamento tecnico con Zucchetti], [RE], [Chiusa],
     [\#144], [Progetto di prova], [Preparare il progetto inventato con discrepanze note per misurare SpecCheck], [AN], [In corso],
-    [\#145], [Norme strumenti PoC], [Normare strumenti PoC, repository `speccheck` e regole di codifica (`#150`, `#151`)], [AM], [Chiusa],
+    [\#145], [Norme strumenti PoC], [Normare strumenti PoC, repository `speccheck` e regole di codifica (PR `#150`, PR `#151`)], [AM], [Chiusa],
     [\#146], [Verbale esterno 2026-11-17], [Redigere e verificare il verbale dell'incontro di avvio con Zucchetti], [AN], [Chiusa],
     [\#152], [Dati gruppo C9], [Aggiornare `dati/gruppo.toml` per capitolato C9 e costo aggiudicato], [VE], [Chiusa],
     [\#154], [Copertine documenti], [Aggiornare le copertine dei documenti al nuovo capitolato], [AM], [In corso],
@@ -238,7 +242,7 @@ Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è s
 )
 
 === Preventivo e consuntivo parziale dello sprint 2
-Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventivo prevede 42 ore per 870,00\u{a0}€ (con Responsabile e Amministratore al 60% dell'impegno settimanale e nessun Progettista previsto). Fino al 2026-11-29 `dati/ore.csv` registra *#fmt-ore(ore-consuntive-s2) ore* per un costo effettivo di *#euro(costo-consuntivo-s2)*, pari a un dato parziale da confermare a chiusura dello sprint il 2026-11-30 (come riportato nel Diario di bordo 2026-11-30).
+Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventivo prevede 42 ore per 870,00\u{a0}€ (con Responsabile e Amministratore a circa il 60% delle ore medie dello sprint e nessun Progettista previsto). All'istantanea parziale del 2026-11-29 riportata nel Diario di bordo 2026-11-30, `dati/ore.csv` registra *#fmt-ore(ore-consuntive-s2) ore* per un costo effettivo di *#euro(costo-consuntivo-s2)*, in attesa della registrazione delle ore di chiusura del 2026-11-30 in `dati/ore.csv`.
 
 #block(breakable: false, figure(
   table(
@@ -261,7 +265,7 @@ Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventi
 #let segno-ore-s2 = if delta-ore-s2 < 0 { "-" + fmt-ore(-delta-ore-s2) } else { "+" + fmt-ore(delta-ore-s2) }
 #let segno-costo-s2 = if delta-costo-s2 < 0 { "-" + euro(-delta-costo-s2) } else { "+" + euro(delta-costo-s2) }
 
-Lo scostamento temporaneo (#segno-ore-s2 ore e #segno-costo-s2 rispetto alle 42 ore previste) dipende dalle ultime ore di verifica e chiusura della giornata del 2026-11-30. Il dettaglio definitivo entrerà nel consuntivo di chiusura dello sprint 2 insieme all'avvio dello sprint 3 dal 2026-12-01 (84 ore preventivate, Responsabile Alessandro Paduret, chiusura delle scelte `#141`, prototipo PoC `#142`/`#157` e Analisi dei Requisiti `#161` in vista della candidatura RTB del 2026-12-11).
+Lo scostamento temporaneo (#segno-ore-s2 ore e #segno-costo-s2 rispetto alle 42 ore previste) riflette le ore di verifica e chiusura del 2026-11-30 non ancora inserite in `dati/ore.csv`, che confluiranno nel consuntivo definitivo dello sprint 2. Lo sprint 3 è stato avviato il 2026-12-01 (84 ore preventivate, Responsabile Alessandro Paduret) e si concentra sul prototipo PoC (`#142`, `#157`) e sull'Analisi dei Requisiti (`#161`) dopo la chiusura della issue `#141`, in vista della candidatura RTB del 2026-12-11.
 
 == Prospetto temporale degli sprint
 
@@ -273,11 +277,11 @@ La pianificazione dal 2026-11-03 alla consegna finale del 2027-03-19 si articola
     table.header([Sprint], [Periodo], [Obiettivi principali e deliverable attesi], [Ore prev.]),
     [Sprint 1], [2026-11-03 -- 2026-11-16], [Attività preliminari su C8 (0 ore in `dati/ore.csv`, isolate a costo zero) e passaggio a C9], [0 ore],
     [Sprint 2], [2026-11-17 -- 2026-11-30], [Ripartenza su C9 (settimana al 2026-11-23 esclusa), incontri Zucchetti, Dichiarazione impegni v2.0.0 e avvio PoC (#fmt-ore(ore-consuntive-s2) ore al 2026-11-29)], [42 ore],
-    [Sprint 3], [2026-12-01 -- 2026-12-14], [Chiusura scelta diagrammi (`#141`), completamento Analisi dei Requisiti e PoC, incontro pre-RTB e candidatura RTB (2026-12-11)], [84 ore],
+    [Sprint 3], [2026-12-01 -- 2026-12-14], [Formalizzazione modello Mermaid in Norme v0.9.0 (2026-12-03), completamento Analisi dei Requisiti e PoC, incontro pre-RTB e candidatura RTB (2026-12-11)], [84 ore],
     [Sprint 4], [2026-12-15 -- 2026-12-28], [Semaforo Cardin RTB (2026-12-21), correzioni documentali e attività autonome], [72 ore],
     [Sprint 5], [2026-12-29 -- 2027-01-11], [Sessione d'esami (circa 3 ore settimanali a persona); colloquio RTB con Vardanega (2027-01-08) e avvio PB (2027-01-11)], [36 ore],
-    [Sprint 6], [2027-01-12 -- 2027-01-25], [Sessione d'esami (circa 3 ore settimanali a persona); progettazione architetturale di dettaglio e Specifica Tecnica], [36 ore],
-    [Sprint 7], [2027-01-26 -- 2027-02-08], [Sessione d'esami (circa 3 ore settimanali a persona); consolidamento Specifica Tecnica e avvio moduli MVP], [36 ore],
+    [Sprint 6], [2027-01-12 -- 2027-01-25], [Sessione d'esami (circa 3 ore settimanali a persona); progettazione architetturale di dettaglio, Specifica Tecnica e avvio sviluppo MVP dal 2027-01-18], [36 ore],
+    [Sprint 7], [2027-01-26 -- 2027-02-08], [Sessione d'esami (circa 3 ore settimanali a persona); consolidamento Specifica Tecnica e proseguimento sviluppo moduli MVP], [36 ore],
     [Sprint 8], [2027-02-09 -- 2027-02-22], [Sviluppo intensivo dell'MVP: analisi sintattica, integrazione OpenCode/OpenSpec, modulo semantico LLM e suite di test], [78 ore],
     [Sprint 9], [2027-02-23 -- 2027-03-08], [Validazione MVP con Zucchetti (2027-03-03), Manuale Utente, test di sistema e candidatura PB (2027-03-08)], [79 ore],
     [Sprint 10], [2027-03-09 -- 2027-03-22], [Semaforo Cardin PB (2027-03-12), correzioni finali e colloquio conclusivo PB con Vardanega (2027-03-19)], [60 ore],
@@ -321,13 +325,15 @@ Al termine di ogni sprint il Responsabile calcola gli indicatori standard del me
   $ P V = sum ("ore pianificate" times "tariffa oraria") $
 - *Actual Cost (AC):* costo sostenuto in base alle ore consuntivate in `dati/ore.csv`:
   $ A C = sum ("ore consuntivate" times "tariffa oraria") $
-- *Earned Value (EV):* valore economico prodotto rispetto all'avanzamento completato:
-  $ E V = "percentuale di avanzamento reale" times P V $
+- *Earned Value (EV):* valore economico prodotto rispetto all'avanzamento completato (dove $B A C = #euro(costo-totale)$ è il Budget at Completion, ovvero in modo equivalente la somma dei valori pianificati dei pacchetti di lavoro effettivamente completati):
+  $ E V = "percentuale di avanzamento reale" times B A C $
 - *Cost Variance (CV):* scostamento economico $C V = E V - A C$. Valori negativi segnalano spese superiori al previsto;
 - *Schedule Variance (SV):* scostamento temporale $S V = E V - P V$. Valori negativi segnalano ritardo rispetto al piano;
 - *Indici di efficienza (CPI e SPI):*
   $ C P I = (E V) / (A C), quad S P I = (E V) / (P V) $
   Valori inferiori a 0,95 attivano misure correttive sullo sprint successivo.
+
+Gli indicatori completi dello sprint 2 (`PV`, `EV`, `CV`, `SV`, `CPI`, `SPI`) saranno calcolati a chiusura dello sprint una volta registrate le ore del 2026-11-30 in `dati/ore.csv` (attualmente `AC` = #euro(costo-consuntivo())).
 
 = Rendicontazione trasparente delle attività pregresse su C8
 

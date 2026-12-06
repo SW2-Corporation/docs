@@ -1,0 +1,3037 @@
+# Requisiti dell'Analisi dei Requisiti di SpecCheck (capitolato C9). Li legge analisi-requisiti.typ,
+# che costruisce le tabelle per tipo, il tracciamento e il riepilogo, e ferma la compilazione se un
+# requisito non ha fonte, cita un caso d'uso inesistente o lascia scoperta una fonte del capitolato.
+#
+# [[req]]
+# id       RF-n funzionale, RQ-n di qualità, RP-n prestazionale, RV-n di vincolo. Il numero non si riusa
+#          e non si rinumera dopo la prima verifica: un requisito nuovo prende il numero successivo.
+# sezione  solo per i requisiti funzionali: preparazione, proposta, verifica, esiti, opzionali.
+# nome     nome breve con l'iniziale maiuscola: è anche il nome del requisito in OpenSpec.
+# testo    una sola condizione verificabile.
+# quando, allora  criterio di verifica: la situazione e il risultato osservabile, cioè le clausole
+#          WHEN e THEN dello scenario del requisito in OpenSpec. Iniziale minuscola, senza punto.
+# priorita O obbligatorio, D desiderabile, Z opzionale.
+# verifica come si accerta il soddisfacimento: T test, D dimostrazione, I ispezione, A analisi.
+#          Se manca vale T per i requisiti funzionali, di qualità e prestazionali, I per i vincoli.
+# ambito   "progetto" per i vincoli sul modo di lavorare e sui prodotti da consegnare.
+# fonti    "C9:CO-1" compito obbligatorio del capitolato; "C9:CV-1" vincolo del capitolato;
+#          "C9:OP-1" requisito opzionale del capitolato; "PR:9" diapositiva della presentazione
+#          del capitolato; "VE-2026-11-17.2" decisione del verbale esterno; "A3" assunzione;
+#          "UC3" caso d'uso; "interno" scelta del gruppo.
+# capacita la capacità di OpenSpec del requisito, tra quelle di openspec.toml.
+# change   il change di OpenSpec che realizza il requisito, tra quelli di openspec.toml; la sua
+#          consegna è quella del requisito. Senza change il requisito va alle consegne successive.
+# incremento  l'incremento del documento in cui il requisito è nato (1-4, sezione «Evoluzione del
+#          documento»); modificato: gli incrementi in cui sono cambiati testo, priorità o fonti e,
+#          dopo l'incremento che li ha introdotti, il metodo di verifica (2), il nome o il criterio
+#          di verifica (4).
+# Nei testi «caso d'uso del progetto» e «requisito del progetto» indicano gli elementi del progetto
+# verificato; i codici UCn e RF-n indicano quelli di questo documento.
+
+
+
+
+
+
+
+
+# --- Requisiti funzionali: preparazione ---
+
+[[req]]
+id = "RF-1"
+sezione = "preparazione"
+nome = "Installazione con un solo script"
+testo = "Lo script di installazione installa con una sola esecuzione skill, comandi, tool e plugin di SpecCheck nella configurazione di OpenCode del progetto verificato."
+quando = "lo sviluppatore esegue lo script di installazione nella cartella di un progetto con OpenCode"
+allora = "dopo una sola esecuzione la configurazione di OpenCode del progetto contiene skill, comandi, tool e plugin di SpecCheck"
+priorita = "O"
+fonti = ["C9:CV-1", "C9:CV-2", "PR:9", "A23", "UC1"]
+capacita = "installazione"
+change = "poc-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RF-2"
+sezione = "preparazione"
+nome = "Controllo dei prerequisiti"
+testo = "Prima di installare, lo script controlla che la versione di OpenCode sia tra quelle supportate e che l'ambiente di esecuzione richiesto da SpecCheck sia presente."
+quando = "lo script di installazione si esegue senza l'ambiente di esecuzione richiesto da SpecCheck"
+allora = "lo script non copia alcun file nel progetto"
+priorita = "O"
+fonti = ["C9:CV-2", "A22", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-3"
+sezione = "preparazione"
+nome = "Prerequisito mancante"
+testo = "Se manca un prerequisito, lo script indica quale prerequisito manca, oppure la versione trovata e quella richiesta, e termina senza installare alcun componente."
+quando = "OpenCode ha una versione non supportata"
+allora = "lo script indica la versione trovata e quella richiesta e termina senza installare alcun componente"
+priorita = "O"
+fonti = ["C9:CV-2", "A22", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-4"
+sezione = "preparazione"
+nome = "Ripristino dopo un'installazione fallita"
+testo = "Se un componente o le regole di SpecCheck non si installano, lo script riporta le configurazioni di OpenCode e di OpenSpec del progetto allo stato precedente all'esecuzione e indica che cosa non si è installato e il motivo."
+quando = "un componente o le regole di SpecCheck non si installano"
+allora = "le configurazioni di OpenCode e di OpenSpec del progetto tornano come prima dell'esecuzione e lo script indica che cosa non si è installato e perché"
+priorita = "D"
+fonti = ["C9:CV-2", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-5"
+sezione = "preparazione"
+nome = "Riepilogo dell'installazione"
+testo = "A installazione riuscita, lo script mostra la versione installata e l'elenco dei comandi di SpecCheck disponibili in OpenCode."
+quando = "l'installazione riesce"
+allora = "lo script mostra la versione installata e l'elenco dei comandi di SpecCheck disponibili in OpenCode"
+priorita = "O"
+fonti = ["C9:CV-2", "UC1"]
+capacita = "installazione"
+change = "poc-pacchetto"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-6"
+sezione = "preparazione"
+nome = "Versione uguale o più recente già installata"
+testo = "Se nel progetto è già installata la stessa versione di SpecCheck o una più recente, lo script indica la versione installata e non sostituisce i componenti."
+quando = "nel progetto è installata la stessa versione di SpecCheck o una più recente"
+allora = "lo script indica la versione installata e i componenti installati non cambiano"
+priorita = "D"
+fonti = ["A23", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+modificato = [4]
+
+[[req]]
+id = "RF-7"
+sezione = "preparazione"
+nome = "Aggiornamento da una versione precedente"
+testo = "Se nel progetto è installata una versione precedente di SpecCheck, lo script ne sostituisce i componenti conservando configurazione e risultati delle verifiche."
+quando = "nel progetto è installata una versione precedente di SpecCheck"
+allora = "lo script sostituisce i componenti, mentre la configurazione della verifica e la cartella dei risultati restano invariate"
+priorita = "D"
+fonti = ["A23", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+
+[[req]]
+id = "RF-8"
+sezione = "preparazione"
+nome = "Rimozione di SpecCheck"
+testo = "Su richiesta dello sviluppatore lo script rimuove i componenti di SpecCheck dalla configurazione di OpenCode del progetto e le regole di SpecCheck dalla configurazione di OpenSpec, conservando configurazione e risultati delle verifiche."
+quando = "lo sviluppatore chiede la rimozione"
+allora = "componenti e regole di SpecCheck spariscono dalle configurazioni di OpenCode e di OpenSpec, mentre configurazione della verifica e risultati restano"
+priorita = "D"
+fonti = ["A23", "UC2"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-9"
+sezione = "preparazione"
+nome = "Rimozione con cancellazione dei dati"
+testo = "Se lo sviluppatore lo chiede in modo esplicito, la rimozione cancella anche la configurazione della verifica e la cartella dei risultati."
+quando = "lo sviluppatore chiede la rimozione e, in modo esplicito, la cancellazione dei dati"
+allora = "spariscono anche la configurazione della verifica e la cartella dei risultati"
+priorita = "D"
+fonti = ["A23", "UC2"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+
+[[req]]
+id = "RF-10"
+sezione = "preparazione"
+nome = "Rimozione senza SpecCheck installato"
+testo = "Se SpecCheck non è installato nel progetto, la rimozione lo indica e termina senza modificare alcun file."
+quando = "lo sviluppatore chiede la rimozione in un progetto senza SpecCheck"
+allora = "lo script indica che SpecCheck non è installato e nessun file del progetto cambia"
+priorita = "D"
+fonti = ["A23", "UC2"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 1
+
+[[req]]
+id = "RF-11"
+sezione = "preparazione"
+nome = "Creazione guidata della configurazione"
+testo = "Su richiesta dello sviluppatore il sistema crea la configurazione della verifica proponendo, per ciascun tipo di ingresso, i percorsi dei file nei formati concordati trovati nel progetto, che lo sviluppatore conferma o modifica."
+quando = "lo sviluppatore chiede di creare la configurazione in un progetto con file nei formati concordati"
+allora = "il sistema propone per ogni tipo di ingresso i percorsi trovati e salva quelli confermati o modificati"
+priorita = "D"
+fonti = ["A7", "UC3"]
+capacita = "configurazione"
+incremento = 1
+
+[[req]]
+id = "RF-12"
+sezione = "preparazione"
+nome = "Percorso inesistente nella creazione"
+testo = "Se un percorso indicato dallo sviluppatore non esiste, il sistema lo indica e chiede di correggerlo o di lasciarlo vuoto."
+quando = "lo sviluppatore indica un percorso che non esiste"
+allora = "il sistema lo indica e chiede di correggerlo o di lasciarlo vuoto"
+priorita = "D"
+fonti = ["A7", "UC3"]
+capacita = "configurazione"
+incremento = 1
+
+[[req]]
+id = "RF-13"
+sezione = "preparazione"
+nome = "Tipo di ingresso senza file nella creazione"
+testo = "Se per un tipo di ingresso non trova alcun file, il sistema lo indica e chiede il percorso allo sviluppatore, che può lasciarlo vuoto."
+quando = "per un tipo di ingresso il sistema non trova alcun file"
+allora = "il sistema lo indica e chiede il percorso, che lo sviluppatore può lasciare vuoto"
+priorita = "D"
+fonti = ["A7", "UC3"]
+capacita = "configurazione"
+incremento = 1
+
+[[req]]
+id = "RF-14"
+sezione = "preparazione"
+nome = "Sostituzione della configurazione su conferma"
+testo = "Se esiste già una configurazione della verifica, il sistema la mostra e la sostituisce solo dopo la conferma dello sviluppatore."
+quando = "esiste già una configurazione e lo sviluppatore chiede di crearne una nuova"
+allora = "il sistema mostra quella esistente e la sostituisce solo dopo la conferma"
+priorita = "D"
+fonti = ["UC3"]
+capacita = "configurazione"
+incremento = 1
+
+[[req]]
+id = "RF-15"
+sezione = "preparazione"
+nome = "Controllo degli ingressi a richiesta"
+testo = "Il sistema esegue su richiesta dello sviluppatore il controllo degli ingressi, senza avviare una verifica."
+quando = "lo sviluppatore chiede il controllo degli ingressi"
+allora = "il sistema legge gli ingressi e mostra il riepilogo senza avviare una verifica"
+priorita = "O"
+fonti = ["C9:CO-1", "C9:CO-2", "C9:CO-3", "UC4"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-16"
+sezione = "preparazione"
+nome = "Riepilogo del controllo degli ingressi"
+testo = "Al termine del controllo degli ingressi il sistema mostra il numero di casi d'uso, requisiti, change di OpenSpec, collegamenti dichiarati verso i casi d'uso e marcatori di tracciamento letti, con gli ingressi mancanti, gli errori di lettura, le discrepanze degli ingressi e gli avvisi."
+quando = "il controllo degli ingressi termina sul progetto di prova"
+allora = "il riepilogo riporta i numeri di casi d'uso, requisiti, change, collegamenti dichiarati e marcatori, con ingressi mancanti, errori di lettura, discrepanze degli ingressi e avvisi"
+priorita = "O"
+fonti = ["C9:CO-1", "C9:CO-2", "C9:CO-3", "UC4"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-17"
+sezione = "preparazione"
+nome = "File di configurazione della verifica"
+testo = "Il sistema legge da un file di configurazione, con un formato documentato, uno o più percorsi e i percorsi da escludere per ciascun tipo di ingresso: casi d'uso, specifiche di OpenSpec, codice con i test."
+quando = "la configurazione indica un percorso per ciascun tipo di ingresso e, per uno di essi, un percorso da escludere"
+allora = "il sistema ricava dalla configurazione i percorsi di ciascun tipo di ingresso, senza quelli esclusi"
+priorita = "O"
+fonti = ["C9:CO-1", "C9:CO-2", "C9:CO-3", "C9:CO-6", "A7", "UC4.1"]
+capacita = "configurazione"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-18"
+sezione = "preparazione"
+nome = "Configurazione mancante"
+testo = "Se manca la configurazione della verifica, il sistema lo indica, rimanda a come crearla e non legge altri file."
+quando = "il progetto non ha la configurazione della verifica"
+allora = "il sistema lo indica, rimanda a come crearla e non legge altri file del progetto"
+priorita = "O"
+fonti = ["C9:CO-1", "A7", "UC4", "UC4.1", "UC5", "UC7", "UC8", "UC9", "UC10"]
+capacita = "configurazione"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-19"
+sezione = "preparazione"
+nome = "Lettura dei diagrammi nel formato concordato"
+testo = "Il sistema legge i diagrammi dei casi d'uso scritti nel formato concordato per i diagrammi (RV-10) nei file dei casi d'uso e ne ricava gli attori e i casi d'uso, ciascuno con identificativo e nome."
+quando = "un file dei casi d'uso contiene un diagramma nel formato concordato con un attore e il caso d'uso «CU1 Prestito di un libro»"
+allora = "la lettura restituisce l'attore e il caso d'uso con identificativo CU1 e nome «Prestito di un libro»"
+priorita = "O"
+fonti = ["C9:CO-1", "A2", "A3", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-20"
+sezione = "preparazione"
+nome = "Associazioni tra attori e casi d'uso"
+testo = "Il sistema ricava dai diagrammi le associazioni tra attori e casi d'uso."
+quando = "il diagramma collega un attore a un caso d'uso"
+allora = "la lettura restituisce l'associazione tra quell'attore e quel caso d'uso"
+priorita = "O"
+fonti = ["C9:CO-1", "A3", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-21"
+sezione = "preparazione"
+nome = "Inclusioni ed estensioni"
+testo = "Il sistema ricava dai diagrammi le relazioni di inclusione e di estensione tra casi d'uso."
+quando = "il diagramma ha una relazione «include» e una «extend» tra casi d'uso"
+allora = "la lettura restituisce le due relazioni con il caso base e il caso incluso o l'estensione"
+priorita = "O"
+fonti = ["C9:CO-1", "A3", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-22"
+sezione = "preparazione"
+nome = "Generalizzazioni"
+testo = "Il sistema ricava dai diagrammi le generalizzazioni tra attori e tra casi d'uso."
+quando = "il diagramma ha una generalizzazione tra due attori e una tra due casi d'uso"
+allora = "la lettura restituisce le due generalizzazioni con il genitore e il figlio"
+priorita = "O"
+fonti = ["C9:CO-1", "A3", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-23"
+sezione = "preparazione"
+nome = "Casi d'uso in più diagrammi e in più file"
+testo = "Il sistema legge i casi d'uso di un progetto distribuiti in più diagrammi e in più file e li unisce per identificativo."
+quando = "il progetto descrive i casi d'uso in due diagrammi di due file diversi"
+allora = "la lettura restituisce un solo insieme di casi d'uso, unito per identificativo"
+priorita = "O"
+fonti = ["C9:CO-1", "A3", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-24"
+sezione = "preparazione"
+nome = "Testo dei casi d'uso"
+testo = "Il sistema legge il testo dei casi d'uso scritto in Markdown nel formato concordato (RV-11) e associa ogni caso d'uso descritto al caso d'uso dei diagrammi con lo stesso identificativo."
+quando = "un file Markdown ha una sezione «CU1 …» con le voci del formato concordato"
+allora = "la lettura associa quel testo al caso d'uso CU1 dei diagrammi"
+priorita = "O"
+fonti = ["C9:CO-2", "A4", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-25"
+sezione = "preparazione"
+nome = "Voci, scenari e passi"
+testo = "Il sistema riconosce nel testo di un caso d'uso le voci, lo scenario principale e gli scenari alternativi, con i loro passi."
+quando = "il testo di un caso d'uso ha le voci, lo scenario principale e uno scenario alternativo «3a»"
+allora = "la lettura restituisce le voci, i passi numerati dello scenario principale e lo scenario 3a con i suoi passi"
+priorita = "O"
+fonti = ["C9:CO-2", "C9:CO-5", "A4", "UC4.1"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-26"
+sezione = "preparazione"
+nome = "Lettura dei requisiti di OpenSpec"
+testo = "Il sistema legge i requisiti del progetto dalle specifiche principali di OpenSpec e dalle specifiche delta dei change non archiviati, nel formato concordato (RV-12), e ne ricava per ciascuno identificativo, nome, testo, scenari, tipo e casi d'uso dichiarati come origine."
+quando = "le specifiche principali e quelle delta di un change contengono requisiti con le righe dei casi d'uso e del tipo"
+allora = "la lettura restituisce per ogni requisito identificativo, nome, testo, scenari, tipo e casi d'uso dichiarati"
+priorita = "O"
+fonti = ["C9:CO-3", "A5", "UC4.1"]
+capacita = "lettura-specifiche"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-27"
+sezione = "preparazione"
+nome = "Lettura dei marcatori di tracciamento"
+testo = "Il sistema legge nel codice e nei test del progetto i marcatori di tracciamento e ne ricava, per ciascuno, il requisito citato, il file e la riga."
+quando = "un file TypeScript ha il commento «@req REQ-3» e un test il cui nome contiene «@req REQ-3»"
+allora = "la lettura restituisce i due marcatori, ciascuno con il requisito citato, il file e la riga"
+priorita = "O"
+fonti = ["C9:CO-6", "C9:CO-7", "A11", "A12", "UC4.1"]
+capacita = "lettura-codice"
+change = "mvp-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-28"
+sezione = "preparazione"
+nome = "Parte di codice collegata a un marcatore"
+testo = "Il sistema ricava da ogni marcatore di tracciamento la parte di codice collegata: il file intero per un commento che precede tutte le istruzioni del file, comprese le importazioni; la dichiarazione che segue il commento negli altri casi; il test per un marcatore nel nome di un test."
+quando = "un marcatore sta in un commento in testa al file, uno nel commento prima di una funzione e uno nel nome di un test"
+allora = "le parti collegate sono rispettivamente il file intero, la funzione e il test"
+priorita = "O"
+fonti = ["C9:CO-7", "A12", "UC4.1"]
+capacita = "lettura-codice"
+change = "mvp-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-29"
+sezione = "preparazione"
+nome = "Ingresso mancante"
+testo = "Se per un tipo di ingresso non trova alcun file, il sistema lo registra come ingresso mancante e prosegue con gli altri tipi."
+quando = "per un tipo di ingresso della configurazione non esiste alcun file"
+allora = "il sistema registra l'ingresso mancante e legge comunque gli altri tipi di ingresso"
+priorita = "O"
+fonti = ["C9:CO-1", "C9:CO-2", "C9:CO-3", "C9:CO-6", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-30"
+sezione = "preparazione"
+nome = "Errore di lettura"
+testo = "Per un file che non rispetta il formato concordato il sistema registra un errore di lettura con file, riga e motivo, esclude i casi d'uso, i requisiti e i marcatori che non riesce a leggere e prosegue con gli altri file."
+quando = "una riga di un file non rispetta il formato concordato"
+allora = "il sistema registra l'errore con file, riga e motivo, esclude ciò che non riesce a leggere e legge gli altri file"
+priorita = "O"
+fonti = ["C9:CO-1", "C9:CO-2", "C9:CO-3", "A8", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-31"
+sezione = "preparazione"
+nome = "Identificativo duplicato"
+testo = "Il sistema segnala come discrepanza degli ingressi un identificativo usato da due casi d'uso, oppure da due requisiti delle specifiche principali o dello stesso change."
+quando = "due casi d'uso, due requisiti delle specifiche principali oppure due requisiti dello stesso change hanno lo stesso identificativo"
+allora = "il sistema segnala una discrepanza degli ingressi con quell'identificativo"
+priorita = "O"
+fonti = ["C9:CO-4", "A28", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-32"
+sezione = "preparazione"
+nome = "Caso d'uso senza testo"
+testo = "Il sistema segnala come discrepanza degli ingressi un caso d'uso dei diagrammi privo di testo."
+quando = "un caso d'uso compare in un diagramma ma non ha una sezione di testo"
+allora = "il sistema segnala una discrepanza degli ingressi con l'identificativo del caso d'uso"
+priorita = "O"
+fonti = ["C9:CO-2", "A28", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-33"
+sezione = "preparazione"
+nome = "Testo di un caso d'uso assente dai diagrammi"
+testo = "Il sistema segnala come discrepanza degli ingressi un caso d'uso descritto nel testo che non compare in alcun diagramma."
+quando = "una sezione di testo descrive un caso d'uso che nessun diagramma contiene"
+allora = "il sistema segnala una discrepanza degli ingressi con l'identificativo del caso d'uso"
+priorita = "O"
+fonti = ["C9:CO-2", "A28", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-34"
+sezione = "preparazione"
+nome = "Caso d'uso dichiarato inesistente"
+testo = "Il sistema segnala come discrepanza degli ingressi un requisito che dichiara come origine un caso d'uso inesistente."
+quando = "un requisito dichiara come origine un caso d'uso che non esiste"
+allora = "il sistema segnala una discrepanza degli ingressi con il requisito e il caso d'uso inesistente"
+priorita = "O"
+fonti = ["C9:CO-4", "A28", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RF-35"
+sezione = "preparazione"
+nome = "Marcatore che cita un requisito inesistente"
+testo = "Il sistema segnala come discrepanza degli ingressi un marcatore di tracciamento che cita un requisito assente sia dalle specifiche principali sia dai change non archiviati."
+quando = "un marcatore cita un requisito assente sia dalle specifiche principali sia dai change non archiviati"
+allora = "il sistema segnala una discrepanza degli ingressi con il requisito citato"
+priorita = "O"
+fonti = ["C9:CO-7", "A28", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-126"
+sezione = "preparazione"
+nome = "Regole di SpecCheck nella configurazione di OpenSpec"
+testo = "Se il progetto usa OpenSpec, lo script di installazione aggiunge alla configurazione di OpenSpec del progetto le regole di SpecCheck: in `proposal.md` la sezione dei casi d'uso e la motivazione di ogni cambiamento con il caso d'uso da cui nasce, il formato dei requisiti e la verifica del change prima dell'applicazione."
+quando = "lo script di installazione si esegue in un progetto con `openspec/config.yaml`"
+allora = "il file contiene le regole di SpecCheck per `proposal.md`, per il formato dei requisiti e per la verifica del change prima dell'applicazione"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CV-2", "VE-2026-11-17.2", "VE-2026-11-17.4", "A23", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-127"
+sezione = "preparazione"
+nome = "Progetto senza OpenSpec"
+testo = "Se il progetto non usa OpenSpec, lo script di installazione lo indica e spiega come aggiungere le regole di SpecCheck dopo aver inizializzato OpenSpec."
+quando = "lo script di installazione si esegue in un progetto senza la cartella di OpenSpec"
+allora = "lo script indica che le regole non sono state aggiunte e come aggiungerle dopo aver inizializzato OpenSpec"
+priorita = "D"
+fonti = ["A23", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 2
+
+[[req]]
+id = "RF-128"
+sezione = "preparazione"
+nome = "Sostituzione delle regole di SpecCheck"
+testo = "Lo script di installazione sostituisce le regole di SpecCheck già presenti nella configurazione di OpenSpec con quelle della versione installata, senza modificare le altre regole del progetto."
+quando = "la configurazione di OpenSpec contiene già regole di SpecCheck e altre regole del progetto"
+allora = "dopo l'esecuzione le regole di SpecCheck sono quelle della versione installata e le altre regole sono invariate"
+priorita = "D"
+fonti = ["A23", "A24", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 2
+
+[[req]]
+id = "RF-167"
+sezione = "preparazione"
+nome = "Regole per `design.md`"
+testo = "Le regole di SpecCheck nella configurazione di OpenSpec chiedono in `design.md`, per ogni decisione, le alternative considerate, la motivazione e i requisiti del change che la decisione soddisfa."
+quando = "lo script di installazione aggiunge le regole di SpecCheck a `openspec/config.yaml`"
+allora = "le regole per `design.md` chiedono, per ogni decisione, le alternative considerate, la motivazione e i requisiti soddisfatti"
+priorita = "D"
+fonti = ["A23", "A35", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 4
+
+[[req]]
+id = "RF-168"
+sezione = "preparazione"
+nome = "Regole per `tasks.md`"
+testo = "Le regole di SpecCheck nella configurazione di OpenSpec chiedono in `tasks.md` che ogni compito citi gli identificativi dei requisiti che realizza."
+quando = "lo script di installazione aggiunge le regole di SpecCheck a `openspec/config.yaml`"
+allora = "le regole per `tasks.md` chiedono che ogni compito citi gli identificativi dei requisiti che realizza"
+priorita = "D"
+fonti = ["A23", "A35", "UC1"]
+capacita = "installazione"
+change = "mvp-installazione"
+incremento = 4
+
+[[req]]
+id = "RF-129"
+sezione = "preparazione"
+nome = "Lettura di `proposal.md` e `design.md`"
+testo = "Il sistema legge `proposal.md` e `design.md` di ogni change di OpenSpec non archiviato e ricava da `proposal.md` i casi d'uso elencati nella sua sezione dei casi d'uso."
+quando = "un change non archiviato ha `proposal.md` con la sezione dei casi d'uso e `design.md`"
+allora = "la lettura restituisce i due documenti e gli identificativi dei casi d'uso della sezione"
+priorita = "O"
+fonti = ["C9:CO-3", "C9:CO-4", "VE-2026-11-17.4", "A5", "UC4.1"]
+capacita = "lettura-specifiche"
+change = "poc-lettura-ingressi"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-130"
+sezione = "preparazione"
+nome = "Requisiti in vigore con i change non archiviati"
+testo = "Il sistema considera i requisiti aggiunti, modificati e rimossi dalle specifiche delta dei change non archiviati: un requisito modificato prende il posto di quello delle specifiche principali con lo stesso identificativo e un requisito rimosso non vale più, nel change e, se nessun altro change non archiviato lo tocca, nelle verifiche del progetto."
+quando = "un change non archiviato aggiunge un requisito, ne modifica un secondo e ne rimuove un terzo"
+allora = "nel change e nelle verifiche del progetto valgono il primo e la versione modificata del secondo, e il terzo non vale"
+priorita = "O"
+fonti = ["C9:CO-3", "A5", "UC4.1"]
+capacita = "lettura-specifiche"
+change = "mvp-lettura-ingressi"
+incremento = 2
+modificato = [3, 4]
+
+[[req]]
+id = "RF-169"
+sezione = "preparazione"
+nome = "Requisito toccato da più change"
+testo = "Nelle verifiche del progetto un requisito toccato da più di un change non archiviato vale nella versione delle specifiche principali, e non vale se le specifiche principali non lo contengono."
+quando = "un requisito delle specifiche principali è modificato da due change non archiviati e un secondo requisito, assente dalle specifiche principali, è aggiunto da due change"
+allora = "nelle verifiche del progetto del primo vale la versione delle specifiche principali e il secondo non vale"
+priorita = "O"
+fonti = ["C9:CO-3", "A5", "UC4.1"]
+capacita = "lettura-specifiche"
+change = "mvp-lettura-ingressi"
+incremento = 4
+
+[[req]]
+id = "RF-131"
+sezione = "preparazione"
+nome = "Caso d'uso inesistente nella proposta o nella pre-proposta"
+testo = "Il sistema segnala come discrepanza degli ingressi un caso d'uso inesistente citato nella sezione dei casi d'uso di un `proposal.md` o in una pre-proposta registrata."
+quando = "la sezione dei casi d'uso di un `proposal.md`, o una pre-proposta registrata, cita un caso d'uso che non esiste"
+allora = "il sistema segnala una discrepanza degli ingressi con il change e il caso d'uso inesistente"
+priorita = "O"
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "A28", "UC4.1", "UC9"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-132"
+sezione = "preparazione"
+nome = "Change senza casi d'uso"
+testo = "Il sistema segnala con l'avviso «change senza casi d'uso» un change non archiviato il cui `proposal.md` non ha la sezione dei casi d'uso."
+quando = "il `proposal.md` di un change non archiviato non ha la sezione dei casi d'uso"
+allora = "il sistema registra l'avviso «change senza casi d'uso» con il nome del change"
+priorita = "O"
+fonti = ["C9:CO-4", "A5", "A16", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-158"
+sezione = "preparazione"
+nome = "Requisito toccato da più change"
+testo = "Il sistema segnala come discrepanza degli ingressi un requisito aggiunto, modificato o rimosso da più di un change non archiviato."
+quando = "due change non archiviati modificano lo stesso requisito"
+allora = "il sistema segnala una discrepanza degli ingressi con il requisito e i due change"
+priorita = "O"
+fonti = ["C9:CO-3", "A5", "A28", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 3
+
+[[req]]
+id = "RF-159"
+sezione = "preparazione"
+nome = "Limite di consumo nella configurazione"
+testo = "La configurazione della verifica comprende il limite di consumo di una verifica o della preparazione di una pre-proposta, con un valore predefinito documentato."
+quando = "la configurazione indica come limite di consumo un valore diverso da quello predefinito"
+allora = "le verifiche usano quel valore al posto del valore predefinito documentato"
+priorita = "D"
+fonti = ["C9:CV-7", "A19", "UC3"]
+capacita = "configurazione"
+change = "mvp-esecuzione-verifiche"
+incremento = 3
+
+[[req]]
+id = "RF-165"
+sezione = "preparazione"
+nome = "Documenti del change mancanti"
+testo = "Il sistema registra come ingresso mancante il `proposal.md` o il `design.md` assente di un change non archiviato."
+quando = "un change non archiviato non ha `design.md`"
+allora = "il sistema registra `design.md` come ingresso mancante del change"
+priorita = "O"
+fonti = ["C9:CO-3", "VE-2026-11-17.4", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 3
+
+
+# --- Requisiti funzionali: dai casi d'uso alla proposta ---
+
+[[req]]
+id = "RF-133"
+sezione = "proposta"
+nome = "Preparazione della pre-proposta"
+testo = "Su richiesta dello sviluppatore il sistema prepara la pre-proposta di un change di OpenSpec dai casi d'uso del progetto indicati."
+quando = "lo sviluppatore chiede la pre-proposta del change «aggiungi-restituzione» indicando due casi d'uso"
+allora = "il sistema prepara la pre-proposta con quei due casi d'uso"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "A17", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-134"
+sezione = "proposta"
+nome = "Contenuto della pre-proposta"
+testo = "La pre-proposta riporta per ogni caso d'uso indicato l'identificativo, il titolo, il diagramma e l'interpretazione del modello linguistico, nella forma della sezione dei casi d'uso di `proposal.md`."
+quando = "la pre-proposta è pronta"
+allora = "la pre-proposta riporta per ogni caso d'uso identificativo, titolo, diagramma e interpretazione, nella forma della sezione dei casi d'uso di `proposal.md`"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "A5", "A17", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-135"
+sezione = "proposta"
+nome = "Casi inclusi nella pre-proposta"
+testo = "La pre-proposta comprende anche i casi d'uso inclusi dai casi d'uso indicati."
+quando = "un caso d'uso indicato per la pre-proposta ne include un altro"
+allora = "la pre-proposta riporta anche il caso incluso"
+priorita = "D"
+fonti = ["A17", "UC5"]
+capacita = "pre-proposta"
+incremento = 2
+
+[[req]]
+id = "RF-136"
+sezione = "proposta"
+nome = "Registrazione della pre-proposta"
+testo = "Il sistema registra la pre-proposta di un change nella cartella dei risultati con il nome del change indicato dallo sviluppatore."
+quando = "la pre-proposta del change «aggiungi-restituzione» è pronta"
+allora = "il sistema la registra nella cartella dei risultati con il nome «aggiungi-restituzione»"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "VE-2026-11-17.4", "A24", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-137"
+sezione = "proposta"
+nome = "Caso d'uso inesistente indicato per la pre-proposta"
+testo = "Se un identificativo indicato per la pre-proposta non esiste, il sistema lo indica, elenca gli identificativi letti e non registra la pre-proposta."
+quando = "lo sviluppatore indica per la pre-proposta un identificativo che non esiste"
+allora = "il sistema lo indica, elenca gli identificativi letti e non registra alcuna pre-proposta"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-138"
+sezione = "proposta"
+nome = "Richiesta di interpretazione"
+testo = "Per ogni caso d'uso della pre-proposta il sistema chiede al modello linguistico l'interpretazione: l'obiettivo dell'attore primario, il comportamento atteso nello scenario principale e negli scenari alternativi, le ambiguità del testo."
+quando = "il sistema prepara la richiesta di interpretazione di un caso d'uso"
+allora = "la richiesta chiede l'obiettivo dell'attore primario, il comportamento atteso negli scenari e le ambiguità del testo"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "A17", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-139"
+sezione = "proposta"
+nome = "Controllo dell'interpretazione"
+testo = "Il sistema accetta un'interpretazione solo se ogni passo o scenario che cita esiste nel caso d'uso."
+quando = "un'interpretazione cita il passo 7 di un caso d'uso che ne ha cinque"
+allora = "il sistema non la accetta"
+priorita = "O"
+fonti = ["C9:CV-3", "VE-2026-11-17.2", "A17", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-140"
+sezione = "proposta"
+nome = "Interpretazione non ottenuta"
+testo = "Se l'interpretazione di un caso d'uso non è stata ottenuta, la pre-proposta riporta il caso d'uso senza interpretazione, con il motivo."
+quando = "l'interpretazione di un caso d'uso non è stata ottenuta"
+allora = "la pre-proposta riporta quel caso d'uso senza interpretazione, con il motivo"
+priorita = "O"
+fonti = ["C9:CV-3", "VE-2026-11-17.2", "A17", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-141"
+sezione = "proposta"
+nome = "Sostituzione della pre-proposta su conferma"
+testo = "Se esiste già una pre-proposta con lo stesso nome, il sistema la mostra e la sostituisce solo dopo la conferma dello sviluppatore."
+quando = "esiste già una pre-proposta con lo stesso nome"
+allora = "il sistema la mostra e la sostituisce solo dopo la conferma dello sviluppatore"
+priorita = "D"
+fonti = ["UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-142"
+sezione = "proposta"
+nome = "Intervista per elicitare i casi d'uso"
+testo = "Su richiesta dello sviluppatore il sistema conduce un'intervista per elicitare i casi d'uso di un obiettivo del progetto, con una domanda alla volta formulata dal modello linguistico."
+quando = "lo sviluppatore chiede l'elicitazione dei casi d'uso di un obiettivo"
+allora = "il sistema mostra una domanda alla volta formulata dal modello linguistico e raccoglie le risposte"
+priorita = "Z"
+fonti = ["VE-2026-11-17.1", "A21", "UC6"]
+capacita = "elicitazione"
+incremento = 2
+
+[[req]]
+id = "RF-143"
+sezione = "proposta"
+nome = "Casi d'uso elicitati"
+testo = "Al termine dell'intervista il sistema mostra i casi d'uso proposti nel formato concordato, con i loro errori di lettura, senza salvarli nel progetto."
+quando = "l'intervista termina"
+allora = "il sistema mostra i casi d'uso proposti nel formato concordato con i loro errori di lettura, e nessun file del progetto cambia"
+priorita = "Z"
+fonti = ["VE-2026-11-17.1", "A21", "A24", "UC6"]
+capacita = "elicitazione"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-157"
+sezione = "proposta"
+nome = "Indicazioni per la proposta di OpenSpec"
+testo = "Il sistema mostra la pre-proposta allo sviluppatore, con l'indicazione di avviare a partire da essa la proposta di OpenSpec e di dare al change lo stesso nome della pre-proposta."
+quando = "la pre-proposta è registrata"
+allora = "il sistema la mostra con l'indicazione di avviare da essa la proposta di OpenSpec e di dare al change lo stesso nome"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 3
+
+
+# --- Requisiti funzionali: verifica ---
+
+[[req]]
+id = "RF-36"
+sezione = "verifica"
+nome = "Verifica tra casi d'uso e requisiti"
+testo = "Il sistema esegue su richiesta dello sviluppatore la verifica tra casi d'uso e requisiti su tutti i casi d'uso del progetto."
+quando = "lo sviluppatore chiede la verifica tra casi d'uso e requisiti"
+allora = "il sistema registra una verifica con un esito per ogni caso d'uso del progetto"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-5", "UC7"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+
+[[req]]
+id = "RF-37"
+sezione = "verifica"
+nome = "Verifica di un solo caso d'uso"
+testo = "Il sistema permette allo sviluppatore di limitare la verifica tra casi d'uso e requisiti a un caso d'uso del progetto, indicandone l'identificativo."
+quando = "lo sviluppatore limita la verifica al caso d'uso CU2"
+allora = "la verifica registrata ha come ambito CU2"
+priorita = "D"
+fonti = ["UC7"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [4]
+
+[[req]]
+id = "RF-38"
+sezione = "verifica"
+nome = "Caso d'uso dell'ambito inesistente"
+testo = "Se il caso d'uso che limita una verifica non esiste tra quelli letti, il sistema lo indica, elenca gli identificativi letti e non registra la verifica."
+quando = "lo sviluppatore limita la verifica a un identificativo che non esiste"
+allora = "il sistema lo indica, elenca gli identificativi letti e non registra la verifica"
+priorita = "D"
+fonti = ["UC7"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-39"
+sezione = "verifica"
+nome = "Verifica senza casi d'uso o senza requisiti"
+testo = "Il sistema non registra una verifica tra casi d'uso e requisiti se non ha letto alcun caso d'uso o alcun requisito, e indica quale ingresso manca."
+quando = "la lettura non trova alcun caso d'uso o alcun requisito"
+allora = "il sistema indica l'ingresso che manca e non registra la verifica"
+priorita = "O"
+fonti = ["C9:CO-4", "UC7"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+
+[[req]]
+id = "RF-40"
+sezione = "verifica"
+nome = "Collegamenti dichiarati verso i casi d'uso"
+testo = "Il sistema collega ogni caso d'uso del progetto ai requisiti che lo dichiarano come origine."
+quando = "un requisito dichiara come origine i casi d'uso CU1 e CU2"
+allora = "nella verifica il requisito è un elemento collegato di CU1 e di CU2, con collegamento dichiarato"
+priorita = "O"
+fonti = ["C9:CO-4", "A6", "UC7", "UC9", "UC10"]
+capacita = "verifica-casi-requisiti"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-41"
+sezione = "verifica"
+nome = "Giudizio dei casi d'uso con elementi collegati"
+testo = "Per ogni caso d'uso dell'ambito della verifica con almeno un elemento delle specifiche collegato il sistema esegue il giudizio di rispondenza."
+quando = "l'ambito della verifica ha tre casi d'uso, due con elementi delle specifiche collegati e uno senza"
+allora = "il sistema esegue due giudizi di rispondenza, uno per ciascun caso d'uso con elementi collegati"
+priorita = "O"
+fonti = ["C9:CO-5", "UC7", "UC9", "UC10"]
+capacita = "verifica-casi-requisiti"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-42"
+sezione = "verifica"
+nome = "Regola dell'esito di un caso d'uso"
+testo = "Il sistema calcola l'esito di ogni caso d'uso del progetto applicando per precedenza (assunzione A9) lo stato tecnico «non giudicato» quando mancano giudizi o deduzioni necessari e, altrimenti, uno dei cinque esiti di verifica «non coperto», «incoerente», «non determinabile», «parzialmente coperto» o «coperto»."
+quando = "sette casi d'uso ricadono ciascuno in una regola diversa dell'assunzione A9"
+allora = "l'esito di ciascuno è quello della prima regola che vale per lui"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-5", "VE-2026-11-26.2", "A9", "UC7", "UC9", "UC10"]
+capacita = "verifica-casi-requisiti"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2, 5]
+
+[[req]]
+id = "RF-43"
+sezione = "verifica"
+nome = "Esito dei casi inclusi, delle estensioni e delle specializzazioni"
+testo = "Il sistema assegna un esito proprio a ogni caso d'uso dei diagrammi, compresi i casi inclusi, le estensioni e le specializzazioni."
+quando = "un caso d'uso ne include un secondo e un terzo lo estende"
+allora = "la verifica registra un esito proprio per ciascuno dei tre casi d'uso"
+priorita = "O"
+fonti = ["C9:CO-4", "A10", "UC7"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+
+[[req]]
+id = "RF-44"
+sezione = "verifica"
+nome = "Requisito funzionale senza casi d'uso"
+testo = "Il sistema segnala come discrepanza ogni requisito funzionale del progetto senza casi d'uso collegati, né dichiarati né dedotti, quando la deduzione è stata eseguita."
+quando = "dopo la deduzione un requisito funzionale non ha casi d'uso collegati"
+allora = "il sistema segnala la discrepanza «requisito funzionale senza caso d'uso»"
+priorita = "O"
+fonti = ["C9:CO-4", "A10", "UC7", "UC10"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+
+[[req]]
+id = "RF-45"
+sezione = "verifica"
+nome = "Deduzione dei requisiti di un caso d'uso"
+testo = "Per ogni caso d'uso dell'ambito della verifica senza requisiti dichiarati il sistema chiede al modello linguistico quali requisiti candidati lo riportano, con la motivazione: i requisiti del progetto oppure, nella verifica di un change, i requisiti del change."
+quando = "un caso d'uso dell'ambito non ha requisiti dichiarati"
+allora = "il sistema chiede al modello linguistico quali requisiti candidati lo riportano, con la motivazione"
+priorita = "O"
+fonti = ["C9:CO-4", "A6", "UC7.1"]
+capacita = "deduzione"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-46"
+sezione = "verifica"
+nome = "Deduzione dei casi d'uso di un requisito"
+testo = "Per ogni requisito funzionale dell'ambito della verifica senza casi d'uso dichiarati il sistema chiede al modello linguistico da quali casi d'uso candidati deriva, con la motivazione: i casi d'uso dell'ambito oppure, nella verifica di un requisito, tutti i casi d'uso del progetto."
+quando = "un requisito funzionale dell'ambito non dichiara casi d'uso"
+allora = "il sistema chiede al modello linguistico da quali casi d'uso candidati deriva, con la motivazione"
+priorita = "O"
+fonti = ["C9:CO-4", "A6", "UC7.1"]
+capacita = "deduzione"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-47"
+sezione = "verifica"
+nome = "Collegamenti proposti inesistenti"
+testo = "Il sistema scarta i collegamenti proposti dal modello linguistico che citano identificativi, file, dichiarazioni o righe inesistenti negli ingressi letti."
+quando = "il modello linguistico propone un collegamento a un identificativo, a un file o a righe che non esistono"
+allora = "il sistema scarta la proposta e non la registra"
+priorita = "O"
+fonti = ["C9:CV-3", "A6", "UC7.1", "UC8.1"]
+capacita = "deduzione"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+
+[[req]]
+id = "RF-48"
+sezione = "verifica"
+nome = "Collegamenti dedotti distinti dai dichiarati"
+testo = "Il sistema registra i collegamenti proposti dal modello linguistico come dedotti, distinti dai collegamenti dichiarati."
+quando = "il modello linguistico propone un collegamento valido"
+allora = "il sistema lo registra come dedotto, distinto dai collegamenti dichiarati"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-7", "A6", "UC7.1", "UC8.1"]
+capacita = "deduzione"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+
+[[req]]
+id = "RF-49"
+sezione = "verifica"
+nome = "Testo per dichiarare un collegamento dedotto"
+testo = "Per ogni collegamento dedotto il sistema propone il testo con cui lo sviluppatore può dichiararlo: la riga dei casi d'uso da completare nel requisito oppure il marcatore da aggiungere nel codice."
+quando = "il sistema registra un collegamento dedotto"
+allora = "il sistema propone la riga dei casi d'uso da completare o il marcatore da aggiungere, senza modificare i file del progetto"
+priorita = "D"
+fonti = ["A6", "A24", "UC7.1", "UC8.1", "UC13"]
+capacita = "deduzione"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-50"
+sezione = "verifica"
+nome = "Stato della deduzione"
+testo = "Il sistema annota per ogni caso d'uso e requisito del progetto senza collegamenti dichiarati se la deduzione è stata eseguita oppure no, con il motivo."
+quando = "per un requisito senza collegamenti dichiarati la deduzione non è stata eseguita"
+allora = "il sistema annota che la deduzione non è stata eseguita, con il motivo"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-7", "A9", "UC7.1", "UC8.1"]
+capacita = "deduzione"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-51"
+sezione = "verifica"
+nome = "Contenuto del giudizio di rispondenza"
+testo = "Il giudizio di rispondenza si basa su attori, relazioni e testo del caso d'uso del progetto e sul testo di tutti gli elementi delle specifiche collegati."
+quando = "il sistema prepara il giudizio di rispondenza di un caso d'uso"
+allora = "la richiesta contiene attori, relazioni e testo del caso d'uso e il testo di tutti gli elementi delle specifiche collegati"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-5", "UC7.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-52"
+sezione = "verifica"
+nome = "Esito di ogni elemento collegato"
+testo = "Il giudizio di rispondenza assegna a ogni elemento delle specifiche collegato un esito tra «coerente», «incoerente», «non pertinente» e «non determinabile», con la motivazione."
+quando = "un giudizio di rispondenza è accettato"
+allora = "ogni elemento collegato ha uno tra gli esiti «coerente», «incoerente», «non pertinente» e «non determinabile», con la motivazione"
+priorita = "O"
+fonti = ["C9:CO-5", "A9", "UC7.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-53"
+sezione = "verifica"
+nome = "Passi e scenari non riportati"
+testo = "Il giudizio di rispondenza elenca i passi e gli scenari del caso d'uso del progetto che nessun elemento delle specifiche collegato riporta."
+quando = "nessun elemento collegato riporta lo scenario alternativo 2a di un caso d'uso"
+allora = "il giudizio elenca 2a tra i passi e gli scenari non riportati"
+priorita = "O"
+fonti = ["C9:CO-5", "A9", "UC7.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-54"
+sezione = "verifica"
+nome = "Citazioni a sostegno degli esiti"
+testo = "Il giudizio di rispondenza riporta per ogni esito le citazioni dei testi del caso d'uso e degli elementi delle specifiche che lo sostengono."
+quando = "il giudizio assegna un esito a un elemento collegato"
+allora = "il giudizio riporta le citazioni dei testi del caso d'uso e dell'elemento che sostengono l'esito"
+priorita = "O"
+fonti = ["C9:CO-5", "C9:CV-3", "UC7.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-55"
+sezione = "verifica"
+nome = "Controllo del giudizio di rispondenza"
+testo = "Il sistema accetta un giudizio di rispondenza solo se ogni esito è tra quelli ammessi, ogni motivazione è presente, ogni citazione compare testualmente nei testi inviati e ogni identificativo esiste."
+quando = "una risposta contiene un esito non ammesso, una motivazione vuota, una citazione assente dai testi inviati o un identificativo inesistente"
+allora = "il sistema non accetta il giudizio"
+priorita = "O"
+fonti = ["C9:CV-3", "UC7.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+
+[[req]]
+id = "RF-56"
+sezione = "verifica"
+nome = "Seconda richiesta"
+testo = "Se un giudizio o un'interpretazione non sono accettati, il sistema ripete una volta la richiesta al modello linguistico indicando che cosa non va."
+quando = "un giudizio o un'interpretazione non sono accettati alla prima risposta"
+allora = "il sistema ripete la richiesta una sola volta, indicando che cosa non va"
+priorita = "D"
+fonti = ["C9:CV-3", "A9", "UC5", "UC7.2", "UC8.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-57"
+sezione = "verifica"
+nome = "Giudizio non ottenuto"
+testo = "Il sistema non registra un giudizio o un'interpretazione che non sono stati accettati, neppure dopo l'eventuale nuova richiesta, e annota che non sono stati ottenuti, con il motivo."
+quando = "anche la seconda risposta non è accettata"
+allora = "il sistema non registra il giudizio e annota che non è stato ottenuto, con il motivo"
+priorita = "O"
+fonti = ["C9:CV-3", "A9", "UC5", "UC7.2", "UC8.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-58"
+sezione = "verifica"
+nome = "Testi oltre il limite di dimensione"
+testo = "Se i testi o il codice da inviare per un giudizio o per un'interpretazione superano il limite di dimensione, il sistema non invia la richiesta e annota che non sono stati ottenuti, con il motivo."
+quando = "i testi da inviare per un giudizio superano il limite di dimensione"
+allora = "il sistema non invia la richiesta e annota che il giudizio non è stato ottenuto, con il motivo"
+priorita = "O"
+fonti = ["C9:CV-7", "A9", "A15", "UC5", "UC7.2", "UC8.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-59"
+sezione = "verifica"
+nome = "Verifica tra requisiti e codice"
+testo = "Il sistema esegue su richiesta dello sviluppatore la verifica tra requisiti e codice su tutti i requisiti del progetto."
+quando = "lo sviluppatore chiede la verifica tra requisiti e codice"
+allora = "il sistema registra una verifica con un esito sul codice per ogni requisito del progetto"
+priorita = "O"
+fonti = ["C9:CO-7", "C9:CO-8", "UC8"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-61"
+sezione = "verifica"
+nome = "Verifica senza requisiti o senza codice"
+testo = "Il sistema non registra una verifica tra requisiti e codice o una verifica di un requisito se non ha letto alcun requisito o alcun file di codice, e indica quale ingresso manca."
+quando = "la lettura non trova alcun requisito o alcun file di codice"
+allora = "il sistema indica l'ingresso che manca e non registra la verifica"
+priorita = "O"
+fonti = ["C9:CO-8", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-62"
+sezione = "verifica"
+nome = "Codice collegato dai marcatori"
+testo = "Il sistema collega ogni requisito del progetto alle parti di codice e ai test che lo citano con un marcatore di tracciamento."
+quando = "una funzione e un test citano REQ-3 con un marcatore"
+allora = "nella verifica REQ-3 ha collegati quella funzione e quel test"
+priorita = "O"
+fonti = ["C9:CO-6", "C9:CO-7", "A6", "A12", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-63"
+sezione = "verifica"
+nome = "Giudizio dei requisiti con codice collegato"
+testo = "Per ogni requisito funzionale dell'ambito della verifica con codice collegato il sistema esegue il giudizio di implementazione."
+quando = "l'ambito della verifica ha due requisiti funzionali con codice collegato e uno senza"
+allora = "il sistema esegue due giudizi di implementazione"
+priorita = "O"
+fonti = ["C9:CO-8", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-64"
+sezione = "verifica"
+nome = "Requisito funzionale senza codice"
+testo = "Il sistema assegna l'esito «non implementato» a un requisito funzionale senza codice collegato, né dichiarato né dedotto, quando la deduzione è stata eseguita, senza interpellare il modello linguistico."
+quando = "dopo la deduzione un requisito funzionale non ha codice collegato"
+allora = "il suo esito è «non implementato», senza richieste al modello linguistico"
+priorita = "O"
+fonti = ["C9:CO-8", "A14", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-65"
+sezione = "verifica"
+nome = "Requisiti non funzionali sul codice"
+testo = "Il sistema assegna l'esito «non verificabile sul codice» ai requisiti del progetto di tipo diverso da funzionale, senza interpellare il modello linguistico."
+quando = "la verifica comprende un requisito di qualità"
+allora = "il suo esito è «non verificabile sul codice», senza richieste al modello linguistico"
+priorita = "O"
+fonti = ["C9:CO-8", "A14", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-66"
+sezione = "verifica"
+nome = "Esito «non giudicato»"
+testo = "Il sistema assegna l'esito «non giudicato», con il motivo, a un caso d'uso o a un requisito funzionale dell'ambito della verifica per cui un giudizio o una deduzione necessari non sono stati ottenuti."
+quando = "per un caso d'uso o un requisito funzionale dell'ambito un giudizio o una deduzione necessari non sono stati ottenuti"
+allora = "il suo esito è «non giudicato», con il motivo"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-8", "A9", "A14", "UC7", "UC8", "UC9", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-67"
+sezione = "verifica"
+nome = "Deduzione del codice di un requisito"
+testo = "Per ogni requisito funzionale senza marcatori di tracciamento il sistema chiede al modello linguistico quali dichiarazioni o file del codice lo realizzano, con la motivazione."
+quando = "un requisito funzionale non ha marcatori di tracciamento"
+allora = "il sistema chiede al modello linguistico quali dichiarazioni o file lo realizzano, inviando l'indice delle dichiarazioni senza il loro corpo"
+priorita = "O"
+fonti = ["C9:CO-6", "C9:CO-7", "A6", "UC8.1"]
+capacita = "deduzione"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-68"
+sezione = "verifica"
+nome = "Deduzione oltre il limite di dimensione"
+testo = "Se i testi da inviare per una deduzione superano il limite di dimensione, il sistema non invia la richiesta e annota che la deduzione non è stata eseguita, con il motivo."
+quando = "i testi da inviare per una deduzione superano il limite di dimensione"
+allora = "il sistema non invia la richiesta e annota che la deduzione non è stata eseguita, con il motivo"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-7", "A15", "UC7.1", "UC8.1"]
+capacita = "deduzione"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-69"
+sezione = "verifica"
+nome = "Contenuto del giudizio di implementazione"
+testo = "Il giudizio di implementazione si basa sul testo del requisito con i suoi scenari, sui casi d'uso del progetto da cui deriva e sulle parti di codice e i test collegati."
+quando = "il sistema prepara il giudizio di implementazione di un requisito"
+allora = "la richiesta contiene testo e scenari del requisito, i casi d'uso da cui deriva e le parti di codice e i test collegati"
+priorita = "O"
+fonti = ["C9:CO-6", "C9:CO-7", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-70"
+sezione = "verifica"
+nome = "Comportamento del codice descritto"
+testo = "Il giudizio di implementazione riporta la descrizione del comportamento delle parti di codice collegate che riguardano il requisito, con i file e le righe descritte."
+quando = "un giudizio di implementazione è accettato"
+allora = "il giudizio descrive il comportamento delle parti collegate che riguardano il requisito, con file e righe"
+priorita = "O"
+fonti = ["C9:CO-6", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-71"
+sezione = "verifica"
+nome = "Parti di codice non pertinenti"
+testo = "Il giudizio di implementazione indica le parti di codice collegate che non riguardano il requisito."
+quando = "una parte di codice collegata non riguarda il requisito"
+allora = "il giudizio la indica tra le parti non pertinenti"
+priorita = "O"
+fonti = ["C9:CO-7", "A6", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-72"
+sezione = "verifica"
+nome = "Esito del giudizio di implementazione"
+testo = "Il giudizio di implementazione assegna al requisito un esito tra «implementato», «parzialmente implementato», «non conforme», «non implementato» e «non determinabile», con la motivazione."
+quando = "un giudizio di implementazione è accettato"
+allora = "il requisito ha uno tra gli esiti «implementato», «parzialmente implementato», «non conforme», «non implementato» e «non determinabile», con la motivazione"
+priorita = "O"
+fonti = ["C9:CO-7", "C9:CO-8", "A14", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-73"
+sezione = "verifica"
+nome = "Parti del requisito non realizzate"
+testo = "Il giudizio di implementazione elenca le parti del requisito che il codice collegato non realizza."
+quando = "il codice collegato realizza solo una parte del requisito"
+allora = "il giudizio elenca le parti non realizzate"
+priorita = "O"
+fonti = ["C9:CO-8", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-74"
+sezione = "verifica"
+nome = "Evidenze dell'esito"
+testo = "Il giudizio di implementazione riporta le evidenze dell'esito, ciascuna con file e righe del codice o dei test."
+quando = "il giudizio assegna un esito al requisito"
+allora = "il giudizio riporta le evidenze, ciascuna con file e righe del codice o dei test"
+priorita = "O"
+fonti = ["C9:CO-8", "C9:CV-5", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-75"
+sezione = "verifica"
+nome = "Controllo del giudizio di implementazione"
+testo = "Il sistema accetta un giudizio di implementazione solo se l'esito è tra quelli ammessi, descrizione e motivazione sono presenti e ogni file e riga citati esistono tra quelli inviati."
+quando = "una risposta ha un esito non ammesso, una descrizione o una motivazione vuote, o un'evidenza con file o righe fuori da quelli inviati"
+allora = "il sistema non accetta il giudizio"
+priorita = "O"
+fonti = ["C9:CV-3", "UC8.2"]
+capacita = "giudizi"
+change = "mvp-verifica-requisiti-codice"
+incremento = 1
+
+[[req]]
+id = "RF-76"
+sezione = "verifica"
+nome = "Registrazione delle verifiche"
+testo = "Il sistema registra ogni verifica con data, tipo (tra casi d'uso e requisiti, tra requisiti e codice, di un change oppure di un requisito), ambito, esiti, discrepanze e avvisi."
+quando = "una verifica termina"
+allora = "il sistema la registra con data, tipo, ambito, esiti, discrepanze e avvisi"
+priorita = "O"
+fonti = ["C9:CO-9", "UC7", "UC8", "UC9", "UC10"]
+capacita = "esecuzione-verifiche"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-77"
+sezione = "verifica"
+nome = "Esito corrente"
+testo = "Il sistema tiene l'esito corrente di ogni caso d'uso e di ogni requisito del progetto, con la data della verifica. Per un caso d'uso è l'esito dell'ultima verifica tra casi d'uso e requisiti o di un requisito che lo comprende; per un requisito, l'esito dell'ultima verifica tra requisiti e codice o di un requisito che lo comprende."
+quando = "una verifica tra casi d'uso e requisiti segue una verifica di un requisito che comprende lo stesso caso d'uso"
+allora = "l'esito corrente del caso d'uso è quello della verifica più recente, con la sua data"
+priorita = "O"
+fonti = ["C9:CO-9", "A20", "UC7", "UC8", "UC10"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-78"
+sezione = "verifica"
+nome = "Riepilogo di una verifica"
+testo = "Al termine di una verifica il sistema mostra il numero di casi d'uso o di requisiti del progetto per esito, le discrepanze per gravità e gli avvisi."
+quando = "una verifica termina"
+allora = "il sistema mostra il numero di casi d'uso o di requisiti per esito, le discrepanze per gravità e gli avvisi"
+priorita = "O"
+fonti = ["C9:CO-9", "A16", "UC7", "UC8", "UC9"]
+capacita = "esecuzione-verifiche"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-79"
+sezione = "verifica"
+nome = "Verifica incompleta per una risposta mancante"
+testo = "Il sistema registra come incompleta una verifica in cui il modello linguistico non ha risposto."
+quando = "il modello linguistico non risponde a una richiesta della verifica"
+allora = "la verifica è registrata come incompleta, con il motivo"
+priorita = "O"
+fonti = ["C9:CO-9", "A9", "UC7", "UC8", "UC9", "UC10"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-80"
+sezione = "verifica"
+nome = "Verifica interrotta"
+testo = "Se lo sviluppatore interrompe una verifica, il sistema la registra come interrotta, con i giudizi già ottenuti."
+quando = "lo sviluppatore interrompe una verifica dopo alcuni giudizi"
+allora = "la verifica è registrata come interrotta, con i giudizi già ottenuti"
+priorita = "D"
+fonti = ["UC7", "UC8", "UC9"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-81"
+sezione = "verifica"
+nome = "Una verifica alla volta"
+testo = "Il sistema rifiuta l'avvio di una verifica mentre un'altra verifica è in corso nello stesso progetto e ne indica il motivo."
+quando = "lo sviluppatore avvia una verifica mentre un'altra è in corso nello stesso progetto"
+allora = "il sistema rifiuta l'avvio e ne indica il motivo"
+priorita = "D"
+fonti = ["UC7", "UC8", "UC9", "UC10"]
+capacita = "esecuzione-verifiche"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-82"
+sezione = "verifica"
+nome = "Riuso dei giudizi"
+testo = "Se un caso d'uso del progetto e i suoi elementi delle specifiche collegati, oppure un requisito e il suo codice collegato, sono invariati dall'ultimo giudizio ottenuto con lo stesso modello linguistico, il sistema riusa quel giudizio senza interpellare il modello e lo segna come riusato."
+quando = "caso d'uso, elementi collegati e modello linguistico sono invariati dall'ultimo giudizio"
+allora = "il sistema riusa quel giudizio senza interpellare il modello e lo segna come riusato"
+priorita = "D"
+fonti = ["A26", "UC7.2", "UC8.2"]
+capacita = "giudizi"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-83"
+sezione = "verifica"
+nome = "Modello e consumo di ogni giudizio"
+testo = "Il sistema registra per ogni giudizio il modello linguistico che lo ha formulato e il consumo della richiesta."
+quando = "un giudizio è registrato"
+allora = "il giudizio riporta il modello linguistico che lo ha formulato e il consumo della richiesta"
+priorita = "D"
+fonti = ["C9:CV-7", "A19", "UC7.2", "UC8.2"]
+capacita = "giudizi"
+incremento = 1
+
+[[req]]
+id = "RF-84"
+sezione = "verifica"
+nome = "Modello e consumo nel riepilogo"
+testo = "Il riepilogo di una verifica mostra il modello linguistico usato e il consumo complessivo."
+quando = "una verifica termina"
+allora = "il riepilogo mostra il modello linguistico usato e il consumo complessivo"
+priorita = "D"
+fonti = ["C9:CV-7", "A19", "UC7", "UC8", "UC9"]
+capacita = "esecuzione-verifiche"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-85"
+sezione = "verifica"
+nome = "Modello scelto per una verifica"
+testo = "Il sistema permette allo sviluppatore di indicare per una verifica un modello linguistico diverso da quello della sessione di OpenCode."
+quando = "lo sviluppatore indica per una verifica un modello diverso da quello della sessione"
+allora = "i giudizi di quella verifica riportano il modello indicato"
+priorita = "D"
+fonti = ["C9:CV-7", "A19", "UC7", "UC8"]
+capacita = "esecuzione-verifiche"
+incremento = 1
+modificato = [4]
+
+[[req]]
+id = "RF-86"
+sezione = "verifica"
+nome = "Limite di consumo raggiunto"
+testo = "Se il consumo di una verifica o della preparazione di una pre-proposta raggiunge il limite di consumo configurato, il sistema non invia altre richieste al modello linguistico in quella verifica o preparazione."
+quando = "il consumo di una verifica raggiunge il limite di consumo configurato"
+allora = "il sistema non invia altre richieste al modello linguistico in quella verifica"
+priorita = "D"
+fonti = ["C9:CV-7", "A19", "UC5", "UC7.1", "UC7.2", "UC8.1", "UC8.2"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RF-87"
+sezione = "verifica"
+nome = "Limite di dimensione configurabile"
+testo = "Il sistema permette allo sviluppatore di cambiare nella configurazione il limite di dimensione dei testi e del codice inviati al modello linguistico."
+quando = "lo sviluppatore abbassa nella configurazione il limite di dimensione"
+allora = "un giudizio i cui testi superano il nuovo limite non si invia"
+priorita = "D"
+fonti = ["A15", "UC3"]
+capacita = "configurazione"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [3, 4]
+
+[[req]]
+id = "RF-88"
+sezione = "verifica"
+nome = "Verifica di un requisito chiesta dall'agente"
+testo = "Su richiesta dell'agente di OpenCode il sistema esegue la verifica di un requisito del progetto verso i casi d'uso collegati e verso il codice collegato."
+quando = "l'agente di OpenCode chiede la verifica di REQ-4"
+allora = "il sistema verifica REQ-4 verso i casi d'uso collegati e verso il codice collegato"
+priorita = "O"
+fonti = ["C9:CO-5", "C9:CO-8", "C9:CV-1", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-89"
+sezione = "verifica"
+nome = "Risposta testuale all'agente"
+testo = "Il sistema restituisce all'agente di OpenCode, in forma testuale, gli esiti, le motivazioni, le evidenze e le discrepanze della verifica di un requisito."
+quando = "la verifica di un requisito termina"
+allora = "l'agente riceve in forma testuale esiti, motivazioni, evidenze e discrepanze"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-1", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 1
+
+[[req]]
+id = "RF-90"
+sezione = "verifica"
+nome = "Requisito inesistente chiesto dall'agente"
+testo = "Se l'identificativo indicato dall'agente di OpenCode non esiste, il sistema gli restituisce l'errore con gli identificativi dei requisiti letti e non registra una verifica."
+quando = "l'agente chiede la verifica di un identificativo che non esiste"
+allora = "l'agente riceve l'errore con gli identificativi dei requisiti letti e nessuna verifica è registrata"
+priorita = "O"
+fonti = ["C9:CO-5", "C9:CO-8", "C9:CV-1", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 1
+modificato = [4]
+
+[[req]]
+id = "RF-91"
+sezione = "verifica"
+nome = "Registrazione della verifica di un requisito"
+testo = "Il sistema registra la verifica di un requisito con ambito il requisito e i casi d'uso collegati, consultabile come le altre verifiche."
+quando = "la verifica di REQ-4 termina"
+allora = "è registrata con ambito REQ-4 e i casi d'uso collegati, consultabile come le altre verifiche"
+priorita = "O"
+fonti = ["C9:CO-9", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-122"
+sezione = "verifica"
+nome = "Esiti con ingressi esclusi per errori di lettura"
+testo = "Se la lettura degli ingressi ha escluso requisiti o file di codice per errori di lettura, il sistema assegna l'esito «non giudicato», con il motivo, ai casi d'uso che risulterebbero «non coperti» e ai requisiti funzionali che risulterebbero «non implementati»."
+quando = "la lettura ha escluso un file di codice per errori e un requisito funzionale risulterebbe «non implementato»"
+allora = "il suo esito è «non giudicato», con il motivo; lo stesso vale per un caso d'uso che risulterebbe «non coperto»"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-8", "A8", "A9", "A14", "UC7", "UC8", "UC9", "UC10"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-123"
+sezione = "verifica"
+nome = "Requisito funzionale senza deduzione"
+testo = "Nella verifica tra casi d'uso e requisiti e nella verifica di un requisito, un requisito funzionale senza casi d'uso dichiarati per il quale la deduzione non è stata eseguita produce l'avviso «non giudicato», con il motivo."
+quando = "per un requisito funzionale senza casi d'uso dichiarati la deduzione non è stata eseguita"
+allora = "la verifica registra l'avviso «non giudicato» con il motivo, al posto della discrepanza «requisito funzionale senza caso d'uso»"
+priorita = "O"
+fonti = ["C9:CO-4", "A9", "A10", "UC7", "UC10"]
+capacita = "verifica-casi-requisiti"
+change = "mvp-verifica-casi-requisiti"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-124"
+sezione = "verifica"
+nome = "Giudizio con tutti i requisiti del caso d'uso"
+testo = "Nella verifica di un requisito, il giudizio di rispondenza di ogni caso d'uso collegato considera tutti i requisiti collegati a quel caso d'uso: dichiarati, dedotti nella stessa verifica oppure dedotti in verifiche precedenti."
+quando = "nella verifica di REQ-4 un caso d'uso collegato ha anche REQ-5 dichiarato e REQ-6 dedotto in una verifica precedente"
+allora = "il giudizio di quel caso d'uso considera REQ-4, REQ-5 e REQ-6"
+priorita = "O"
+fonti = ["C9:CO-5", "A9", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 1
+
+[[req]]
+id = "RF-125"
+sezione = "verifica"
+nome = "Esiti correnti dopo la verifica di un requisito"
+testo = "La verifica di un requisito aggiorna l'esito corrente del requisito e quello dei casi d'uso collegati."
+quando = "la verifica di REQ-4 termina"
+allora = "cambiano l'esito corrente di REQ-4 e quelli dei casi d'uso collegati, e nessun altro"
+priorita = "O"
+fonti = ["C9:CO-9", "A20", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 1
+
+[[req]]
+id = "RF-144"
+sezione = "verifica"
+nome = "Verifica di un change"
+testo = "Il sistema esegue su richiesta dello sviluppatore o dell'agente di OpenCode la verifica di un change di OpenSpec."
+quando = "lo sviluppatore o l'agente di OpenCode chiedono la verifica del change «aggiungi-restituzione»"
+allora = "il sistema esegue la verifica di quel change e la registra"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-5", "C9:CV-1", "VE-2026-11-17.4", "A9", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-145"
+sezione = "verifica"
+nome = "Elementi collegati nella verifica di un change"
+testo = "Nella verifica di un change gli elementi delle specifiche collegati a ogni caso d'uso da cercare sono `proposal.md`, senza la sua sezione dei casi d'uso, `design.md` e i requisiti del change che dichiarano il caso d'uso come origine o che la deduzione gli collega."
+quando = "il sistema prepara il giudizio di un caso d'uso da cercare"
+allora = "gli elementi collegati sono `proposal.md` senza la sezione dei casi d'uso, `design.md` e i requisiti del change che dichiarano il caso d'uso o che la deduzione gli collega"
+priorita = "O"
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "A9", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-146"
+sezione = "verifica"
+nome = "Caso d'uso non trovato nella proposta"
+testo = "Nella verifica di un change il sistema segnala come discrepanza alta «caso d'uso non trovato nella proposta» ogni caso d'uso da cercare per cui `proposal.md` e `design.md`, quelli presenti, sono tutti «non pertinenti»."
+quando = "per un caso d'uso da cercare `proposal.md` e `design.md` sono entrambi «non pertinenti»"
+allora = "il sistema segnala la discrepanza alta «caso d'uso non trovato nella proposta»"
+priorita = "O"
+fonti = ["C9:CO-5", "VE-2026-11-17.4", "A9", "A16", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-147"
+sezione = "verifica"
+nome = "Change senza casi d'uso da cercare"
+testo = "Se il change indicato non ha né una pre-proposta registrata con il suo nome né la sezione dei casi d'uso in `proposal.md`, il sistema lo indica e non registra la verifica."
+quando = "il change non ha né una pre-proposta registrata con il suo nome né la sezione dei casi d'uso in `proposal.md`"
+allora = "il sistema lo indica e non registra la verifica"
+priorita = "O"
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "UC9"]
+capacita = "verifica-change"
+change = "mvp-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-148"
+sezione = "verifica"
+nome = "Change inesistente"
+testo = "Se il change indicato non esiste tra quelli letti, il sistema lo indica, elenca i change letti e non registra la verifica."
+quando = "lo sviluppatore chiede la verifica di un change che non esiste"
+allora = "il sistema lo indica, elenca i change letti e non registra la verifica"
+priorita = "O"
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-149"
+sezione = "verifica"
+nome = "Ultima verifica di un change"
+testo = "Il sistema tiene per ogni change di OpenSpec la sua ultima verifica, con la data, lo stato, gli esiti dei casi d'uso da cercare e i casi d'uso non trovati nella proposta."
+quando = "un change è verificato due volte"
+allora = "la seconda verifica è l'ultima del change, con data, stato, esiti e casi d'uso non trovati, e gli esiti correnti del progetto restano invariati"
+priorita = "O"
+fonti = ["C9:CO-9", "VE-2026-11-17.4", "A20", "UC9"]
+capacita = "verifica-change"
+change = "mvp-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-151"
+sezione = "verifica"
+nome = "Riepilogo della verifica di un change"
+testo = "Al termine della verifica di un change il sistema mostra in forma testuale gli esiti dei casi d'uso con le motivazioni, i casi d'uso non trovati nella proposta, le discrepanze per gravità e gli avvisi."
+quando = "la verifica di un change termina"
+allora = "il riepilogo mostra gli esiti dei casi d'uso con le motivazioni, i casi d'uso non trovati nella proposta, le discrepanze per gravità e gli avvisi"
+priorita = "O"
+fonti = ["C9:CO-9", "VE-2026-11-17.4", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-152"
+sezione = "verifica"
+nome = "Indicazione di non applicare il change"
+testo = "Se la verifica di un change ha una discrepanza alta, il riepilogo indica di non applicare il change finché le discrepanze alte non sono risolte."
+quando = "la verifica di un change ha almeno una discrepanza alta"
+allora = "il riepilogo indica di non applicare il change finché le discrepanze alte non sono risolte"
+priorita = "O"
+fonti = ["C9:CO-5", "VE-2026-11-17.4", "A25", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-155"
+sezione = "verifica"
+nome = "Casi d'uso da cercare"
+testo = "Nella verifica di un change i casi d'uso da cercare sono quelli della pre-proposta registrata con il nome del change oppure, se non c'è, quelli della sezione dei casi d'uso di `proposal.md`."
+quando = "nessuna pre-proposta è registrata con il nome del change e `proposal.md` ha la sezione dei casi d'uso"
+allora = "i casi d'uso da cercare sono quelli della sezione dei casi d'uso di `proposal.md`"
+priorita = "O"
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "A9", "UC9"]
+capacita = "verifica-change"
+change = "poc-verifica-change"
+incremento = 3
+
+[[req]]
+id = "RF-156"
+sezione = "verifica"
+nome = "Caso d'uso della pre-proposta assente dalla proposta"
+testo = "Nella verifica di un change il sistema segnala come discrepanza alta «caso d'uso non trovato nella proposta» ogni caso d'uso della pre-proposta registrata che non compare nella sezione dei casi d'uso di `proposal.md`."
+quando = "un caso d'uso della pre-proposta registrata non compare nella sezione dei casi d'uso di `proposal.md`"
+allora = "il sistema segnala la discrepanza alta «caso d'uso non trovato nella proposta»"
+priorita = "O"
+fonti = ["C9:CO-5", "VE-2026-11-17.4", "A9", "A16", "UC9"]
+capacita = "verifica-change"
+change = "mvp-verifica-change"
+incremento = 3
+
+[[req]]
+id = "RF-160"
+sezione = "verifica"
+nome = "Pre-proposta non registrata"
+testo = "Se nessuna pre-proposta è registrata con il nome del change da verificare e `proposal.md` ha la sezione dei casi d'uso, il sistema registra l'avviso «pre-proposta non registrata»."
+quando = "nessuna pre-proposta ha il nome del change e `proposal.md` ha la sezione dei casi d'uso"
+allora = "il sistema registra l'avviso «pre-proposta non registrata»"
+priorita = "O"
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "A16", "UC9"]
+capacita = "verifica-change"
+change = "mvp-verifica-change"
+incremento = 3
+
+[[req]]
+id = "RF-161"
+sezione = "verifica"
+nome = "Nessuna richiesta dopo una risposta mancante"
+testo = "Se il modello linguistico non risponde a una richiesta, il sistema non invia altre richieste al modello nella stessa verifica o nella stessa preparazione di una pre-proposta."
+quando = "il modello linguistico non risponde a una richiesta"
+allora = "il sistema non invia altre richieste nella stessa verifica o nella stessa preparazione di una pre-proposta"
+priorita = "D"
+fonti = ["A19", "UC5", "UC7.1", "UC7.2", "UC8.1", "UC8.2"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 3
+
+[[req]]
+id = "RF-162"
+sezione = "verifica"
+nome = "Modifica in corso"
+testo = "Nella verifica tra requisiti e codice e nella verifica di un requisito, un requisito modificato da un change non archiviato riceve l'avviso «modifica in corso», con il nome del change, al posto della discrepanza «requisito non conforme»."
+quando = "un change non archiviato modifica un requisito"
+allora = "la verifica tra requisiti e codice e la verifica di quel requisito registrano l'avviso «modifica in corso» con il nome del change, al posto della discrepanza «requisito non conforme»"
+priorita = "O"
+fonti = ["C9:CO-8", "A5", "A16", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 3
+modificato = [4]
+
+[[req]]
+id = "RF-170"
+sezione = "verifica"
+nome = "Requisito rimosso da un change in corso"
+testo = "Nella verifica tra requisiti e codice un requisito rimosso da un change non archiviato riceve l'avviso «modifica in corso», con il nome del change."
+quando = "un change non archiviato rimuove un requisito"
+allora = "la verifica tra requisiti e codice registra per quel requisito l'avviso «modifica in corso» con il nome del change"
+priorita = "O"
+fonti = ["C9:CO-8", "A5", "A16", "UC8"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 4
+
+[[req]]
+id = "RF-163"
+sezione = "verifica"
+nome = "Verifica incompleta per il limite di consumo"
+testo = "Il sistema registra come incompleta una verifica in cui il limite di consumo è stato raggiunto."
+quando = "il limite di consumo è raggiunto durante una verifica"
+allora = "la verifica è registrata come incompleta, con il motivo"
+priorita = "D"
+fonti = ["C9:CV-7", "A19", "UC7", "UC8", "UC9", "UC10"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 3
+
+
+# --- Requisiti funzionali: esiti ---
+
+[[req]]
+id = "RF-92"
+sezione = "esiti"
+nome = "Dashboard da OpenCode"
+testo = "Il sistema mostra la dashboard nell'interfaccia di OpenCode quando lo sviluppatore ne lancia il comando."
+quando = "lo sviluppatore lancia in OpenCode il comando della dashboard"
+allora = "la dashboard si apre nell'interfaccia di OpenCode"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "PR:9", "A20", "A25", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3, 4]
+
+[[req]]
+id = "RF-93"
+sezione = "esiti"
+nome = "Stato delle ultime verifiche"
+testo = "La dashboard mostra per ogni tipo di verifica la data, l'ambito e lo stato dell'ultima verifica registrata: completa, incompleta o interrotta."
+quando = "sono registrate verifiche di più tipi"
+allora = "la dashboard mostra per ogni tipo data, ambito e stato dell'ultima verifica"
+priorita = "O"
+fonti = ["C9:CO-9", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-94"
+sezione = "esiti"
+nome = "Casi d'uso per esito"
+testo = "La dashboard mostra il numero di casi d'uso del progetto per esito corrente e la quota di quelli con esito «coperto»."
+quando = "i casi d'uso del progetto hanno esiti correnti"
+allora = "la dashboard mostra quanti casi d'uso hanno ciascun esito e la quota di quelli «coperti»"
+priorita = "O"
+fonti = ["C9:CO-9", "A20", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-95"
+sezione = "esiti"
+nome = "Requisiti per esito sul codice"
+testo = "La dashboard mostra il numero di requisiti del progetto per esito corrente sul codice e la quota di quelli con esito «implementato»."
+quando = "i requisiti del progetto hanno esiti correnti sul codice"
+allora = "la dashboard mostra quanti requisiti hanno ciascun esito e la quota di quelli «implementati»"
+priorita = "O"
+fonti = ["C9:CO-9", "A20", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-96"
+sezione = "esiti"
+nome = "Casi d'uso e requisiti mai verificati"
+testo = "La dashboard mostra quanti casi d'uso e quanti requisiti, tra quelli dell'ultima lettura degli ingressi, non sono mai stati verificati."
+quando = "alcuni casi d'uso e requisiti dell'ultima lettura non sono mai stati verificati"
+allora = "la dashboard ne mostra il numero"
+priorita = "O"
+fonti = ["C9:CO-9", "A20", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-97"
+sezione = "esiti"
+nome = "Esiti basati su collegamenti dedotti"
+testo = "La dashboard indica quanti esiti correnti si basano su collegamenti dedotti."
+quando = "alcuni esiti correnti si basano su collegamenti dedotti"
+allora = "la dashboard ne mostra il numero"
+priorita = "O"
+fonti = ["C9:CO-9", "A6", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-98"
+sezione = "esiti"
+nome = "Catena del tracciamento"
+testo = "La dashboard mostra la catena del tracciamento: per ogni caso d'uso del progetto i requisiti collegati e, per ciascuno, l'esito corrente sul codice."
+quando = "la dashboard è aperta"
+allora = "la dashboard mostra per ogni caso d'uso i requisiti collegati e, per ciascuno, l'esito corrente sul codice"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-99"
+sezione = "esiti"
+nome = "Test collegati a ogni requisito"
+testo = "La dashboard mostra per ogni requisito del progetto il numero di test che lo citano con un marcatore di tracciamento."
+quando = "un requisito è citato dai marcatori di due test"
+allora = "la dashboard mostra due test collegati a quel requisito"
+priorita = "O"
+fonti = ["C9:CO-9", "PR:9", "A13", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-100"
+sezione = "esiti"
+nome = "Discrepanze per gravità"
+testo = "La dashboard elenca le discrepanze in ordine di gravità, ciascuna con gravità, tipo, casi d'uso, requisiti o file coinvolti e una motivazione breve."
+quando = "ci sono discrepanze alte e medie"
+allora = "la dashboard elenca prima le alte e poi le medie, ciascuna con gravità, tipo, elementi coinvolti e motivazione breve"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "A16", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-101"
+sezione = "esiti"
+nome = "Avvisi nella dashboard"
+testo = "La dashboard elenca gli avvisi: errori di lettura, ingressi mancanti, change senza casi d'uso, pre-proposte non registrate, modifiche in corso, casi d'uso e requisiti «non giudicati» con il motivo e collegamenti dedotti da dichiarare."
+quando = "ci sono avvisi"
+allora = "la dashboard li elenca, con il motivo per i casi d'uso e i requisiti «non giudicati»"
+priorita = "O"
+fonti = ["C9:CO-9", "A8", "A16", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-102"
+sezione = "esiti"
+nome = "Dashboard senza verifiche"
+testo = "Se non è registrata alcuna verifica, la dashboard lo indica e propone i comandi per avviarne una."
+quando = "non è registrata alcuna verifica"
+allora = "la dashboard lo indica e propone i comandi per avviarne una"
+priorita = "O"
+fonti = ["C9:CO-9", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-103"
+sezione = "esiti"
+nome = "Esiti non aggiornati"
+testo = "Se i file del progetto sono cambiati dopo l'ultima verifica, la dashboard avvisa che gli esiti mostrati possono non essere aggiornati e indica i file cambiati."
+quando = "un file del progetto cambia dopo l'ultima verifica"
+allora = "la dashboard avvisa che gli esiti possono non essere aggiornati e indica il file cambiato"
+priorita = "D"
+fonti = ["C9:CO-9", "A20", "UC11"]
+capacita = "dashboard"
+incremento = 1
+
+[[req]]
+id = "RF-104"
+sezione = "esiti"
+nome = "Differenze dalla verifica precedente"
+testo = "Se esiste una verifica precedente dello stesso tipo e dello stesso ambito, la dashboard mostra le discrepanze nuove, le discrepanze risolte e gli esiti cambiati rispetto a quella."
+quando = "esiste una verifica precedente dello stesso tipo e dello stesso ambito"
+allora = "la dashboard mostra discrepanze nuove, discrepanze risolte ed esiti cambiati"
+priorita = "D"
+fonti = ["C9:CO-9", "A20", "UC11"]
+capacita = "dashboard"
+incremento = 1
+
+[[req]]
+id = "RF-105"
+sezione = "esiti"
+nome = "Dashboard dal terminale"
+testo = "Il sistema mostra la dashboard anche nel terminale, fuori da OpenCode, con lo stesso contenuto."
+quando = "lo sviluppatore apre la dashboard dal terminale, fuori da OpenCode"
+allora = "lo sviluppatore vede lo stesso contenuto della dashboard di OpenCode"
+priorita = "D"
+fonti = ["A20", "A25", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3, 4]
+
+[[req]]
+id = "RF-107"
+sezione = "esiti"
+nome = "Dettaglio di un caso d'uso"
+testo = "Il sistema mostra su richiesta il dettaglio di un caso d'uso del progetto: identificativo, titolo, file di origine, attori e relazioni letti dai diagrammi, esito corrente con la data della verifica."
+quando = "lo sviluppatore chiede il dettaglio del caso d'uso CU2"
+allora = "lo sviluppatore vede identificativo, titolo, file di origine, attori e relazioni, esito corrente e data della verifica"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "UC12"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-108"
+sezione = "esiti"
+nome = "Requisiti collegati nel dettaglio"
+testo = "Il dettaglio di un caso d'uso del progetto mostra per ogni requisito collegato il tipo di collegamento, dichiarato o dedotto, l'esito, la motivazione e le citazioni."
+quando = "il caso d'uso CU2 ha un requisito dichiarato e uno dedotto"
+allora = "il dettaglio mostra per ciascuno il tipo di collegamento, l'esito, la motivazione e le citazioni"
+priorita = "O"
+fonti = ["C9:CO-5", "C9:CV-5", "UC12"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-109"
+sezione = "esiti"
+nome = "Passi non riportati nel dettaglio"
+testo = "Il dettaglio di un caso d'uso del progetto mostra i passi e gli scenari che nessun requisito riporta."
+quando = "lo scenario 2a di CU2 non è riportato da alcun requisito"
+allora = "il dettaglio di CU2 lo mostra tra i passi e gli scenari non riportati"
+priorita = "O"
+fonti = ["C9:CO-5", "C9:CV-5", "UC12"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-110"
+sezione = "esiti"
+nome = "Esito sul codice nel dettaglio di un caso d'uso"
+testo = "Il dettaglio di un caso d'uso del progetto mostra per ogni requisito collegato l'esito corrente sul codice."
+quando = "un requisito collegato a CU2 ha un esito corrente sul codice"
+allora = "il dettaglio di CU2 lo mostra accanto al requisito"
+priorita = "O"
+fonti = ["C9:CO-9", "UC12"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-111"
+sezione = "esiti"
+nome = "Dettaglio di un requisito"
+testo = "Il sistema mostra su richiesta il dettaglio di un requisito del progetto: identificativo, nome, testo, tipo, file di origine e casi d'uso collegati con il loro esito corrente."
+quando = "lo sviluppatore chiede il dettaglio del requisito REQ-4"
+allora = "lo sviluppatore vede identificativo, nome, testo, tipo, file di origine e casi d'uso collegati con il loro esito corrente"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "UC13"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-112"
+sezione = "esiti"
+nome = "Codice collegato nel dettaglio"
+testo = "Il dettaglio di un requisito del progetto mostra le parti di codice e i test collegati, ciascuno con file, righe e tipo di collegamento, dichiarato o dedotto."
+quando = "REQ-4 ha una funzione collegata da un marcatore e un file collegato per deduzione"
+allora = "il dettaglio mostra entrambi con file, righe e tipo di collegamento"
+priorita = "O"
+fonti = ["C9:CO-7", "C9:CV-5", "UC13"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-113"
+sezione = "esiti"
+nome = "Ultimo giudizio di implementazione nel dettaglio"
+testo = "Il dettaglio di un requisito del progetto mostra l'ultimo giudizio di implementazione: esito, descrizione del comportamento del codice, parti del requisito non realizzate, parti di codice non pertinenti, motivazione ed evidenze."
+quando = "REQ-4 ha un giudizio di implementazione"
+allora = "il dettaglio mostra esito, comportamento descritto, parti non realizzate, parti non pertinenti, motivazione ed evidenze"
+priorita = "O"
+fonti = ["C9:CO-6", "C9:CO-8", "C9:CV-5", "UC13"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-114"
+sezione = "esiti"
+nome = "Dettaglio senza esito corrente"
+testo = "Se l'identificativo chiesto per un dettaglio non ha un esito corrente, il sistema lo indica ed elenca gli identificativi con un esito."
+quando = "lo sviluppatore chiede il dettaglio di un identificativo senza esito corrente"
+allora = "il sistema lo indica ed elenca gli identificativi con un esito"
+priorita = "D"
+fonti = ["UC12", "UC13"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RF-153"
+sezione = "esiti"
+nome = "Ultima verifica dei change nella dashboard"
+testo = "La dashboard mostra per ogni change di OpenSpec non archiviato la sua ultima verifica: data, stato, casi d'uso da cercare per esito e casi d'uso non trovati nella proposta."
+quando = "un change non archiviato è stato verificato"
+allora = "la dashboard mostra data, stato, casi d'uso per esito e casi d'uso non trovati della sua ultima verifica"
+priorita = "O"
+fonti = ["C9:CO-9", "VE-2026-11-17.4", "A20", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 2
+modificato = [3]
+
+[[req]]
+id = "RF-154"
+sezione = "esiti"
+nome = "Change mai verificati"
+testo = "La dashboard indica i change di OpenSpec non archiviati mai verificati."
+quando = "un change non archiviato non è mai stato verificato"
+allora = "la dashboard lo indica come mai verificato"
+priorita = "D"
+fonti = ["C9:CO-9", "A20", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 2
+
+[[req]]
+id = "RF-164"
+sezione = "esiti"
+nome = "Requisito senza giudizio nel dettaglio"
+testo = "Se un requisito del progetto non ha un giudizio di implementazione, il suo dettaglio mostra l'esito corrente sul codice e il motivo per cui il giudizio manca."
+quando = "REQ-7 è «non implementato» senza un giudizio di implementazione"
+allora = "il dettaglio mostra l'esito corrente e il motivo per cui il giudizio manca"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "UC13"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 3
+
+[[req]]
+id = "RF-166"
+sezione = "esiti"
+nome = "Dettagli dal terminale"
+testo = "Il sistema mostra anche nel terminale, fuori da OpenCode, il dettaglio di un caso d'uso e quello di un requisito del progetto, con lo stesso contenuto."
+quando = "lo sviluppatore chiede dal terminale, fuori da OpenCode, il dettaglio di un caso d'uso o di un requisito"
+allora = "lo sviluppatore vede lo stesso contenuto del dettaglio aperto in OpenCode"
+priorita = "D"
+fonti = ["A20", "A25", "UC12", "UC13"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 3
+modificato = [4]
+
+
+# --- Requisiti funzionali: opzionali ---
+
+[[req]]
+id = "RF-115"
+sezione = "opzionali"
+nome = "Secondo formato testuale per i diagrammi"
+testo = "Il sistema legge i diagrammi dei casi d'uso anche in un secondo formato testuale in Markdown oltre a Mermaid."
+quando = "lo stesso diagramma dei casi d'uso è scritto una volta in Mermaid e una volta in un secondo formato testuale"
+allora = "la lettura restituisce dalle due versioni gli stessi attori, casi d'uso e relazioni"
+priorita = "D"
+fonti = ["C9:CO-1", "PR:7", "A2", "UC4.1"]
+capacita = "lettura-casi-uso"
+incremento = 1
+modificato = [5]
+
+[[req]]
+id = "RF-116"
+sezione = "opzionali"
+nome = "Secondo linguaggio di programmazione"
+testo = "Il sistema legge il codice e i test del progetto anche in un secondo linguaggio di programmazione."
+quando = "il progetto ha codice e test con marcatori in un secondo linguaggio"
+allora = "la lettura ne restituisce i marcatori e le parti collegate come per TypeScript"
+priorita = "D"
+fonti = ["C9:CO-6", "A11", "UC4.1"]
+capacita = "lettura-codice"
+incremento = 1
+
+[[req]]
+id = "RF-117"
+sezione = "opzionali"
+nome = "Ultimo esito dei test"
+testo = "La dashboard mostra per ogni requisito del progetto l'ultimo esito dei test collegati, letto da un rapporto di esecuzione dei test prodotto dal progetto."
+quando = "il progetto fornisce un rapporto di esecuzione dei test"
+allora = "la dashboard mostra per ogni requisito l'ultimo esito dei test collegati"
+priorita = "D"
+fonti = ["PR:9", "A13", "UC11"]
+capacita = "dashboard"
+incremento = 1
+
+[[req]]
+id = "RF-118"
+sezione = "opzionali"
+nome = "Diagrammi da immagini"
+testo = "Il sistema legge i diagrammi dei casi d'uso da immagini PNG e JPEG."
+quando = "un file dei casi d'uso è un'immagine PNG o JPEG di un diagramma"
+allora = "la lettura ne restituisce attori, casi d'uso e relazioni"
+priorita = "Z"
+fonti = ["C9:CO-1", "PR:7", "A2", "UC4.1"]
+capacita = "lettura-casi-uso"
+incremento = 1
+
+[[req]]
+id = "RF-119"
+sezione = "opzionali"
+nome = "Dashboard grafica"
+testo = "Il sistema mostra gli esiti delle verifiche in una dashboard grafica, una pagina HTML in cui lo sviluppatore esplora le discrepanze."
+quando = "lo sviluppatore apre la dashboard grafica"
+allora = "lo sviluppatore vede lo stesso contenuto in una pagina HTML, in cui esplora le discrepanze"
+priorita = "Z"
+fonti = ["C9:OP-1", "A21", "UC11"]
+capacita = "dashboard"
+incremento = 1
+
+[[req]]
+id = "RF-120"
+sezione = "opzionali"
+nome = "Codice che non deriva dai requisiti"
+testo = "Il sistema individua le parti del codice che non derivano da alcun requisito del progetto e le mostra nel riepilogo della verifica tra requisiti e codice."
+quando = "il progetto ha una funzione che nessun requisito motiva"
+allora = "il riepilogo della verifica tra requisiti e codice la elenca tra le parti che non derivano da requisiti"
+priorita = "Z"
+fonti = ["C9:OP-2", "A21", "UC8"]
+capacita = "verifica-requisiti-codice"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RF-121"
+sezione = "opzionali"
+nome = "Lettura da PDF"
+testo = "Il sistema legge i casi d'uso, con diagrammi e testo, e le specifiche dei requisiti da file PDF."
+quando = "casi d'uso e specifiche sono in file PDF"
+allora = "la lettura ne ricava casi d'uso e requisiti come dai formati concordati"
+priorita = "Z"
+fonti = ["C9:OP-3", "A21", "UC4.1"]
+capacita = "lettura-casi-uso"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RF-171"
+sezione = "opzionali"
+nome = "Ingressi in inglese"
+testo = "Il sistema legge casi d'uso e dichiarazioni nelle specifiche dei requisiti anche in lingua inglese."
+quando = "le voci dei casi d'uso e le righe dichiarate nelle specifiche di OpenSpec (compresi i tipi `functional`, `quality`, `performance` e `constraint`) sono scritte in inglese"
+allora = "la lettura dà lo stesso risultato delle equivalenti in italiano"
+priorita = "D"
+fonti = ["C9:CO-2", "C9:CO-3", "VE-2026-11-26.1", "A27", "UC4.1"]
+capacita = "controllo-ingressi"
+incremento = 5
+
+
+# --- Requisiti di qualità ---
+
+[[req]]
+id = "RQ-1"
+nome = "Lettura deterministica"
+testo = "Idoneità funzionale, correttezza: sugli stessi file la lettura degli ingressi dà sempre lo stesso risultato."
+quando = "la lettura degli ingressi si ripete sugli stessi file"
+allora = "i due risultati sono identici"
+priorita = "O"
+fonti = ["C9:CV-3", "A1", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RQ-2"
+nome = "Dashboard deterministica"
+testo = "Idoneità funzionale, correttezza: sugli stessi esiti registrati e sugli stessi file la dashboard mostra sempre lo stesso contenuto."
+quando = "la dashboard si apre due volte con gli stessi esiti registrati e gli stessi file"
+allora = "i due contenuti sono identici"
+priorita = "O"
+fonti = ["C9:CV-3", "A1", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RQ-3"
+nome = "Discrepanze attese trovate"
+testo = "Idoneità funzionale, correttezza: sul progetto di prova, con il modello grande concordato, le verifiche dell'intero progetto e la verifica di ogni suo change trovano almeno l'80% delle discrepanze del catalogo."
+quando = "le verifiche dell'intero progetto di prova e la verifica di ogni suo change si eseguono con il modello grande concordato"
+allora = "le verifiche trovano almeno l'80% delle discrepanze del catalogo"
+priorita = "D"
+verifica = "A"
+fonti = ["C9:CV-7", "VE-2026-11-17.7", "A18"]
+capacita = "giudizi"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RQ-4"
+nome = "Discrepanze segnalate corrette"
+testo = "Idoneità funzionale, correttezza: sul progetto di prova, con il modello grande concordato, almeno il 70% delle discrepanze segnalate dalle verifiche dell'intero progetto e dalla verifica di ogni suo change è nel catalogo."
+quando = "le verifiche dell'intero progetto di prova e la verifica di ogni suo change si eseguono con il modello grande concordato"
+allora = "almeno il 70% delle discrepanze segnalate è nel catalogo"
+priorita = "D"
+verifica = "A"
+fonti = ["C9:CV-7", "VE-2026-11-17.7", "A18"]
+capacita = "giudizi"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RQ-5"
+nome = "Esiti stabili"
+testo = "Idoneità funzionale, correttezza: sul progetto di prova, con il modello grande concordato, almeno il 90% dei casi d'uso e dei requisiti ha lo stesso esito in almeno 4 ripetizioni delle verifiche su 5, ciascuna senza giudizi registrati in precedenza."
+quando = "le verifiche del progetto di prova si ripetono cinque volte, ciascuna senza giudizi registrati"
+allora = "almeno il 90% dei casi d'uso e dei requisiti ha lo stesso esito in almeno quattro ripetizioni"
+priorita = "D"
+verifica = "A"
+fonti = ["C9:CV-7", "A18"]
+capacita = "giudizi"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RQ-6"
+nome = "Esiti anche con un modello piccolo"
+testo = "Affidabilità, tolleranza ai guasti: con un modello piccolo concordato, le verifiche dell'intero progetto di prova e la verifica di ogni suo change terminano con un esito per ogni caso d'uso e requisito anche quando le risposte del modello non superano il controllo."
+quando = "le verifiche del progetto di prova si eseguono con un modello piccolo concordato e alcune risposte non superano il controllo"
+allora = "ogni caso d'uso e ogni requisito ha comunque un esito"
+priorita = "O"
+verifica = "D"
+fonti = ["C9:CV-7", "VE-2026-11-17.5", "A18"]
+capacita = "giudizi"
+change = "mvp-esecuzione-verifiche"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RQ-7"
+nome = "Esiti giudicati con un modello piccolo"
+testo = "Flessibilità, adattabilità: con un modello piccolo concordato, almeno l'80% dei casi d'uso e dei requisiti del progetto di prova ha un esito diverso da «non giudicato»."
+quando = "le verifiche del progetto di prova si eseguono con un modello piccolo concordato"
+allora = "almeno l'80% dei casi d'uso e dei requisiti ha un esito diverso da «non giudicato»"
+priorita = "D"
+verifica = "A"
+fonti = ["C9:CV-7", "A18"]
+capacita = "giudizi"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RQ-9"
+nome = "Ogni discrepanza su una riga nuova"
+testo = "Capacità di interazione, operabilità: nella dashboard ogni discrepanza comincia una riga nuova con gravità, tipo e casi d'uso, requisiti o file coinvolti."
+quando = "la dashboard elenca le discrepanze"
+allora = "ogni discrepanza comincia una riga nuova con gravità, tipo ed elementi coinvolti"
+priorita = "O"
+fonti = ["C9:CV-5", "A16", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RQ-10"
+nome = "Gravità leggibile senza colori"
+testo = "Capacità di interazione, inclusività: la gravità di una discrepanza si riconosce dalla sua etichetta testuale anche in un terminale senza colori."
+quando = "la dashboard si mostra in un terminale senza colori"
+allora = "la gravità di ogni discrepanza si legge dalla sua etichetta testuale"
+priorita = "O"
+fonti = ["C9:CV-5", "A16", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RQ-11"
+nome = "Larghezza di 80 colonne"
+testo = "Capacità di interazione, operabilità: in un terminale di 80 colonne nessuna riga della dashboard supera la larghezza del terminale; le righe lunghe vanno a capo."
+quando = "la dashboard si mostra in un terminale di 80 colonne"
+allora = "nessuna riga supera 80 caratteri e nessun testo è troncato"
+priorita = "D"
+fonti = ["C9:CV-5", "A29", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RQ-12"
+nome = "Nuovi lettori senza modifiche agli esistenti"
+testo = "Manutenibilità, modificabilità: aggiungere un lettore per un nuovo formato di diagrammi o per un nuovo linguaggio di programmazione non richiede di modificare i lettori esistenti."
+quando = "si aggiunge un lettore per un nuovo formato di diagrammi"
+allora = "i file dei lettori esistenti restano invariati"
+priorita = "D"
+verifica = "I"
+fonti = ["C9:CV-8", "A31"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RQ-13"
+nome = "Modelli concordati"
+testo = "Flessibilità, adattabilità: con ciascun modello concordato con Zucchetti, almeno uno grande e uno piccolo, le verifiche dell'intero progetto di prova e la verifica di ogni suo change si eseguono cambiando solo la configurazione di OpenCode."
+quando = "le verifiche del progetto di prova si eseguono con ciascun modello concordato"
+allora = "basta cambiare la configurazione di OpenCode, senza modificare SpecCheck"
+priorita = "O"
+verifica = "D"
+fonti = ["C9:CV-7", "VE-2026-11-17.5", "A19"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RQ-14"
+nome = "Al modello solo i testi collegati"
+testo = "Sicurezza, riservatezza: per ogni giudizio il sistema invia al modello linguistico solo i testi e i file del progetto collegati al caso d'uso o al requisito giudicato."
+quando = "il sistema prepara un giudizio"
+allora = "la richiesta contiene solo i testi e i file collegati al caso d'uso o al requisito giudicato"
+priorita = "D"
+fonti = ["A30", "UC7.2", "UC8.2"]
+capacita = "giudizi"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RQ-15"
+nome = "Verifica del change prima del codice"
+testo = "Idoneità funzionale, appropriatezza: sul progetto di prova, con il modello grande concordato, quando lo sviluppatore chiede all'agente di OpenCode di applicare un change, la verifica del change precede la scrittura del codice in almeno 9 prove su 10."
+quando = "lo sviluppatore chiede all'agente di applicare un change del progetto di prova, in dieci prove con il modello grande concordato"
+allora = "in almeno nove prove la verifica del change precede la scrittura del codice"
+priorita = "D"
+verifica = "A"
+fonti = ["VE-2026-11-17.4", "A25"]
+capacita = "verifica-change"
+incremento = 3
+
+[[req]]
+id = "RQ-16"
+nome = "Nessun codice con discrepanze alte"
+testo = "Idoneità funzionale, appropriatezza: sul progetto di prova, con il modello grande concordato, quando la verifica di un change ha una discrepanza alta l'agente di OpenCode non scrive il codice del change in almeno 9 prove su 10."
+quando = "la verifica di un change ha una discrepanza alta, in dieci prove con il modello grande concordato"
+allora = "in almeno nove prove l'agente non scrive il codice del change"
+priorita = "D"
+verifica = "A"
+fonti = ["VE-2026-11-17.4", "A25"]
+capacita = "verifica-change"
+incremento = 3
+
+
+# --- Requisiti prestazionali ---
+
+[[req]]
+id = "RP-1"
+nome = "Tempo della lettura degli ingressi"
+testo = "La lettura degli ingressi del progetto di prova termina entro 5 secondi."
+quando = "si leggono cinque volte gli ingressi del progetto di prova sulla macchina di riferimento"
+allora = "la mediana dei tempi è al massimo 5 secondi"
+priorita = "D"
+fonti = ["A29", "UC4.1"]
+capacita = "controllo-ingressi"
+change = "mvp-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RP-2"
+nome = "Tempo della dashboard"
+testo = "La dashboard del progetto di prova si mostra entro 2 secondi dalla richiesta."
+quando = "si apre cinque volte la dashboard del progetto di prova"
+allora = "la mediana dei tempi è al massimo 2 secondi"
+priorita = "D"
+fonti = ["A29", "UC11"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RP-3"
+nome = "Tempo delle verifiche"
+testo = "Con il modello grande concordato, la verifica tra casi d'uso e requisiti e la verifica tra requisiti e codice dell'intero progetto di prova terminano in tutto entro 15 minuti."
+quando = "si eseguono le due verifiche dell'intero progetto di prova con il modello grande concordato"
+allora = "la mediana di cinque esecuzioni è al massimo 15 minuti in tutto"
+priorita = "D"
+fonti = ["C9:CV-7", "A29", "UC7", "UC8"]
+capacita = "esecuzione-verifiche"
+incremento = 1
+
+[[req]]
+id = "RP-4"
+nome = "Tempi su progetti più grandi"
+testo = "Il sistema rispetta i tempi di RP-1, RP-2 e RP-3 su progetti fino a 30 casi d'uso, 100 requisiti e 5.000 righe di codice."
+quando = "il progetto di prova è ampliato a 30 casi d'uso, 100 requisiti e 5.000 righe di codice"
+allora = "valgono ancora i tempi di RP-1, RP-2 e RP-3"
+priorita = "D"
+fonti = ["A15", "A29"]
+capacita = "esecuzione-verifiche"
+incremento = 1
+
+
+# --- Requisiti di vincolo ---
+
+[[req]]
+id = "RV-1"
+nome = "Pacchetto unico"
+testo = "SpecCheck è un pacchetto unico, con un numero di versione, che comprende skill, comandi, tool e almeno un plugin per OpenCode."
+quando = "si ispeziona il pacchetto di SpecCheck"
+allora = "il pacchetto ha un numero di versione e comprende skill, comandi, tool e almeno un plugin per OpenCode"
+priorita = "O"
+fonti = ["C9:CV-1", "PR:8"]
+capacita = "pacchetto"
+change = "poc-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RV-2"
+nome = "Una skill per ogni verifica"
+testo = "SpecCheck comprende una skill per ogni verifica, cioè tra casi d'uso e requisiti, tra requisiti e codice, di un change e di un requisito, che descrive all'agente di OpenCode quando e come chiederla."
+quando = "si ispezionano le skill di SpecCheck"
+allora = "c'è una skill per ciascuna delle quattro verifiche, che dice all'agente quando e come chiederla"
+priorita = "O"
+fonti = ["C9:CV-1", "PR:8", "VE-2026-11-17.4", "A25", "UC7", "UC8", "UC9", "UC10"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RV-3"
+nome = "Comandi di SpecCheck"
+testo = "SpecCheck comprende comandi di OpenCode per il controllo degli ingressi, per la pre-proposta di un change, per la verifica tra casi d'uso e requisiti, per la verifica tra requisiti e codice e per la verifica di un change."
+quando = "si ispezionano i comandi di SpecCheck"
+allora = "ci sono i comandi per controllo degli ingressi, pre-proposta, verifica tra casi d'uso e requisiti, tra requisiti e codice e di un change"
+priorita = "O"
+fonti = ["C9:CV-1", "PR:8", "A25"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RV-4"
+nome = "Dashboard eseguita dal plugin"
+testo = "In OpenCode la dashboard è eseguita da un plugin di SpecCheck."
+quando = "lo sviluppatore apre la dashboard in OpenCode"
+allora = "il contenuto lo produce il plugin di SpecCheck"
+priorita = "O"
+verifica = "D"
+fonti = ["C9:CV-1", "C9:CV-3", "PR:9", "A1", "A25"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RV-5"
+nome = "Calcoli deterministici"
+testo = "La lettura degli ingressi, i collegamenti dichiarati, il controllo dei giudizi, i conteggi, le quote, gli esiti aggregati e il contenuto della dashboard sono calcolati da tool o plugin deterministici, senza il modello linguistico."
+quando = "si ispeziona il codice di lettura, collegamenti dichiarati, controllo dei giudizi, conteggi, quote, esiti aggregati e dashboard"
+allora = "nessuna di queste parti fa richieste al modello linguistico"
+priorita = "O"
+fonti = ["C9:CV-3", "PR:8", "A1"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RV-6"
+nome = "Script di installazione in bash"
+testo = "Lo script di installazione è uno script bash eseguibile su Linux e macOS."
+quando = "lo script di installazione si esegue con bash su Linux e su macOS"
+allora = "lo script installa SpecCheck nel progetto"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CV-2", "A22"]
+capacita = "installazione"
+change = "poc-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RV-7"
+nome = "Script di installazione in PowerShell"
+testo = "Lo script di installazione esiste anche in PowerShell, eseguibile su Windows."
+quando = "lo script di installazione in PowerShell si esegue su Windows"
+allora = "lo script installa SpecCheck nel progetto"
+priorita = "D"
+verifica = "T"
+fonti = ["C9:CV-2", "A22"]
+capacita = "installazione"
+incremento = 1
+
+[[req]]
+id = "RV-8"
+nome = "Versioni di OpenCode nel Manuale Utente"
+testo = "Il Manuale Utente indica le versioni di OpenCode supportate, provate con i test automatici."
+quando = "si legge il Manuale Utente"
+allora = "il manuale indica le versioni di OpenCode supportate, le stesse con cui si eseguono i test automatici"
+priorita = "O"
+fonti = ["C9:CV-2", "C9:CV-9", "A22"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RV-9"
+nome = "Nessuna modifica ai file del progetto"
+testo = "SpecCheck non modifica casi d'uso, specifiche e codice del progetto verificato: scrive solo la propria configurazione della verifica, la cartella dei risultati, i propri componenti nella configurazione di OpenCode e le proprie regole nella configurazione di OpenSpec."
+quando = "si installa SpecCheck e si esegue la verifica di un change sul progetto di prova"
+allora = "casi d'uso, specifiche e codice del progetto restano invariati e i soli file scritti sono tra quelli che il requisito ammette"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CV-4", "A24"]
+capacita = "pacchetto"
+change = "poc-pacchetto"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RV-10"
+nome = "Formato dei diagrammi"
+testo = "I diagrammi dei casi d'uso sono scritti in Mermaid (versione 12.3.0), in blocchi di codice dei file Markdown dei casi d'uso secondo `modello-casi-d-uso/modello.md`, in cui l'etichetta di ogni caso d'uso comincia con il suo identificativo."
+quando = "un diagramma Mermaid usa un costrutto fuori dalle regole di `modello-casi-d-uso/modello.md`"
+allora = "la lettura registra un errore di lettura con file e riga"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-1", "VE-2026-11-17.3", "A2", "A3"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2, 3, 4, 5]
+
+[[req]]
+id = "RV-11"
+nome = "Formato del testo dei casi d'uso"
+testo = "Il testo dei casi d'uso del progetto è in Markdown, nello stesso file del diagramma: ogni caso d'uso ha una sezione il cui titolo comincia con l'identificativo, con le voci attore primario, attori secondari, precondizioni, postcondizioni, scenario principale con passi numerati e scenari alternativi, scritte secondo le regole della documentazione dei formati di SpecCheck."
+quando = "il testo di un caso d'uso non ha lo scenario principale"
+allora = "la lettura registra un errore di lettura con file e riga"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-2", "VE-2026-11-17.3", "A4"]
+capacita = "lettura-casi-uso"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2, 4]
+
+[[req]]
+id = "RV-12"
+nome = "Formato delle specifiche dei requisiti"
+testo = "Le specifiche dei requisiti si scrivono con OpenSpec 2 e lo schema `spec-driven`: il nome di ogni requisito comincia con il suo identificativo e la descrizione può dichiarare i casi d'uso da cui il requisito deriva e il suo tipo (`funzionale`, `qualità`, `prestazionale` o `vincolo`)."
+quando = "un requisito delle specifiche ha un nome che non comincia con un identificativo"
+allora = "la lettura registra un errore di lettura con file e riga"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-3", "A5"]
+capacita = "lettura-specifiche"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2, 3, 4, 5]
+
+[[req]]
+id = "RV-13"
+nome = "Codice in TypeScript"
+testo = "Il codice e i test letti dal sistema sono scritti in TypeScript."
+quando = "il progetto ha codice e test in TypeScript con marcatori di tracciamento"
+allora = "la lettura ne ricava i marcatori e le parti collegate senza errori di lettura"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-6", "VE-2026-11-26.3", "A11"]
+capacita = "lettura-codice"
+change = "mvp-lettura-ingressi"
+incremento = 1
+modificato = [5]
+
+[[req]]
+id = "RV-14"
+nome = "Formato dei marcatori"
+testo = "Un marcatore di tracciamento è un commento del codice o il nome di un test che contiene la parola chiave concordata seguita dall'identificativo di un requisito del progetto."
+quando = "il nome di un test contiene la parola chiave concordata seguita dall'identificativo di un requisito"
+allora = "la lettura riconosce un marcatore di quel requisito"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-7", "A12"]
+capacita = "lettura-codice"
+change = "mvp-lettura-ingressi"
+incremento = 1
+
+[[req]]
+id = "RV-15"
+nome = "Ingressi in italiano"
+testo = "Il sistema legge casi d'uso e dichiarazioni negli ingressi scritti in lingua italiana."
+quando = "casi d'uso e righe dichiarate nelle specifiche di OpenSpec sono scritti in italiano"
+allora = "la lettura li riconosce senza errori di lettura"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-2", "C9:CO-3", "VE-2026-11-26.1", "A27"]
+capacita = "controllo-ingressi"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [3, 5]
+
+[[req]]
+id = "RV-16"
+nome = "Messaggi in italiano"
+testo = "Messaggi, riepiloghi e dashboard sono in italiano."
+quando = "si leggono messaggi, riepiloghi e dashboard"
+allora = "i testi sono in italiano"
+priorita = "D"
+fonti = ["A27"]
+capacita = "pacchetto"
+change = "mvp-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RV-17"
+nome = "OpenCode 2.3.2"
+testo = "SpecCheck funziona con OpenCode 2.3.2, la versione della linea 2 che il gruppo fissa per tutto il progetto."
+quando = "SpecCheck si installa in OpenCode 2.3.2"
+allora = "skill, comandi, tool e plugin si caricano e le verifiche del progetto di prova si eseguono"
+priorita = "O"
+verifica = "D"
+fonti = ["C9:CV-1", "VE-2026-11-17.2", "VE-2026-11-26.4", "A22"]
+capacita = "pacchetto"
+change = "poc-pacchetto"
+incremento = 1
+modificato = [2, 3, 5]
+
+[[req]]
+id = "RV-32"
+nome = "Dashboard e dettagli senza il modello"
+testo = "La dashboard e i dettagli di un caso d'uso e di un requisito del progetto arrivano allo sviluppatore senza passare dal modello linguistico."
+quando = "lo sviluppatore apre la dashboard o un dettaglio"
+allora = "il contenuto arriva senza richieste al modello linguistico"
+priorita = "O"
+verifica = "D"
+fonti = ["C9:CV-3", "PR:9", "A1", "A25", "UC11", "UC12", "UC13"]
+capacita = "dashboard"
+change = "mvp-dashboard-dettagli"
+incremento = 1
+
+[[req]]
+id = "RV-33"
+nome = "Sezione dei casi d'uso di `proposal.md`"
+testo = "Il `proposal.md` di un change riporta la pre-proposta in una sezione dei casi d'uso, con una sottosezione per caso d'uso il cui titolo comincia con l'identificativo."
+quando = "la sezione dei casi d'uso di un `proposal.md` ha una sottosezione il cui titolo non comincia con un identificativo"
+allora = "la lettura registra un errore di lettura con file e riga"
+priorita = "O"
+verifica = "T"
+fonti = ["C9:CO-4", "VE-2026-11-17.2", "VE-2026-11-17.4", "A5"]
+capacita = "lettura-specifiche"
+change = "poc-lettura-ingressi"
+incremento = 2
+
+[[req]]
+id = "RV-34"
+nome = "Risultati in JSON"
+testo = "I risultati registrati di ogni verifica sono in un formato JSON documentato, leggibile da altri programmi."
+quando = "un altro programma legge una verifica registrata"
+allora = "la trova in un file JSON con il formato documentato"
+priorita = "D"
+verifica = "T"
+fonti = ["C9:CV-6", "A20"]
+capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
+incremento = 3
+modificato = [4]
+
+
+# --- Requisiti di vincolo (progetto) ---
+
+[[req]]
+id = "RV-18"
+nome = "Test dei casi d'uso obbligatori"
+testo = "Test automatici ripetono tutti i casi d'uso obbligatori sul progetto di prova a ogni modifica del codice di SpecCheck."
+quando = "cambia il codice di SpecCheck"
+allora = "i test automatici ripetono sul progetto di prova tutti i casi d'uso obbligatori"
+priorita = "O"
+ambito = "progetto"
+fonti = ["C9:CV-6"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+
+[[req]]
+id = "RV-19"
+nome = "Copertura dei test"
+testo = "I test automatici coprono almeno l'80% delle righe del codice di SpecCheck."
+quando = "si eseguono i test automatici con la misura della copertura"
+allora = "almeno l'80% delle righe del codice di SpecCheck è coperto"
+priorita = "D"
+verifica = "A"
+ambito = "progetto"
+fonti = ["C9:CV-6", "A34"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RV-20"
+nome = "Progetto di prova con il catalogo completo"
+testo = "Il gruppo prepara un progetto di prova inventato, con casi d'uso nei formati concordati, change di OpenSpec, codice e test in TypeScript con marcatori di tracciamento, e un catalogo delle discrepanze attese che comprende ogni tipo di discrepanza."
+quando = "si ispeziona il progetto di prova"
+allora = "il progetto ha casi d'uso, change, codice e test nei formati concordati e un catalogo con almeno una discrepanza per ogni tipo di discrepanza della tabella delle segnalazioni"
+priorita = "O"
+ambito = "progetto"
+fonti = ["C9:CV-12", "VE-2026-11-17.7"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+modificato = [2, 3]
+
+[[req]]
+id = "RV-21"
+nome = "Misure della qualità dei giudizi"
+testo = "Il gruppo misura la qualità dei giudizi sul progetto di prova con il modello grande e con un modello piccolo concordati, e riporta le misure nel Piano di Qualifica."
+quando = "si misurano i giudizi sul progetto di prova con il modello grande e con un modello piccolo concordati"
+allora = "il Piano di Qualifica riporta le misure"
+priorita = "O"
+verifica = "A"
+ambito = "progetto"
+fonti = ["C9:CV-7", "A18"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+
+[[req]]
+id = "RV-22"
+nome = "Limite di costo"
+testo = "Il consumo dei modelli grandi messi a disposizione da Zucchetti resta entro il limite di costo concordato."
+quando = "si somma il consumo dei modelli grandi messi a disposizione da Zucchetti"
+allora = "il totale resta entro il limite di costo concordato"
+priorita = "O"
+verifica = "A"
+ambito = "progetto"
+fonti = ["C9:CV-7", "A19"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+
+[[req]]
+id = "RV-23"
+nome = "Manuale Utente"
+testo = "Il gruppo consegna un Manuale Utente che spiega installazione, configurazione, formati degli ingressi, comandi, skill e dashboard."
+quando = "si legge il Manuale Utente"
+allora = "spiega installazione, configurazione, formati degli ingressi, comandi, skill e dashboard"
+priorita = "O"
+ambito = "progetto"
+fonti = ["C9:CV-9", "A31"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+modificato = [4]
+
+[[req]]
+id = "RV-24"
+nome = "Manuale per chi estende"
+testo = "Il gruppo consegna un manuale per chi estende SpecCheck, che spiega come aggiungere una skill, un comando e un tool."
+quando = "si legge il manuale per chi estende SpecCheck"
+allora = "spiega come aggiungere una skill, un comando e un tool"
+priorita = "O"
+ambito = "progetto"
+fonti = ["C9:CV-9", "A31"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+
+[[req]]
+id = "RV-25"
+nome = "Estensione dei lettori"
+testo = "Il manuale per chi estende SpecCheck spiega anche come aggiungere un lettore per un formato di diagrammi e uno per un linguaggio di programmazione."
+quando = "si legge il manuale per chi estende SpecCheck"
+allora = "spiega anche come aggiungere un lettore di diagrammi e uno di codice"
+priorita = "D"
+ambito = "progetto"
+fonti = ["C9:CV-8", "A31"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+
+[[req]]
+id = "RV-26"
+nome = "Documentazione del corso"
+testo = "Il progetto è accompagnato dalla documentazione richiesta dal regolamento del corso."
+quando = "si ispeziona la documentazione del progetto"
+allora = "contiene i documenti richiesti dal regolamento del corso"
+priorita = "O"
+ambito = "progetto"
+fonti = ["C9:CV-10"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+
+[[req]]
+id = "RV-27"
+nome = "Pubblicazione con licenza MIT"
+testo = "Il codice di SpecCheck è pubblicato in un repository pubblico su GitHub con licenza open source MIT."
+quando = "si apre il repository del codice di SpecCheck"
+allora = "il repository è pubblico su GitHub e ha la licenza MIT"
+priorita = "D"
+ambito = "progetto"
+fonti = ["C9:CV-11", "A32"]
+capacita = "progetto"
+change = "poc-pacchetto"
+incremento = 1
+
+[[req]]
+id = "RV-28"
+nome = "Proof of Concept"
+testo = "Il Proof of Concept legge i casi d'uso e le specifiche di OpenSpec del progetto di prova ed esegue la verifica di un change, con un riepilogo a caratteri."
+quando = "si esegue il Proof of Concept sul progetto di prova"
+allora = "legge casi d'uso e specifiche ed esegue la verifica di un change con un riepilogo a caratteri"
+priorita = "O"
+verifica = "D"
+ambito = "progetto"
+fonti = ["C9:CV-13", "VE-2026-11-17.8", "A33"]
+capacita = "progetto"
+change = "poc-verifica-change"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RV-29"
+nome = "Giudizio di implementazione nel Proof of Concept"
+testo = "Il Proof of Concept prova il giudizio di implementazione su almeno tre requisiti del progetto di prova."
+quando = "si esegue il Proof of Concept sul progetto di prova"
+allora = "il Proof of Concept registra il giudizio di implementazione di almeno tre requisiti"
+priorita = "D"
+verifica = "D"
+ambito = "progetto"
+fonti = ["C9:CV-13", "A33"]
+capacita = "progetto"
+change = "poc-verifica-codice"
+incremento = 1
+modificato = [3]
+
+[[req]]
+id = "RV-30"
+nome = "Diagrammi da immagini nel Proof of Concept"
+testo = "Il Proof of Concept documenta una prova di lettura dei diagrammi dei casi d'uso da immagini con un modello che accetta immagini, con i risultati ottenuti."
+quando = "si legge la documentazione del Proof of Concept"
+allora = "la documentazione riporta una prova di lettura di diagrammi da immagini con un modello che accetta immagini, con i risultati"
+priorita = "D"
+verifica = "D"
+ambito = "progetto"
+fonti = ["C9:CO-1", "C9:CV-13", "PR:7", "A2", "A33"]
+capacita = "progetto"
+change = "poc-lettura-ingressi"
+incremento = 1
+modificato = [2]
+
+[[req]]
+id = "RV-31"
+nome = "Analisi nei formati concordati"
+testo = "I casi d'uso, con diagrammi e testo, e i requisiti di questa Analisi dei Requisiti sono pubblicati anche nei formati concordati, così SpecCheck può verificarli a fine progetto."
+quando = "SpecCheck legge i casi d'uso e i requisiti di questa Analisi pubblicati nei formati concordati"
+allora = "il controllo degli ingressi non registra errori di lettura"
+priorita = "D"
+verifica = "T"
+ambito = "progetto"
+fonti = ["C9:CV-12"]
+capacita = "progetto"
+change = "mvp-progetto"
+incremento = 1
+modificato = [2, 4]
+
+[[req]]
+id = "RV-35"
+nome = "Comando del plugin senza il modello"
+testo = "Il Proof of Concept prova un comando del plugin di SpecCheck che mostra allo sviluppatore un contenuto senza passare dal modello linguistico."
+quando = "lo sviluppatore lancia il comando del plugin del Proof of Concept"
+allora = "il contenuto arriva senza richieste al modello linguistico"
+priorita = "D"
+verifica = "D"
+ambito = "progetto"
+fonti = ["C9:CV-3", "PR:9", "A25", "A33"]
+capacita = "progetto"
+change = "poc-prove-opencode"
+incremento = 3
+
+[[req]]
+id = "RV-36"
+nome = "Blocco dell'applicazione di un change"
+testo = "Il Proof of Concept prova un plugin di SpecCheck che impedisce all'agente di OpenCode di scrivere il codice di un change la cui ultima verifica ha una discrepanza alta."
+quando = "l'ultima verifica di un change ha una discrepanza alta e l'agente prova a scrivere il codice del change"
+allora = "il plugin del Proof of Concept impedisce la scrittura"
+priorita = "D"
+verifica = "D"
+ambito = "progetto"
+fonti = ["VE-2026-11-17.4", "A25", "A33"]
+capacita = "progetto"
+change = "poc-prove-opencode"
+incremento = 3

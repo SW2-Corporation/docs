@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -322,9 +322,12 @@ Strumenti: repository della documentazione, controlli automatici, modello del di
 La gestione della configurazione conserva la storia di ogni prodotto del gruppo e ne controlla le modifiche. Il gruppo si aspetta che ogni modifica sia tracciata da una issue, passi da una pull request verificata e che il sito mostri solo versioni approvate.
 
 === Repository
-Il gruppo lavora nell'organizzazione GitHub SW2-Corporation, con due repository pubblici:
+Il gruppo lavora nell'organizzazione GitHub SW2-Corporation, con due repository pubblici e uno privato:
 - `docs`, il repository della documentazione: dati del gruppo, modello Typst, documenti, verbali, strumenti di controllo e workflow;
-- `speccheck`, il repository del prodotto: il codice di SpecCheck, a partire dal PoC.
+- `speccheck`, il repository del prodotto: il codice di SpecCheck, a partire dal PoC;
+- `lavoro`, il repository privato, accessibile a tutti i membri, che contiene esempi, dati di prova, bozze, appunti e l'elenco delle proposte per la retrospettiva.
+
+Il repository privato non contiene segreti né corrispondenza, che resta nella casella del gruppo. Il materiale di lavoro sta in `lavoro`; le issue servono solo a tracciare le attività.
 
 Il codice del repository del prodotto è distribuito con la licenza open source MIT, riportata nel file `LICENSE`.
 
@@ -352,6 +355,8 @@ La struttura del repository del prodotto è fissa:
 
 === Branch e commit
 Il branch `main` contiene solo lavoro verificato. Nessuno scrive direttamente su `main`: ogni modifica nasce in un branch e arriva su `main` con una pull request.
+
+La storia su `main` non si riscrive, salvo per togliere materiale privato (sezione Comunicazione). In quel caso, l'Amministratore sospende la protezione di `main` per il tempo necessario, riscrive la storia e avvisa il gruppo su Telegram, perché ognuno aggiorni il proprio clone locale.
 
 I branch prendono il nome dal tipo di lavoro:
 - `verbale/AAAA-MM-GG` per un verbale;
@@ -448,11 +453,18 @@ La gestione dei processi organizza il lavoro del gruppo: chi fa cosa, quando ci 
 === Ruoli
 Il gruppo usa i sei ruoli del regolamento.
 - Responsabile: pianifica e coordina il lavoro, manda l'ordine del giorno delle riunioni, gestisce la casella email del gruppo, approva i rilasci, presenta il diario di bordo.
-- Amministratore: cura repository, strumenti, controlli automatici, sito, board delle issue ed etichette; salva nel repository i verbali firmati dai proponenti; norma gli strumenti prima di introdurli; aggiorna queste norme con i miglioramenti approvati; presenta il diario di bordo in assenza del Responsabile.
+- Amministratore: cura repository, strumenti, controlli automatici, sito, board delle issue ed etichette; salva nel repository i verbali firmati dai proponenti; è responsabile di queste norme, ne cura la coerenza e di regola ne scrive le modifiche, compresi i miglioramenti approvati; presenta il diario di bordo in assenza del Responsabile.
 - Analista: studia capitolati e requisiti, scrive la Valutazione dei capitolati e l'Analisi dei Requisiti, prepara le domande per i proponenti.
 - Progettista: definisce l'architettura e la progettazione di dettaglio.
 - Programmatore: scrive codice e test.
 - Verificatore: verifica i prodotti degli altri membri e le pull request.
+
+Le modifiche a queste norme le scrive di regola l'Amministratore, con tre eccezioni:
+- la norma di un'attività svolta da un altro ruolo la scrive quel ruolo: il Responsabile per pianificazione, rischi e rapporti con il proponente, l'Analista per l'analisi dei requisiti, il Progettista per la progettazione, il Programmatore per la codifica;
+- la norma di uno strumento nuovo la scrive chi lo introduce, come dice la sezione Infrastruttura;
+- se il ruolo indicato non ha ore sufficienti nello sprint, il Responsabile assegna la modifica a un altro membro e ne scrive il motivo nella issue.
+
+Ogni modifica segue la procedura per scrivere un documento con registro e passa dalla verifica di un Verificatore.
 
 === Rotazione dei ruoli
 - Ogni membro ricopre un ruolo alla volta.
@@ -485,6 +497,7 @@ Procedura:
 - Con proponenti e docenti il gruppo scrive solo dalla casella sw2corporation\@gmail.com, gestita dal Responsabile in carica. La casella inoltra ogni messaggio a tutti i membri.
 - Le email ai docenti contengono solo link, mai allegati.
 - Le decisioni si prendono in riunione e stanno nei verbali. Una decisione presa in chat va confermata nel verbale successivo.
+- Repository, issue, pull request e sito sono pubblici e non contengono corrispondenza privata, cioè email e loro copie, allegati, schermate di chat, indirizzi e numeri personali. La corrispondenza resta nella casella del gruppo. Chi trova materiale privato in uno spazio pubblico lo rimuove, anche dalla cronologia delle modifiche, e avvisa il Responsabile.
 
 === Tracciamento delle attività
 Ogni attività del gruppo è una issue GitHub nella board del progetto. Una issue ha:
@@ -502,7 +515,7 @@ Dal 2026-11-03 ogni membro registra ogni settimana le ore produttive per ruolo e
 === Definition of Done
 La Definition of Done dice quando il lavoro è fatto. Il lavoro che non la soddisfa non è fatto: non esiste uno stato "quasi fatto" e il lavoro non fatto non entra nel valore conseguito del periodo. Fatto non vuol dire approvato: l'approvazione del Responsabile autorizza il rilascio di un documento e viene dopo.
 
-Una issue è fatta quando la sua pull request è integrata su `main`. La protezione di `main` permette l'integrazione solo con il controllo `verifica` verde, l'approvazione di un membro diverso dall'autore e tutte le conversazioni risolte. Una issue che non modifica il repository, per esempio un'email o un incontro, è fatta quando riporta l'evidenza del risultato e un altro membro la conferma con un commento.
+Una issue è fatta quando la sua pull request è integrata su `main`. La protezione di `main` permette l'integrazione solo con il controllo `verifica` verde, l'approvazione di un membro diverso dall'autore e tutte le conversazioni risolte. Una issue che non modifica il repository, per esempio un'email o un incontro, è fatta quando riporta l'evidenza del risultato e un altro membro la conferma con un commento. L'evidenza di un'email è una riga con data, oggetto, mittente e destinatari, indicati per nome e senza indirizzi. Chi conferma la issue controlla nella casella del gruppo che l'email esista e corrisponda alla riga.
 
 Una issue che modifica un documento è fatta solo se la versione e la data dell'ultimo aggiornamento del documento sono aggiornate con la modifica, secondo le regole del suo tipo. Il PDF le riporta e il sito le mostra quando il documento è pubblicato. La Lettera di Presentazione ha solo la data; le slide del diario di bordo solo la versione.
 
@@ -601,13 +614,15 @@ Un ciclo parte da una di queste fonti:
 - un problema segnalato da un membro durante il lavoro, come una norma ambigua o una procedura che blocca il lavoro;
 - un problema che si ripete nei prodotti, per esempio lo stesso errore trovato in più verifiche, quando la causa sta in un processo.
 
+Chi propone un miglioramento lo scrive su Telegram e lo aggiunge all'elenco delle proposte nel repository `lavoro`.
+
 Un rilievo sul modo di lavorare riceve una risposta nel verbale della riunione successiva. Il gruppo lo recepisce con un ciclo oppure lo respinge con una motivazione.
 
 === Valutazione dei processi
 Quando: nella retrospettiva, cioè nella prima riunione di ogni sprint, sullo sprint appena concluso. Ingressi: il cruscotto, le metriche di processo, le proposte ricevute e i cicli con la verifica in scadenza. Uscite: il punto di retrospettiva del verbale, con decisioni e azioni.
 
 Procedura:
-+ Il Responsabile mette la retrospettiva al primo punto dell'ordine del giorno. Vi elenca le proposte ricevute e i cicli da verificare.
++ Il Responsabile mette la retrospettiva al primo punto dell'ordine del giorno. Vi elenca le proposte presenti nell'elenco nel repository `lavoro` e i cicli da verificare.
 + Il Responsabile dello sprint concluso presenta il cruscotto e le metriche di processo fuori soglia.
 + Ogni membro dice cosa ha funzionato e cosa no nel modo di lavorare, e perché.
 + Il gruppo verifica i cicli in scadenza, con la procedura del ciclo di miglioramento.

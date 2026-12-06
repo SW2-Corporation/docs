@@ -1,0 +1,232 @@
+# Capacità e change di OpenSpec con cui il gruppo specifica SpecCheck. Li legge analisi-requisiti.typ
+# per la sezione «Specifiche in OpenSpec» e per il tracciamento verso le consegne; requisiti.toml
+# assegna a ogni requisito una capacità e, se una consegna si impegna a realizzarlo, il change.
+#
+# [[capacita]] id (nome della cartella openspec/specs/<id>), titolo, descrizione. I casi d'uso di
+#              una capacità sono quelli citati dai suoi requisiti: il documento li ricava dalle fonti.
+# [[change]]   id (nome della cartella openspec/changes/<id>), consegna ("PoC" | "MVP"), titolo,
+#              perche: la motivazione, con le fonti, che apre proposal.md;
+#              casi: i casi d'uso di questo documento da cui nasce il change;
+#              rimuove (facoltativo): requisiti di una consegna precedente che il change toglie
+#              dalle specifiche.
+#              completa (facoltativo): requisiti del Proof of Concept che citano una funzione
+#              aggiunta da questo change; il testo resta quello, il change li rispetta nei casi nuovi.
+# L'ordine dei change è quello di applicazione.
+
+# --- Capacità ---
+
+[[capacita]]
+id = "installazione"
+titolo = "Installazione"
+descrizione = "Installazione, aggiornamento e rimozione di SpecCheck nel progetto verificato, con le regole di SpecCheck nella configurazione di OpenSpec."
+
+[[capacita]]
+id = "configurazione"
+titolo = "Configurazione della verifica"
+descrizione = "Percorsi degli ingressi, esclusioni, limite di dimensione e limite di consumo, scritti a mano o creati in modo guidato."
+
+[[capacita]]
+id = "lettura-casi-uso"
+titolo = "Lettura dei casi d'uso"
+descrizione = "Lettura dei diagrammi e del testo dei casi d'uso del progetto verificato."
+
+[[capacita]]
+id = "lettura-specifiche"
+titolo = "Lettura delle specifiche"
+descrizione = "Lettura dei requisiti delle specifiche principali e dei change non archiviati di OpenSpec, con `proposal.md` e `design.md`."
+
+[[capacita]]
+id = "lettura-codice"
+titolo = "Lettura del codice"
+descrizione = "Lettura del codice e dei test con i marcatori di tracciamento."
+
+[[capacita]]
+id = "controllo-ingressi"
+titolo = "Controllo degli ingressi"
+descrizione = "Riepilogo della lettura, ingressi mancanti, errori di lettura e discrepanze degli ingressi, calcolati senza il modello linguistico."
+
+[[capacita]]
+id = "pre-proposta"
+titolo = "Pre-proposta di un change"
+descrizione = "Casi d'uso da cui nasce un change, con i diagrammi e l'interpretazione del modello linguistico, registrati con il nome del change."
+
+[[capacita]]
+id = "elicitazione"
+titolo = "Elicitazione dei casi d'uso"
+descrizione = "Intervista che propone nuovi casi d'uso nel formato concordato."
+
+[[capacita]]
+id = "deduzione"
+titolo = "Deduzione dei collegamenti"
+descrizione = "Collegamenti tra casi d'uso, requisiti e codice che gli ingressi non dichiarano, proposti dal modello linguistico e controllati dal sistema."
+
+[[capacita]]
+id = "giudizi"
+titolo = "Giudizi del modello linguistico"
+descrizione = "Giudizi di rispondenza e di implementazione: contenuto delle richieste, controllo delle risposte, seconda richiesta e qualità misurata."
+
+[[capacita]]
+id = "verifica-casi-requisiti"
+titolo = "Verifica tra casi d'uso e requisiti"
+descrizione = "Verifica che i requisiti riportino i casi d'uso, con la regola dell'esito di un caso d'uso."
+
+[[capacita]]
+id = "verifica-requisiti-codice"
+titolo = "Verifica tra requisiti e codice"
+descrizione = "Verifica che il codice implementi i requisiti, con gli esiti che non richiedono il modello."
+
+[[capacita]]
+id = "verifica-change"
+titolo = "Verifica di un change"
+descrizione = "Verifica che `proposal.md`, `design.md` e i requisiti di un change riportino i casi d'uso da cercare, prima dell'applicazione."
+
+[[capacita]]
+id = "verifica-requisito"
+titolo = "Verifica di un requisito"
+descrizione = "Verifica di un requisito verso i casi d'uso e il codice collegati, chiesta dall'agente di OpenCode."
+
+[[capacita]]
+id = "esecuzione-verifiche"
+titolo = "Esecuzione delle verifiche"
+descrizione = "Comportamenti comuni a tutte le verifiche: registrazione, esiti correnti, stato, limiti, risposte mancanti e tempi."
+
+[[capacita]]
+id = "dashboard"
+titolo = "Dashboard"
+descrizione = "Avanzamento, discrepanze e avvisi secondo gli esiti correnti, mostrati senza il modello linguistico."
+
+[[capacita]]
+id = "dettagli"
+titolo = "Dettagli"
+descrizione = "Dettaglio di un caso d'uso e di un requisito del progetto verificato, con motivazioni ed evidenze."
+
+[[capacita]]
+id = "pacchetto"
+titolo = "Pacchetto per OpenCode"
+descrizione = "Componenti di SpecCheck in OpenCode e vincoli comuni: versione di OpenCode, lingua, modelli, estensibilità, calcoli deterministici."
+
+[[capacita]]
+id = "progetto"
+titolo = "Vincoli di progetto"
+descrizione = "Test, progetto di prova, misure, manuali, documentazione, pubblicazione e prove del Proof of Concept."
+
+# --- Change del Proof of Concept ---
+
+[[change]]
+id = "poc-pacchetto"
+consegna = "PoC"
+titolo = "Pacchetto per OpenCode"
+perche = "Il prodotto è un pacchetto unico di skill, comandi, tool e plugin installato con uno script (CV-1, CV-2), per la versione di OpenCode che il gruppo fissa per tutto il progetto (decisione VE-2026-11-17.2). La decisione VE-2026-11-17.8 fa partire il Proof of Concept dall'ambiente di sviluppo: il pacchetto viene per primo, perché gli altri change lo usano. Il codice si pubblica fin dall'inizio con licenza MIT (A32)."
+casi = ["UC1"]
+
+[[change]]
+id = "poc-lettura-ingressi"
+consegna = "PoC"
+titolo = "Lettura dei casi d'uso e delle specifiche"
+perche = "Il capitolato consiglia di dedicare il Proof of Concept soprattutto agli algoritmi di confronto e alla lettura dei diagrammi dei casi d'uso (CV-13), e la verifica di un change richiesta da RV-28 presuppone casi d'uso e specifiche letti senza il modello (CV-3). La lettura è comune a tutte le verifiche (UC4.1): conviene provarla presto e misurarne gli errori sul progetto di prova. Il Proof of Concept descrive i formati che legge in una prima stesura, che il Manuale Utente del Minimum Viable Product riprende (RV-23)."
+casi = ["UC4.1"]
+
+[[change]]
+id = "poc-verifica-change"
+consegna = "PoC"
+titolo = "Verifica di un change"
+perche = "La decisione VE-2026-11-17.4 chiede di cercare in `proposal.md` e `design.md` i casi d'uso da cui nasce un change, prima dell'applicazione, e la decisione VE-2026-11-17.8 fa partire il Proof of Concept da quel controllo. È il rischio maggiore del prodotto: il change prova che i giudizi del modello e il controllo deterministico delle risposte (CV-3) reggono insieme, con un riepilogo a caratteri (RV-28). Nel Proof of Concept i casi d'uso da cercare vengono dalla sezione di `proposal.md` e gli elementi collegati sono quelli dichiarati: pre-proposta registrata, interpretazione del modello e deduzione arrivano con il Minimum Viable Product."
+casi = ["UC9", "UC7.2"]
+
+[[change]]
+id = "poc-verifica-codice"
+consegna = "PoC"
+titolo = "Prova del giudizio di implementazione"
+perche = "Il capitolato consiglia di esplorare nel Proof of Concept gli algoritmi di confronto (CV-13). La prova del giudizio di implementazione su almeno tre requisiti del progetto di prova (RV-29) è desiderabile: anticipa la lettura del codice con i marcatori e la verifica tra requisiti e codice, i cui requisiti obbligatori sono un impegno del Minimum Viable Product."
+casi = ["UC8.2"]
+
+[[change]]
+id = "poc-prove-opencode"
+consegna = "PoC"
+titolo = "Prove sulla linea 2 di OpenCode"
+perche = "Due prove desiderabili: un comando del plugin che mostra un contenuto senza il modello (RV-35), da cui dipendono RV-4 e RV-32 (A25), e un plugin che impedisce di scrivere il codice di un change con discrepanze alte (RV-36), che renderebbe deterministico il controllo chiesto dalla decisione VE-2026-11-17.4. Il plugin legge le verifiche registrate (RF-76) e usa la più recente del change in cui almeno un caso d'uso è stato giudicato."
+casi = ["UC9", "UC11"]
+
+# --- Change del Minimum Viable Product ---
+
+[[change]]
+id = "mvp-installazione"
+consegna = "MVP"
+titolo = "Installazione completa e regole di OpenSpec"
+perche = "Il vincolo CV-2 chiede un'installazione unitaria, e le decisioni VE-2026-11-17.2 e VE-2026-11-17.4 innestano SpecCheck in OpenSpec a monte della proposta: le regole nella configurazione di OpenSpec sono il punto d'innesto (A23). La regola per `design.md` risponde alle osservazioni di Zucchetti; quella per `tasks.md` è una proposta del gruppo (A35)."
+casi = ["UC1", "UC2"]
+
+[[change]]
+id = "mvp-lettura-ingressi"
+consegna = "MVP"
+titolo = "Lettura completa degli ingressi"
+perche = "Il Minimum Viable Product legge anche il codice con i marcatori (CO-6, CO-7) e mostra il controllo degli ingressi (UC4). Nel progetto verificato più change non archiviati possono toccare gli stessi requisiti e le pre-proposte sono registrate (A5, A17, A28): senza regole per questi casi le verifiche del progetto userebbero requisiti che non sono in vigore. I documenti mancanti di un change sono ingressi mancanti, e la lettura ha un tempo massimo proposto (A29)."
+casi = ["UC4", "UC4.1"]
+
+[[change]]
+id = "mvp-pre-proposta"
+consegna = "MVP"
+titolo = "Pre-proposta di un change"
+perche = "La decisione VE-2026-11-17.2 fa nascere la proposta dai casi d'uso, con i loro diagrammi e l'interpretazione del sistema, perché chi legge `proposal.md` capisca se il modello ha compreso la richiesta."
+casi = ["UC5"]
+completa = ["RF-56", "RF-57", "RF-58"]
+
+[[change]]
+id = "mvp-verifica-casi-requisiti"
+consegna = "MVP"
+titolo = "Verifica tra casi d'uso e requisiti"
+perche = "I compiti obbligatori CO-4 e CO-5 chiedono che ogni caso d'uso trovi requisiti che lo riportano correttamente; la deduzione dei collegamenti (A6) copre i progetti che non li dichiarano."
+casi = ["UC7", "UC7.1", "UC7.2"]
+completa = ["RF-42", "RF-76", "RF-145"]
+
+[[change]]
+id = "mvp-verifica-requisiti-codice"
+consegna = "MVP"
+titolo = "Verifica tra requisiti e codice"
+perche = "I compiti obbligatori CO-6, CO-7 e CO-8 riguardano tutti i requisiti del progetto: servono il giudizio di implementazione con il suo controllo, la deduzione del codice senza marcatori (A6) e gli esiti che il sistema assegna senza il modello (A14)."
+casi = ["UC8", "UC8.1", "UC8.2"]
+
+[[change]]
+id = "mvp-verifica-change"
+consegna = "MVP"
+titolo = "Verifica di un change con la pre-proposta registrata"
+perche = "Nella verifica di un change fa fede la pre-proposta registrata, non la sua copia in `proposal.md`, che può essere cambiata (A9, A17); senza pre-proposta registrata la verifica lo segnala. Un change senza casi d'uso da cercare non si verifica, e l'ultima verifica di ogni change resta separata dagli esiti correnti del progetto (A20)."
+casi = ["UC9"]
+completa = ["RF-155"]
+
+[[change]]
+id = "mvp-verifica-requisito"
+consegna = "MVP"
+titolo = "Verifica di un requisito"
+perche = "L'agente di OpenCode chiede la verifica di un requisito appena ne ha scritto il codice (A25): le discrepanze emergono durante il lavoro e non solo a fine change."
+casi = ["UC10"]
+completa = ["RF-76"]
+
+[[change]]
+id = "mvp-esecuzione-verifiche"
+consegna = "MVP"
+titolo = "Registrazione ed esiti correnti delle verifiche"
+perche = "La dashboard mostra lo stato della realizzazione (CO-9) solo se le verifiche hanno esiti correnti e uno stato affidabile, anche quando il modello non risponde o il consumo raggiunge il limite, con limiti di dimensione e di consumo configurabili (CV-7, A15, A19, A20)."
+casi = ["UC7", "UC8", "UC9", "UC10"]
+
+[[change]]
+id = "mvp-dashboard-dettagli"
+consegna = "MVP"
+titolo = "Dashboard e dettagli"
+perche = "Il compito CO-9 chiede una dashboard sullo stato della realizzazione, che il vincolo CV-5 ammette a caratteri e vuole con ogni discrepanza facile da percepire; il plugin la mostra senza il modello (CV-3, A1, A20)."
+casi = ["UC11", "UC12", "UC13"]
+
+[[change]]
+id = "mvp-pacchetto"
+consegna = "MVP"
+titolo = "Pacchetto completo per OpenCode"
+perche = "Il capitolato chiede un sistema coordinato di skill per ciascuna verifica (p. 6, A25) e calcoli precisi che non dipendano dal modello (CV-3, A1). Il Minimum Viable Product completa skill, comandi e calcoli deterministici, con messaggi in italiano (A27), e il Manuale Utente indica le versioni di OpenCode provate (A22)."
+casi = []
+
+[[change]]
+id = "mvp-progetto"
+consegna = "MVP"
+titolo = "Test, progetto di prova, manuali e misure"
+perche = "I vincoli di progetto del capitolato chiedono test che ripetano i casi d'uso principali (CV-6), materiale di prova (CV-12, decisione VE-2026-11-17.7), misure con modelli grandi e piccoli (CV-7), i manuali (CV-9) e la documentazione del corso (CV-10). Il change toglie dalle specifiche i vincoli sul Proof of Concept, che non fanno parte del Minimum Viable Product (A33)."
+casi = []
+rimuove = ["RV-28", "RV-29", "RV-30", "RV-35", "RV-36"]
