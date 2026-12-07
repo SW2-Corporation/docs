@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -271,10 +271,10 @@ Il registro delle modifiche precede l'indice ed è in ordine dalla riga più rec
 + L'autore apre una issue per il lavoro, se non esiste, e un branch dedicato.
 + L'autore scrive il documento nel file Typst e lascia il registro con la sola intestazione, se il documento è nuovo.
 + L'autore esegue i controlli automatici in locale e corregge ogni errore.
-+ L'autore apre la pull request e chiede la verifica a un membro con il ruolo di Verificatore.
++ L'autore apre la pull request, con il cambio di versione nella descrizione, e chiede la verifica a un membro con il ruolo di Verificatore.
 + Il verificatore segue la procedura di verifica e scrive l'esito nella pull request.
-+ A esito positivo l'autore aggiunge la riga nel registro, con versione, data, autore e verificatore. Il verificatore approva la pull request e la integra.
-+ Quando il documento è pronto per il rilascio, il Responsabile aggiunge la riga di approvazione con la stessa procedura. Il sito pubblica il documento.
++ A esito positivo l'autore aggiunge la riga nel registro, con versione, data, autore e verificatore, secondo la procedura delle pull request. Il verificatore controlla la riga, approva la pull request e la integra.
++ Quando il documento è pronto per il rilascio, il Responsabile aggiunge la riga di approvazione con la stessa procedura. La riga è la sola modifica, quindi c'è già all'apertura della pull request. Il sito pubblica il documento.
 
 === Verbali
 Quando: dopo ogni riunione interna e ogni incontro con un proponente. Ingressi: gli appunti del redattore. Uscite: il verbale pubblicato e le issue delle azioni.
@@ -380,10 +380,12 @@ Ogni commit porta l'identità git del membro, con nome e cognome. Il messaggio �
 === Pull request
 Procedura:
 + L'autore apre la pull request verso `main`. Il titolo dice cosa cambia. La descrizione cita la issue nella forma `Closes #N`, così l'integrazione la chiude, e riporta il contenuto della modifica e come verificarla.
++ Per ogni documento con versione la descrizione dice come cambia la versione se la verifica è positiva, cioè X, Y o Z, con la regola del tipo di documento che lo giustifica, oppure che il documento è nuovo. La nuova versione non si scrive ancora: un verbale o un diario nuovo nasce alla 1.0.0 già all'apertura.
 + I controlli automatici devono risultare verdi. Un errore si corregge nel contenuto, mai nel controllo.
 + L'autore chiede la verifica a un membro diverso da sé. Per un documento, per il codice e per le decisioni di progettazione del prodotto è un Verificatore, per il sito e gli strumenti l'Amministratore o un Verificatore.
-+ Il verificatore controlla la modifica con la #g("Definition of Done") e scrive l'esito come revisione della pull request: approvata oppure con le modifiche richieste.
-+ A esito positivo il verificatore integra la pull request con un commit di merge, senza riscrivere la storia.
++ Il verificatore controlla la modifica con la #g("Definition of Done"), compreso il cambio di versione dichiarato, e scrive l'esito come revisione della pull request: positivo oppure con le modifiche richieste. Se la pull request modifica un documento con versione, l'esito positivo è un commento e l'approvazione viene dopo l'ultimo commit.
++ A esito positivo l'autore aggiorna il branch con `main`. Poi scrive nell'ultimo commit la nuova versione, la data dell'ultimo aggiornamento e, per un documento con registro, la riga del registro: così il numero segue l'ordine di integrazione. Se prima dell'integrazione entra su `main` un'altra modifica dello stesso documento, l'autore ripete questo passo.
++ Il verificatore controlla che l'ultimo commit scriva la versione dichiarata, dopo quella su `main`. Approva la pull request e la integra con un commit di merge, senza riscrivere la storia.
 + L'integrazione chiude la issue collegata.
 
 Nel repository del prodotto il workflow `Verifica` installa le dipendenze con `npm ci` su una macchina pulita, controlla che OpenCode risponda con la versione fissata ed esegue `npm run verifica` a ogni pull request e a ogni integrazione: controllo dei tipi e test. La protezione di `main` ha le stesse regole del repository della documentazione.
@@ -416,7 +418,7 @@ Il verificatore controlla il documento con questa lista:
 + ogni affermazione verificabile ha una fonte o un riferimento;
 + le convenzioni sono rispettate: date, titoli, didascalie, lessico, termini del glossario;
 + i controlli automatici sono verdi;
-+ le versioni e le righe del registro sono coerenti con la modifica.
++ la descrizione della pull request dichiara il cambio di versione con la sua regola, coerente con la modifica. Dopo l'esito positivo la riga del registro ha la versione dichiarata, dopo quella su `main`.
 
 Il verificatore scrive l'esito nella pull request, punto per punto, con le correzioni richieste. L'autore corregge e chiede una nuova verifica.
 
@@ -439,7 +441,7 @@ Il verificatore scrive l'esito nella pull request, punto per punto, con le corre
 + Ogni azione ha assegnatario, scadenza futura e issue.
 + Il verbale non contiene contenuti estranei a un documento ufficiale.
 + Il verbale esterno riporta gli esterni e lo stato dell'approvazione.
-+ Versione e data dell'ultimo aggiornamento sono aggiornate con la modifica, secondo le regole dei verbali.
++ La descrizione della pull request dichiara il cambio di versione secondo le regole dei verbali. Dopo l'esito positivo versione e data dell'ultimo aggiornamento sono aggiornate di conseguenza.
 
 == Accertamento della qualità
 Il gruppo norma entro il 2026-11-02 la raccolta delle metriche, il cruscotto e il modo in cui le misure guidano le correzioni. Le definizioni delle metriche già in uso stanno nell'ultima sezione.
