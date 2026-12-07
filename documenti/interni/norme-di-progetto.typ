@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro, su chi scrive le modifiche alle norme e sul Glossario, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14, VI-2026-12-01.18).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -255,6 +255,7 @@ Il registro delle modifiche precede l'indice ed è in ordine dalla riga più rec
 - Lettere di Presentazione: una per consegna, con la data e senza versione né registro. La data è quella dell'ultimo aggiornamento: la lettera inviata sostituisce le bozze. Stanno in cima al sito.
 - Verbali interni ed esterni: hanno la stessa struttura, cartelle diverse e nessun registro. Hanno la versione e la data dell'ultimo aggiornamento.
 - Diari di bordo: presentazioni per i docenti, una per settimana, senza registro. Hanno la versione e la data dell'ultimo aggiornamento. Il diario nasce alla versione 1.0.0. Ogni modifica verificata ne aggiorna la data e fa crescere Y se cambia il contenuto, Z negli altri casi. Le slide riportano solo la versione.
+- Glossario: i termini del progetto con la loro definizione, nel file `dati/glossario.toml`. Sta solo sul sito, senza PDF né registro, con la versione e la data dell'ultimo aggiornamento. Nasce alla versione 1.0.0. Ogni modifica verificata ne aggiorna la data e fa crescere Y se aggiunge, cambia o toglie una voce, Z negli altri casi.
 
 === Convenzioni
 - I documenti si scrivono in Typst con il modello del gruppo. Il modello fornisce copertina, registro, intestazioni, tabelle e stile.
@@ -317,6 +318,20 @@ Se l'Amministratore non può svolgere questa funzione, avvisa almeno 24 ore prim
 Nel caso il Responsabile sappia già prima della lezione di non poter svolgere la funzione, avvisa il gruppo su Telegram. Indica un sostituto per la presentazione oltre all'Amministratore. L'Amministratore presenta in via prioritaria, il sostituto è la riserva.
 
 Strumenti: repository della documentazione, controlli automatici, modello del diario.
+
+=== Voci del glossario
+Quando: manca la voce di un termine con un significato specifico per il progetto, oppure una voce va cambiata o tolta. Ingressi: il termine e i documenti che lo usano. Uscite: il glossario aggiornato sul sito.
+
+Una voce ha un termine, una definizione e, se servono, i sinonimi, per esempio una sigla o il plurale. Ogni termine compare una sola volta, come voce o come sinonimo.
+
+Procedura:
++ L'autore modifica `dati/glossario.toml` nel branch del documento che usa il termine oppure, con una issue propria, in un branch `dati/argomento`.
++ Per aggiungere una voce, l'autore scrive il termine, la definizione e i sinonimi. Per cambiarla, controlla che la nuova definizione valga in tutti i documenti che usano il termine. Per toglierla, toglie prima il pedice G dai documenti che la marcano.
++ L'autore esegue i controlli automatici e apre la pull request, con il cambio di versione del glossario nella descrizione.
++ Un Verificatore diverso dall'autore controlla che la definizione sia chiara e coerente con i documenti che usano il termine.
++ A esito positivo l'autore aggiorna versione e data in `dati/glossario.toml`, secondo la procedura delle pull request. Il verificatore approva la pull request e la integra. Il sito pubblica il glossario.
+
+Strumenti: repository della documentazione, controlli automatici, sito. Metriche: MPC-05.
 
 == Gestione della configurazione
 
