@@ -82,49 +82,115 @@ ore_previste = 0
 
 [[fase]]
 nome = "Requirements and Technology Baseline"
-nota = "Dall'aggiudicazione ogni membro registra le ore in dati/ore.csv."
+nota = "Le ore per il capitolato C9 si registrano in dati/ore.csv dal 2026-11-24. Le ore svolte sul capitolato C8 e nella ripartenza sono riportate a parte nel Piano di Progetto."
 inizio = 2026-11-03
 fine = 2027-01-08
-ore_previste = 268
+inizio_effettivo = 2026-11-03
+ore_previste = 234
 
   [[fase.milestone]]
   nome = "Aggiudicazione"
   data = 2026-11-03
+  data_effettiva = 2026-11-03
 
   [[fase.attivita]]
-  nome = "Incontro di avvio con il proponente"
-  inizio = 2026-11-04
-  fine = 2026-11-10
+  nome = "Attività preliminari su C8 (bozza AdR, quesiti Halue, perimetro PoC)"
+  inizio = 2026-11-03
+  fine = 2026-11-13
+  inizio_effettivo = 2026-11-03
+  fine_effettiva = 2026-11-13
+
+  [[fase.milestone]]
+  nome = "Passaggio al capitolato C9"
+  data = 2026-11-13
+  data_effettiva = 2026-11-13
+
+  [[fase.attivita]]
+  nome = "Ripartenza e studio del capitolato C9"
+  inizio = 2026-11-16
+  fine = 2026-11-23
+  inizio_effettivo = 2026-11-16
+  fine_effettiva = 2026-11-23
+
+  [[fase.attivita]]
+  nome = "Incontro di avvio con Zucchetti"
+  inizio = 2026-11-17
+  fine = 2026-11-17
+  inizio_effettivo = 2026-11-17
+  fine_effettiva = 2026-11-17
+
+  [[fase.attivita]]
+  nome = "Aggiornamento Norme di Progetto per PoC e repository prodotto"
+  inizio = 2026-11-17
+  fine = 2026-11-23
+  inizio_effettivo = 2026-11-17
+  fine_effettiva = 2026-11-23
+
+  [[fase.milestone]]
+  nome = "Avvio contabilizzazione su C9"
+  data = 2026-11-24
+  data_effettiva = 2026-11-24
 
   [[fase.attivita]]
   nome = "Norme di Progetto"
   inizio = 2026-11-03
   fine = 2026-12-09
+  inizio_effettivo = 2026-11-03
 
   [[fase.attivita]]
   nome = "Glossario"
   inizio = 2026-11-03
   fine = 2026-12-09
+  inizio_effettivo = 2026-11-03
 
   [[fase.attivita]]
-  nome = "Analisi dei Requisiti"
-  inizio = 2026-11-04
+  nome = "Analisi dei Requisiti per C9"
+  inizio = 2026-11-16
   fine = 2026-12-09
+  inizio_effettivo = 2026-11-16
+
+  [[fase.attivita]]
+  nome = "Modello casi d'uso (Markdown e Mermaid)"
+  inizio = 2026-11-24
+  fine = 2026-12-04
+  inizio_effettivo = 2026-11-25
+  fine_effettiva = 2026-12-03
+
+  [[fase.attivita]]
+  nome = "Secondo incontro con Zucchetti (vincoli ed esiti)"
+  inizio = 2026-11-26
+  fine = 2026-11-26
+  inizio_effettivo = 2026-11-26
+  fine_effettiva = 2026-11-26
+
+  [[fase.attivita]]
+  nome = "Ambiente PoC (OpenCode 2.3.2, OpenSpec 2.1.1) e progetto di prova"
+  inizio = 2026-11-24
+  fine = 2026-12-01
+  inizio_effettivo = 2026-11-24
+
+  [[fase.attivita]]
+  nome = "Prototipo PoC: skill confronto casi d'uso e OpenSpec (TypeScript)"
+  inizio = 2026-11-27
+  fine = 2026-12-09
+  inizio_effettivo = 2026-11-27
 
   [[fase.attivita]]
   nome = "Piano di Progetto"
-  inizio = 2026-11-04
+  inizio = 2026-11-16
   fine = 2026-12-09
+  inizio_effettivo = 2026-11-16
 
   [[fase.attivita]]
   nome = "Piano di Qualifica"
-  inizio = 2026-11-11
+  inizio = 2026-11-16
   fine = 2026-12-09
+  inizio_effettivo = 2026-11-23
 
   [[fase.attivita]]
-  nome = "Proof of Concept"
-  inizio = 2026-11-11
-  fine = 2026-12-09
+  nome = "Incontro pre-RTB con Zucchetti (chiusura AdR e PoC)"
+  inizio = 2026-12-07
+  fine = 2026-12-10
 
   [[fase.milestone]]
   nome = "Candidatura alla RTB"
@@ -147,7 +213,7 @@ ore_previste = 268
 nome = "Product Baseline"
 inizio = 2027-01-11
 fine = 2027-03-19
-ore_previste = 276
+ore_previste = 289
 
   [[fase.attivita]]
   nome = "Norme di Progetto per codifica e test"
