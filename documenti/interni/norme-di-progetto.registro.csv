@@ -1,4 +1,5 @@
 versione,data,autore,verificatore,descrizione
+0.12.0,2026-12-07,David Sirbu,Patrizio Eleuteri,Struttura del prodotto e strumenti per l'installazione di SpecCheck (decisione di progettazione 03)
 0.11.0,2026-12-07,David Sirbu,Patrizio Eleuteri,Cambio di versione dichiarato nella pull request e scritto dopo la verifica (VI-2026-12-01.3)
 0.10.0,2026-12-05,David Sirbu,Patrizio Eleuteri,"Corrispondenza privata negli spazi pubblici, repository privato lavoro e chi scrive le modifiche alle norme (VI-2026-12-01.1, VI-2026-12-01.5, VI-2026-12-01.6)"
 0.9.0,2026-12-03,Matteo Bellato,Patrizio Eleuteri,Modello dei casi d'uso con i suoi strumenti e modelli LLM per sviluppo e prove (VI-2026-12-01.14)
