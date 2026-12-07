@@ -2,7 +2,7 @@ Closes #
 
 Cosa cambia e come verificarlo.
 
-Versione se la verifica è positiva, per ogni documento con versione: X, Y o Z e la regola del tipo di documento (Norme di Progetto, Documentazione), oppure «nuovo».
+Versione se la verifica è positiva, per ogni documento con versione: X, Y o Z e la regola del tipo di documento (Norme di Progetto, sezione Documentazione), oppure «nuovo».
 
 - `percorso/del/documento`: Y, perché …
 
