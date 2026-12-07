@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro, su chi scrive le modifiche alle norme e sul Glossario, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14, VI-2026-12-01.18).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro, su chi scrive le modifiche alle norme e sul Glossario, di normare l'analisi dei requisiti e la progettazione, di rinviare le norme su test, validazione, versione e rilascio del prodotto e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14, VI-2026-12-01.18, VI-2026-12-01.19).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -410,6 +410,9 @@ Strumenti: GitHub, GitHub Actions. Metriche: MPC-02, MPC-05.
 === Rilascio e pubblicazione
 Il sito della documentazione si rigenera a ogni integrazione su `main`. Il sito mostra i documenti con una riga di approvazione nel registro, tutte le Lettere di Presentazione, tutti i verbali e tutti i diari di bordo. Le bozze e le altre presentazioni non compaiono. L'ordine è dal più recente al più vecchio, con la Lettera di Presentazione in cima. Il sito pubblica anche il cruscotto: ore e costi preventivati e consuntivi, tempi e avanzamento, letti dai file di `dati/` e confrontati con le soglie di `dati/gruppo.toml`.
 
+=== Versione e rilascio del prodotto
+Il gruppo norma entro il 2027-01-22 la versione e il rilascio del prodotto: come si numerano le versioni di SpecCheck, chi approva un rilascio e dove si pubblica (VI-2026-12-01.19).
+
 == Verifica
 
 === Scopo e aspettative
@@ -457,6 +460,12 @@ Il verificatore scrive l'esito nella pull request, punto per punto, con le corre
 + Il verbale non contiene contenuti estranei a un documento ufficiale.
 + Il verbale esterno riporta gli esterni e lo stato dell'approvazione.
 + La descrizione della pull request dichiara il cambio di versione secondo le regole dei verbali. Dopo l'esito positivo versione e data dell'ultimo aggiornamento sono aggiornate di conseguenza.
+
+=== Test del prodotto
+Il gruppo norma entro il 2027-01-22 i test del prodotto: quali tipi di test si fanno, chi li scrive, quando si eseguono e come si misurano (VI-2026-12-01.19). Fino ad allora i test del PoC seguono la sezione Codifica del PoC.
+
+== Validazione
+Il gruppo norma entro il 2027-01-22 la validazione dell'MVP: come si accerta con il proponente che il prodotto soddisfa i requisiti (VI-2026-12-01.19).
 
 == Accertamento della qualità
 Il gruppo norma entro il 2026-11-02 la raccolta delle metriche, il cruscotto e il modo in cui le misure guidano le correzioni. Le definizioni delle metriche già in uso stanno nell'ultima sezione.
