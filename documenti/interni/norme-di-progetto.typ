@@ -200,6 +200,8 @@ Quando: a ogni modifica del codice nel repository del prodotto. Ingressi: la iss
 
 Regole:
 - Le regole su linguaggio di programmazione, tipi, import e test valgono per il codice del prodotto: `src/`, `test/` e `.opencode/plugins/speccheck/`. Gli script della prova dei formati, in `modello-casi-d-uso/prova-formati/`, non fanno parte del prodotto e non seguono queste regole: il file `README.md` della prova ne spiega l'uso e riporta il comando che li esegue.
+- Lo script `installa.sh` è in bash, quindi non segue le regole su linguaggio di programmazione, tipi e import. Valgono le altre: nomi, commenti e messaggi in italiano, test in `test/` e nessun segreto. Lo script usa `set -euo pipefail`, così si ferma al primo errore.
+- Il codice dei progetti di prova, in `esempi/*/codice/`, segue le stesse regole su linguaggio di programmazione, tipi e import. I suoi nomi possono essere in inglese, se sono quelli del change che realizza.
 - Il codice è in TypeScript. Il controllo dei tipi usa la modalità `strict` del file `tsconfig.json` del repository.
 - Il codice usa solo sintassi che Node.js toglie senza trasformarla (`erasableSyntaxOnly`): niente `enum`, `namespace` né proprietà dichiarate nei parametri dei costruttori.
 - Gli import locali riportano l'estensione `.ts`, per esempio `import { descriviStato } from "./stato.ts"`.
@@ -226,7 +228,7 @@ Procedura:
 + Il Programmatore esegue in locale `npm run verifica`, cioè controllo dei tipi e test, e corregge ogni errore.
 + Il Programmatore apre la pull request secondo la procedura della gestione della configurazione.
 
-Strumenti: Node.js, npm, TypeScript con `@types/node`, OpenCode, CLI di OpenSpec, modelli LLM ammessi, repository del prodotto, issue, casella email del gruppo. Metriche: MPC-02, MPC-05.
+Strumenti: Node.js, npm, TypeScript con `@types/node`, bash, Mermaid, OpenCode, CLI di OpenSpec, modelli LLM ammessi, repository del prodotto, issue, casella email del gruppo. Metriche: MPC-02, MPC-05.
 
 = Processi di supporto
 
@@ -345,7 +347,9 @@ La struttura del repository del prodotto è fissa:
 - `src/`: il codice del plugin e la logica di SpecCheck;
 - `test/`: i test automatici;
 - `.opencode/plugins/speccheck/`: il punto d'ingresso da cui OpenCode carica il plugin;
-- `esempi/`: i progetti di prova, con casi d'uso e modifiche proposte di OpenSpec con discrepanze note (VE-2026-11-17.7);
+- `.opencode/skills/` e `.opencode/commands/`: le skill e i comandi di SpecCheck, con un nome che comincia con `speccheck`, prefisso riservato a SpecCheck;
+- `installa.sh`: lo script che installa SpecCheck nel progetto da verificare;
+- `esempi/`: i progetti di prova, con casi d'uso e modifiche proposte di OpenSpec con discrepanze note (VE-2026-11-17.7). Un progetto di prova può avere in `codice/` il codice TypeScript da verificare;
 - `modello-casi-d-uso/`: il modello di scrittura dei casi d'uso letti da SpecCheck (`modello.md`), lo scheletro da copiare (`scheletro.md`), un caso d'uso d'esempio in `esempio/` e, in `prova-formati/`, la prova che motiva la scelta del formato dei diagrammi, con sorgenti, script e risposte degli LLM;
 - `.github/`: workflow e modelli di issue e pull request;
 - `decisioni/`: le decisioni di progettazione, una per file;
@@ -575,12 +579,14 @@ Strumenti: Telegram, issue.
     [npm], [Installazione delle dipendenze con le versioni esatte di `package-lock.json`], [quella di Node.js 26],
     [`@types/node`], [Tipi di Node.js per il controllo dei tipi di `tsc`], [26.6.6],
     [Mermaid],
-    [Diagrammi delle decisioni di progettazione, nei blocchi `mermaid` dei file Markdown, e diagrammi dei casi d'uso del modello in `modello-casi-d-uso/`; pacchetto npm `mermaid`, eseguito da mermaid-cli e fissato in `modello-casi-d-uso/package.json`. GitHub mostra i diagrammi con una sua versione],
+    [Diagrammi delle decisioni di progettazione, nei blocchi `mermaid` dei file Markdown, e diagrammi dei casi d'uso del modello in `modello-casi-d-uso/`; pacchetto npm `mermaid`, eseguito da mermaid-cli e fissato in `modello-casi-d-uso/package.json`. È anche una dipendenza del prodotto, fissata nel `package.json` della radice: SpecCheck ne usa il parser per leggere i diagrammi dei casi d'uso. GitHub mostra i diagrammi con una sua versione],
     [12.3.0],
 
     [mermaid-cli],
     [Controllo dei diagrammi Mermaid delle decisioni di progettazione con il comando `mmdc`, eseguito con `npx`. Nel repository del prodotto è una dipendenza della sola cartella `modello-casi-d-uso/`, fissata nel suo `package.json`, non della radice. Al primo avvio scarica un browser senza interfaccia; pacchetto npm `@mermaid-js/mermaid-cli`],
     [12.2.0],
+
+    [bash], [Esecuzione dello script `installa.sh` su Linux e macOS; su Windows si usa il bash di Git], [--],
 
     [Discord], [Riunioni], [--],
     [Telegram], [Coordinamento interno], [--],
