@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni, di riportare gli strumenti del modello dei casi d'uso e i modelli LLM e di definire il valore conseguito e le misure del cruscotto (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.16).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme e sulla fonte delle soglie, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni, di riportare gli strumenti del modello dei casi d'uso e i modelli LLM e di definire il valore conseguito e le misure del cruscotto (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.16, VI-2026-12-01.17).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -58,7 +58,7 @@ I processi seguono la tassonomia di ISO/IEC 12207:1995, adattata al progetto. Un
 - gli strumenti, con il modo d'uso;
 - le metriche, con codice e definizione.
 
-Le definizioni delle metriche stanno nell'ultima sezione. Le soglie e le misure stanno nel Piano di Qualifica.
+Le definizioni delle metriche stanno nell'ultima sezione. Le soglie stanno solo in `dati/gruppo.toml`, le misure nel Piano di Qualifica.
 
 = Processi primari
 
@@ -300,7 +300,7 @@ Il registro delle modifiche precede l'indice ed è in ordine dalla riga più rec
 - Tabelle e figure sono numerate e hanno una didascalia: sopra per le tabelle, sotto per le figure.
 - I riferimenti web riportano titolo, indirizzo e data di ultimo accesso.
 - Gli standard ISO stanno tra i riferimenti informativi, in una sola versione.
-- Le frasi sono brevi. L'indice di leggibilità di ogni documento resta sopra la soglia fissata nel modello.
+- Le frasi sono brevi. L'indice di leggibilità di ogni documento resta sopra la soglia di `dati/gruppo.toml`.
 - Il lessico segue il regolamento: "Lettera di Presentazione", "Dichiarazione degli impegni", "decisioni prese", "lo sprint".
 
 === Procedura per scrivere un documento con registro
@@ -700,7 +700,9 @@ Strumenti: Telegram, verbali, issue con l'etichetta "miglioramento", repository 
 Ogni membro impara uno strumento prima di usarlo nel progetto. La fonte principale è la documentazione ufficiale dello strumento e il `README.md` del repository. Chi conosce già uno strumento prepara una breve sessione per gli altri, nella riunione in cui lo strumento viene adottato. Le lezioni del corso sono la fonte per i processi e i documenti.
 
 = Metriche
-Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici sono unici e non si riusano. Le soglie stanno nel Piano di Qualifica.
+Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici sono unici e non si riusano.
+
+Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i controlli automatici le leggono da lì e il Piano di Qualifica le riporta. I vincoli fissi, come il limite di 95 ore per membro, non sono soglie: li controllano direttamente gli strumenti.
 
 #figure(
   table(
