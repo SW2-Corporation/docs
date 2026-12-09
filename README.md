@@ -9,7 +9,7 @@
 
 ## Il sito
 
-I documenti approvati, le Lettere di Presentazione, i verbali e i diari di bordo sono pubblicati su **[sw2-corporation.github.io/docs](https://sw2-corporation.github.io/docs/)**. Il sito si rigenera da questo repository a ogni push su `main` e ogni notte: sul sito vanno solo le versioni rilasciate, mai le bozze. Il menu in alto porta alle cinque pagine:
+I documenti approvati, le Lettere di Presentazione, i verbali e i diari di bordo sono pubblicati su **[sw2-corporation.github.io/docs](https://sw2-corporation.github.io/docs/)**. Il sito si rigenera da questo repository a ogni push su `main` e ogni notte: sul sito vanno solo le versioni rilasciate, mai le bozze. Le versioni approvate in precedenza restano raggiungibili ai rispettivi URL stabili anche dopo nuove modifiche o approvazioni. Il menu in alto porta alle cinque pagine:
 
 - **[Documenti](https://sw2-corporation.github.io/docs/)**: la Lettera di Presentazione più recente in cima, poi documenti, verbali e diari di bordo, dal più recente. Ogni voce ha titolo, data o versione, stato e il link per scaricare il PDF; la ricerca filtra per titolo, data e tipo. Le sezioni ancora vuote non compaiono e una riga le elenca. In apertura ci sono la fase in corso e la prossima milestone.
 - **[Cruscotto](https://sw2-corporation.github.io/docs/cruscotto.html)**: dice se il progetto è sotto controllo e riporta ore e costi previsti e consuntivi, tempi e avanzamento (vedi [Cruscotto](#cruscotto)).
