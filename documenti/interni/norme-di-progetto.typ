@@ -19,7 +19,7 @@ Le norme sono esecutive: dicono cosa fare, quando e come, senza lasciare spazio 
 Le norme si scrivono prima di svolgere un'attività. Il documento cresce quindi nel tempo: la sezione di un'attività non ancora normata dice entro quando lo sarà.
 
 == Scopo del prodotto
-Il prodotto è l'oggetto del capitolato che il gruppo si aggiudica il 2026-11-03. Fino a quella data il gruppo prepara la candidatura: valuta i capitolati, incontra i proponenti e dichiara i propri impegni.
+Il prodotto è SpecCheck, oggetto del capitolato C9 proposto da Zucchetti S.p.A. È un'estensione di #g("OpenCode") che fa due controlli: che i #g("casi d'uso") siano riportati correttamente nelle specifiche dei requisiti, scritte con #g("OpenSpec"), e che il codice realizzi i requisiti.
 
 == Glossario
 I termini con un significato specifico per il progetto stanno nel glossario del gruppo, pubblicato sul sito della documentazione. Nei documenti ogni termine del glossario porta il pedice G alla prima occorrenza. I titoli non marcano termini.
@@ -29,11 +29,12 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 === Riferimenti normativi
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-18").
 - #rif-web("Capitolato C9: SpecCheck – Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
+- #rif-doc("Dichiarazione degli impegni", "2.0.0"), con le regole di rotazione dei ruoli.
 - #rif-doc("Verbale interno 2026-10-16", "1.0.0"), con le decisioni sul modo di lavorare del gruppo.
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme, sul Glossario e sulle parti superate delle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni, di rinviare le norme su test, validazione, versione e rilascio del prodotto e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.18, VI-2026-12-01.19, VI-2026-12-01.20).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -65,7 +66,7 @@ Le definizioni delle metriche stanno nell'ultima sezione. Le soglie e le misure 
 == Fornitura
 
 === Scopo e aspettative
-Il processo di fornitura regola i rapporti del gruppo con i proponenti dei capitolati. In questa fase il gruppo incontra i proponenti della rosa e presenta la candidatura. Il gruppo si aspetta incontri regolari, verbali esterni approvati dal proponente e una candidatura completa entro il 2026-10-30.
+Il processo di fornitura regola i rapporti del gruppo con il proponente, Zucchetti S.p.A., e con il committente, dall'aggiudicazione alla consegna del prodotto. Il gruppo si aspetta incontri regolari con il proponente (VE-2026-11-17.6), verbali esterni approvati dal proponente e candidature complete alle revisioni di avanzamento, entro le date di `dati/pianificazione.toml`.
 
 === Incontri esplorativi con i proponenti
 Quando: tra la scelta della rosa e la scelta del capitolato. Ingressi: il capitolato e le domande del gruppo. Uscite: il verbale esterno approvato dal proponente.
@@ -291,6 +292,7 @@ Il registro delle modifiche precede l'indice ed è in ordine dalla riga più rec
 - Lettere di Presentazione: una per consegna, con la data e senza versione né registro. La data è quella dell'ultimo aggiornamento: la lettera inviata sostituisce le bozze. Stanno in cima al sito.
 - Verbali interni ed esterni: hanno la stessa struttura, cartelle diverse e nessun registro. Hanno la versione e la data dell'ultimo aggiornamento.
 - Diari di bordo: presentazioni per i docenti, una per settimana, senza registro. Hanno la versione e la data dell'ultimo aggiornamento. Il diario nasce alla versione 1.0.0. Ogni modifica verificata ne aggiorna la data e fa crescere Y se cambia il contenuto, Z negli altri casi. Le slide riportano solo la versione.
+- Glossario: i termini del progetto con la loro definizione, nel file `dati/glossario.toml`. Sta solo sul sito, senza PDF né registro, con la versione e la data dell'ultimo aggiornamento. Nasce alla versione 1.0.0. Ogni modifica verificata ne aggiorna la data e fa crescere Y se aggiunge, cambia o toglie una voce, Z negli altri casi.
 
 === Convenzioni
 - I documenti si scrivono in Typst con il modello del gruppo. Il modello fornisce copertina, registro, intestazioni, tabelle e stile.
@@ -353,6 +355,20 @@ Se l'Amministratore non può svolgere questa funzione, avvisa almeno 24 ore prim
 Nel caso il Responsabile sappia già prima della lezione di non poter svolgere la funzione, avvisa il gruppo su Telegram. Indica un sostituto per la presentazione oltre all'Amministratore. L'Amministratore presenta in via prioritaria, il sostituto è la riserva.
 
 Strumenti: repository della documentazione, controlli automatici, modello del diario.
+
+=== Voci del glossario
+Quando: manca la voce di un termine con un significato specifico per il progetto, oppure una voce va cambiata o tolta. Ingressi: il termine e i documenti che lo usano. Uscite: il glossario aggiornato sul sito.
+
+Una voce ha un termine, una definizione e, se servono, i sinonimi, per esempio una sigla o il plurale. Ogni termine compare una sola volta, come voce o come sinonimo.
+
+Procedura:
++ L'autore modifica `dati/glossario.toml` nel branch del documento che usa il termine oppure, con una issue propria, in un branch `dati/argomento`.
++ Per aggiungere una voce, l'autore scrive il termine, la definizione e i sinonimi. Per cambiarla, controlla che la nuova definizione valga in tutti i documenti che usano il termine. Per toglierla, toglie prima il pedice G dai documenti che la marcano.
++ L'autore esegue i controlli automatici e apre la pull request, con il cambio di versione del glossario nella descrizione.
++ Un Verificatore diverso dall'autore controlla che la definizione sia chiara e coerente con i documenti che usano il termine.
++ A esito positivo l'autore aggiorna versione e data in `dati/glossario.toml`, secondo la procedura delle pull request. Il verificatore approva la pull request e la integra. Il sito pubblica il glossario.
+
+Strumenti: repository della documentazione, controlli automatici, sito. Metriche: MPC-05.
 
 == Gestione della configurazione
 
@@ -431,6 +447,9 @@ Strumenti: GitHub, GitHub Actions. Metriche: MPC-02, MPC-05.
 === Rilascio e pubblicazione
 Il sito della documentazione si rigenera a ogni integrazione su `main`. Il sito mostra i documenti con una riga di approvazione nel registro, tutte le Lettere di Presentazione, tutti i verbali e tutti i diari di bordo. Le bozze e le altre presentazioni non compaiono. L'ordine è dal più recente al più vecchio, con la Lettera di Presentazione in cima. Il sito pubblica anche il cruscotto: ore e costi preventivati e consuntivi, tempi e avanzamento, letti dai file di `dati/` e confrontati con le soglie di `dati/gruppo.toml`.
 
+=== Versione e rilascio del prodotto
+Il gruppo norma entro il 2027-01-22 la versione e il rilascio del prodotto: come si numerano le versioni di SpecCheck, chi approva un rilascio e dove si pubblica (VI-2026-12-01.19).
+
 == Verifica
 
 === Scopo e aspettative
@@ -479,6 +498,12 @@ Il verificatore scrive l'esito nella pull request, punto per punto, con le corre
 + Il verbale esterno riporta gli esterni e lo stato dell'approvazione.
 + La descrizione della pull request dichiara il cambio di versione secondo le regole dei verbali. Dopo l'esito positivo versione e data dell'ultimo aggiornamento sono aggiornate di conseguenza.
 
+=== Test del prodotto
+Il gruppo norma entro il 2027-01-22 i test del prodotto: quali tipi di test si fanno, chi li scrive, quando si eseguono e come si misurano (VI-2026-12-01.19). Fino ad allora i test del PoC seguono la sezione Codifica del PoC.
+
+== Validazione
+Il gruppo norma entro il 2027-01-22 la validazione dell'MVP: come si accerta con il proponente che il prodotto soddisfa i requisiti (VI-2026-12-01.19).
+
 == Accertamento della qualità
 Il gruppo norma entro il 2026-11-02 la raccolta delle metriche, il cruscotto e il modo in cui le misure guidano le correzioni. Le definizioni delle metriche già in uso stanno nell'ultima sezione.
 
@@ -509,14 +534,16 @@ Le modifiche a queste norme le scrive di regola l'Amministratore, con tre eccezi
 Ogni modifica segue la procedura per scrivere un documento con registro e passa dalla verifica di un Verificatore.
 
 === Rotazione dei ruoli
-- Ogni membro ricopre un ruolo alla volta.
-- Nessuno verifica un proprio prodotto.
-- Fino al 2026-11-02 i ruoli sono quelli decisi il 2026-10-16: Responsabile Matteo Bellato, Amministratore Davide Baraldo, Analisti Patrizio Eleuteri e Oussama Mahdi, Verificatori Alessandro Paduret e David Sirbu.
-- Dal 2026-11-03 il gruppo lavora per sprint di due settimane e i ruoli ruotano a ogni sprint, secondo la tabella della Dichiarazione degli impegni.
-- Ogni membro copre almeno uno sprint per ciascuno dei sei ruoli entro la consegna.
-- Nessuno è Responsabile per due sprint di fila.
-- Le consegne di ruolo si passano all'apertura dello sprint.
-- Ogni periodo è registrato in `dati/ruoli.csv`, con inizio, fine, membro e ruolo. I controlli automatici usano questo file.
+Le regole di rotazione sono quelle della Dichiarazione degli impegni v2.0.0:
+- Il gruppo lavora per sprint di due settimane, dal martedì al lunedì di due settimane dopo. Il primo va dal 2026-11-03 al 2026-11-16.
+- I ruoli cambiano a turni. All'inizio un turno dura uno sprint, secondo la matrice di rotazione della Dichiarazione degli impegni.
+- In seguito un turno può durare meno di uno sprint, per esempio una settimana, per distribuire meglio le ore per ruolo. La durata cambia con una decisione a verbale e vale dall'apertura dello sprint successivo.
+- Ogni membro ha un solo ruolo per turno.
+- Nessuno verifica un proprio prodotto. Documenti e verbali li verifica un Verificatore, sito e strumenti un Verificatore o l'Amministratore.
+- Nessuno è Responsabile per due turni di fila, compreso il passaggio dalla candidatura al primo sprint.
+- Entro la consegna ogni membro copre ciascuno dei sei ruoli per almeno un turno con ore contate per C9, cioè dallo sprint 2 in poi.
+- Le consegne di ruolo si passano all'inizio del turno.
+- Ogni turno è registrato in `dati/ruoli.csv`, con inizio, fine, membro e ruolo. I controlli automatici usano questo file.
 
 === Riunioni
 Il gruppo tiene due riunioni interne a settimana su Discord, il martedì alle 17:30 e il venerdì alle 18:00.
