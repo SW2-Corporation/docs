@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, l'analisi dei rischi e la gestione dei problemi, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.8, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -483,7 +483,54 @@ Il verificatore scrive l'esito nella pull request, punto per punto, con le corre
 Il gruppo norma entro il 2026-11-02 la raccolta delle metriche, il cruscotto e il modo in cui le misure guidano le correzioni. Le definizioni delle metriche già in uso stanno nell'ultima sezione.
 
 == Risoluzione dei problemi
-Il gruppo norma entro il 2026-11-02 l'analisi dei rischi e la gestione dei problemi: codici dei rischi, indicatori, mitigazioni e registrazione degli eventi.
+
+=== Scopo e aspettative
+La risoluzione dei problemi prevede i rischi del progetto, li controlla e gestisce i problemi quando un rischio si verifica o quando succede un imprevisto (VI-2026-12-01.8). Il gruppo si aspetta che ogni rischio abbia un codice, almeno un indicatore e una mitigazione, che ogni evento sia registrato e che nessun problema resti senza una risposta decisa.
+
+I rischi del progetto, con probabilità, impatto, indicatori e mitigazioni, stanno nel Piano di Progetto. Un problema che nasce da un processo del gruppo, come una norma ambigua, segue invece la sezione Miglioramento.
+
+=== Analisi dei rischi
+Ogni rischio ha un codice nella forma RT-nn, RO-nn o RP-nn, secondo la categoria:
+- RT: rischi tecnologici, legati a strumenti, tecnologie e limiti del prodotto;
+- RO: rischi organizzativi, legati a pianificazione, comunicazione e stima delle risorse;
+- RP: rischi personali, legati a impegni accademici o indisponibilità dei membri.
+
+Il numero nn ha due cifre ed è progressivo nella categoria. I codici sono unici e non si riusano: un rischio che non vale più resta nel Piano di Progetto, segnato come chiuso con la data.
+
+Per ogni rischio il Piano di Progetto riporta:
+- nome e descrizione;
+- probabilità e impatto, ognuno Bassa, Media o Alta;
+- gli indicatori: misure con una soglia che segnalano che il rischio si sta verificando;
+- la mitigazione: cosa fa il gruppo per prevenirlo e cosa fa quando si verifica.
+
+Un indicatore si legge da uno strumento del gruppo, senza giudizio personale. Per esempio:
+- ore consuntive di un ruolo oltre il preventivo di periodo, da `dati/ore.csv`;
+- issue con la scadenza passata e non fatte, dalla board;
+- una milestone con la data effettiva oltre quella prevista, dal cruscotto;
+- un avviso di indisponibilità, secondo la sezione Indisponibilità;
+- una prova del PoC che fallisce, dai test o dalle misure di accuratezza.
+
+=== Controllo dei rischi
+Quando: ogni settimana, nella riunione del martedì, e a ogni chiusura di sprint. Ingressi: gli indicatori, `dati/ore.csv`, la board, il cruscotto. Uscite: gli eventi registrati e i rischi aggiornati nel Piano di Progetto.
+
+Procedura:
++ Ogni martedì il Responsabile controlla gli indicatori di ogni rischio e riporta in riunione quelli oltre soglia.
++ Chiunque veda un indicatore oltre soglia tra una riunione e l'altra lo scrive su Telegram, con il codice del rischio.
++ A ogni chiusura di sprint il Responsabile uscente rivede tutti i rischi: aggiorna probabilità e impatto, aggiunge i rischi nuovi con un codice nuovo e segna quelli che non valgono più. Scrive le modifiche nel Piano di Progetto con una pull request e le presenta nella retrospettiva.
+
+=== Gestione dei problemi
+Quando: un indicatore supera la soglia, oppure succede un imprevisto che nessun rischio prevede. Ingressi: l'evento e la sua evidenza. Uscite: l'evento registrato nel Piano di Progetto, le issue delle azioni e, se serve, un rischio nuovo.
+
+Procedura:
++ Chi se ne accorge avvisa il gruppo su Telegram: cosa è successo, l'evidenza e il codice del rischio, se c'è.
++ Entro 24 ore il Responsabile, sentito il gruppo, applica la mitigazione prevista oppure decide una misura temporanea. Se serve lavoro, apre le issue con assegnatario, ruolo, stima e scadenza.
++ Il Responsabile registra l'evento nel Piano di Progetto, nella sezione dello sprint: data, codice del rischio, cosa è successo, effetto su ore e date, misura presa.
++ Se l'evento non era previsto, il Responsabile aggiunge un rischio nuovo, con codice, indicatori e mitigazione.
++ Il verbale della riunione successiva conferma la misura con una decisione. Se l'evento cambia la pianificazione, la decisione lo dice e il Responsabile aggiorna `dati/pianificazione.toml`.
+
+Se l'indisponibile è il Responsabile, a controllare i rischi e gestire i problemi provvede l'Amministratore.
+
+Strumenti: Piano di Progetto, `dati/ore.csv`, `dati/pianificazione.toml`, cruscotto, board, Telegram, verbali.
 
 = Processi organizzativi
 
