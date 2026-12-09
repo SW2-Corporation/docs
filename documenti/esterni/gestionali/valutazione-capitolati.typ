@@ -7,6 +7,9 @@
   uso: "esterno",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro: csv("valutazione-capitolati.registro.csv"),
+  // la candidatura è per C8: la copertina non segue dati/gruppo.toml
+  capitolato: "C8 - Sonar",
+  proponente: "Halue S.r.l. SB",
 )
 
 = Introduzione
@@ -25,17 +28,17 @@ I termini tecnici o con significato specifico nel contesto del progetto sono rac
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-18").
 
 === Riferimenti informativi
-- #rif-web("Capitolati d'appalto del corso di Ingegneria del Software 2026/27", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/Capitolati.html", "2026-10-18").
-- #rif-web("Capitolato C0 - AIRA: AI Requests Automation (Sanmarco Informatica)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C0.pdf", "2026-10-18").
-- #rif-web("Capitolato C1 - AURA: Smart Home Bluetooth Mesh (Vimar)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C1.pdf", "2026-10-18").
-- #rif-web("Capitolato C2 - Concierge: Virtual Concierge con IA (Eggon)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C2.pdf", "2026-10-18").
-- #rif-web("Capitolato C3 - FOSSDOT: Smart speaker open source (Uranion EMEA)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3.pdf", "2026-10-18").
-- #rif-web("Capitolato C4 - GVSPV: Piattaforma gestione veicoli e servizi post-vendita (M31)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C4.pdf", "2026-10-18").
-- #rif-web("Capitolato C5 - RareCare: Piattaforma AI per malattie rare (Miriade)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C5.pdf", "2026-10-18").
-- #rif-web("Capitolato C6 - SCSDF: Caching semantico e dashboard FinOps (Var Group)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6.pdf", "2026-10-18").
-- #rif-web("Capitolato C7 - SmartDashboard: BI self-service potenziata da AI (Ergon Informatica)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C7.pdf", "2026-10-18").
-- #rif-web("Capitolato C8 - Sonar: documentazione vivente di uno store Shopify (Halue)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C8.pdf", "2026-10-18").
-- #rif-web("Capitolato C9 - SpecCheck: tracciabilità casi d'uso, requisiti e codice (Zucchetti)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9.pdf", "2026-10-18").
+- #rif-web("Capitolati d'appalto del corso di Ingegneria del Software 2026/27", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/Capitolati.html", "2026-12-07").
+- #rif-web("Capitolato C0: AIRA – AI Requests Automation (Sanmarco Informatica)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C0-AIRA.pdf", "2026-12-07").
+- #rif-web("Capitolato C1: AURA – AI for Understanding, Reasoning and Automation (Vimar)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C1-AURA.pdf", "2026-12-07").
+- #rif-web("Capitolato C2: Concierge (Eggon)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C2-Concierge.pdf", "2026-12-07").
+- #rif-web("Capitolato C3: Fossdot – Smart speaker open source, estensibile e rispettoso della privacy (Uranion EMEA)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf", "2026-12-07").
+- #rif-web("Capitolato C4: GVSPV – Piattaforma per la gestione dei veicoli e dei servizi post-vendita (M31)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C4-GVSPV.pdf", "2026-12-07").
+- #rif-web("Capitolato C5: RareCare – Piattaforma AI per la raccolta dati e il supporto decisionale nelle malattie rare (Miriade)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C5-RareCare.pdf", "2026-12-07").
+- #rif-web("Capitolato C6: SCSDF – Sistema AI di caching semantico e dashboard FinOps (Var Group)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6-SCSDF.pdf", "2026-12-07").
+- #rif-web("Capitolato C7: SmartDashboard – Piattaforma di Business Intelligence self-service potenziata da AI (Ergon Informatica)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C7-SD.pdf", "2026-12-07").
+- #rif-web("Capitolato C8: Sonar – Documentazione vivente di uno store Shopify (Halue)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C8-Sonar.pdf", "2026-12-07").
+- #rif-web("Capitolato C9: SpecCheck – Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente (Zucchetti)", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-12-07").
 
 = Criteri di valutazione
 
