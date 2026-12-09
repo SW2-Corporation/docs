@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni, di riportare gli strumenti del modello dei casi d'uso e i modelli LLM e di definire il valore conseguito e le misure del cruscotto (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.16).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -569,7 +569,7 @@ Procedura:
 
 Chi trova una issue fatta che non soddisfa la Definition of Done la riapre e scrive la condizione mancata. Il gruppo modifica la Definition of Done solo con una decisione a verbale, che vale dall'apertura dello sprint successivo.
 
-Strumenti: protezione di `main` su GitHub, configurata dall'Amministratore; modello di pull request `.github/pull_request_template.md`; workflow `Verifica`. Metriche: MPC-06.
+Strumenti: protezione di `main` su GitHub, configurata dall'Amministratore; modello di pull request `.github/pull_request_template.md`; workflow `Verifica`. Metriche: MPC-06, MPC-10.
 
 === Indisponibilità
 Quando: un membro sa di non poter finire una o più issue entro la scadenza. Ingressi: le issue del membro. Uscite: le issue riassegnate o tornate da fare.
@@ -704,7 +704,7 @@ Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici
 
 #figure(
   table(
-    columns: (auto, 1.1fr, 1.5fr, 1.3fr, 1fr),
+    columns: (auto, 1fr, 1.4fr, 1fr, 1.5fr),
     table.header([Codice], [Nome], [Formula], [Scopo], [Strumento]),
     [MPC-01],
     [Puntualità dei verbali],
@@ -759,6 +759,62 @@ Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici
     [Tecnologie, librerie e modelli LLM del PoC con una decisione di progettazione accettata / tecnologie, librerie e modelli LLM del PoC],
     [Nessuna scelta tecnologica senza motivazione],
     [`package.json` del prodotto, tabella degli strumenti, cartella `decisioni/`],
+
+    [MPC-10],
+    [Valore conseguito],
+    [Somma, sulle issue fatte nel periodo, della stima in ore × la tariffa del ruolo della issue],
+    [Lavoro fatto misurato con il preventivo, non con le ore spese],
+    [Stima e ruolo delle issue, tariffe di `dati/preventivo.toml`],
+
+    [MPC-11],
+    [Giorni usati e previsti],
+    [Previsti: dall'inizio alla fine previsti. Usati: dall'inizio effettivo alla fine effettiva, oppure a oggi se la voce non è conclusa. Estremi inclusi, per fase e per attività],
+    [Durata reale a confronto con il piano],
+    [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
+
+    [MPC-12],
+    [Ore consumate],
+    [Somma delle ore di `dati/ore.csv` fino a oggi: in totale, per ruolo, per membro, per fase nel suo periodo effettivo e per periodo di `dati/ruoli.csv`],
+    [Lavoro speso],
+    [`strumenti/sito.py`],
+
+    [MPC-13],
+    [Ore previste a oggi],
+    [Somma, sulle fasi con l'inizio previsto entro oggi, delle ore previste della fase × giorni dall'inizio previsto a oggi, al massimo i giorni previsti, / giorni previsti],
+    [Ore che il piano prevede spese fino a oggi],
+    [`strumenti/sito.py`, ore previste di `dati/pianificazione.toml`],
+
+    [MPC-14],
+    [Scostamento delle ore],
+    [(ore consumate − ore previste a oggi) / ore previste a oggi × 100],
+    [Ritmo di lavoro vicino al piano],
+    [`strumenti/sito.py`],
+
+    [MPC-15],
+    [Costo consuntivo],
+    [Somma delle ore consumate × la tariffa del ruolo: in totale, per ruolo e per periodo. Residui: costo preventivato − costo consuntivo e costo aggiudicato − costo consuntivo],
+    [Spesa entro il costo aggiudicato],
+    [`strumenti/sito.py`, tariffe di `dati/preventivo.toml`],
+
+    [MPC-16],
+    [Voci in ritardo],
+    [Attività non concluse oltre la fine prevista o non iniziate oltre l'inizio previsto, più milestone non raggiunte oltre la data prevista],
+    [Ritardi visti subito],
+    [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
+
+    [MPC-17],
+    [Ore per membro],
+    [Ore consumate dal membro / ore della sua ripartizione × 100. Residue: ripartizione − ore consumate],
+    [Nessun membro oltre la sua ripartizione né oltre 95 ore],
+    [`strumenti/sito.py`, ripartizione di `dati/preventivo.toml`],
+
+    [MPC-18],
+    [Avanzamento],
+    [Attività con la fine effettiva / attività, e milestone con la data effettiva / milestone: in totale e per fase],
+    [Lavoro pianificato già concluso],
+    [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
   ),
   caption: [Metriche di processo definite],
 )
+
+Le metriche da MPC-11 a MPC-18 sono le misure del cruscotto e della pagina Pianificazione del sito, con le formule di `strumenti/sito.py`.
