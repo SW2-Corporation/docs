@@ -75,11 +75,7 @@ Procedura:
 + La coppia assegnata al capitolato prepara agenda e domande, in ordine di valore. Le domande riguardano il perimetro dell'MVP, le tecnologie imposte, i dati disponibili, i criteri di accettazione, la cadenza degli incontri e l'uso futuro del prodotto.
 + All'incontro un membro fa da portavoce e un altro da redattore.
 + Entro 48 ore il redattore scrive il verbale esterno, secondo la procedura dei verbali.
-+ Il Responsabile manda il verbale al proponente dalla casella del gruppo e chiede l'approvazione.
-+ Alla risposta il redattore registra l'approvazione nel campo dedicato del verbale. Finché manca, il verbale riporta "in attesa".
-+ Se il proponente rimanda il verbale firmato, l'Amministratore salva il PDF in un branch dedicato. Il file sta accanto al verbale, con lo stesso nome e l'estensione `.firmato.pdf`. L'Amministratore apre la pull request.
-+ Un membro diverso dall'Amministratore verifica la copia firmata, approva la pull request e la integra su `main`.
-+ Il sito pubblica la copia firmata al posto di quella compilata. Da quel momento il verbale non cambia: una correzione richiede una nuova versione e una nuova firma.
++ Il Responsabile manda il verbale al proponente dalla casella del gruppo e chiede l'approvazione. Per registrare l'approvazione e salvare la copia firmata vale la procedura Approvazione di un verbale esterno.
 
 Strumenti: casella email del gruppo, piattaforma video scelta dal proponente, repository della documentazione. Metriche: MPC-01.
 
@@ -108,7 +104,7 @@ Procedura:
 + Il giorno prima il Responsabile manda l'ordine del giorno al proponente dalla casella del gruppo.
 + All'incontro il Responsabile fa da portavoce. Il redattore è un altro membro, scelto come per le riunioni interne.
 + Entro 48 ore il redattore scrive il verbale esterno, secondo la procedura dei verbali.
-+ Il Responsabile manda il verbale al proponente dalla casella del gruppo e chiede l'approvazione. Per registrare l'approvazione e salvare la copia firmata vale la procedura della VI-2026-12-01.4.
++ Il Responsabile manda il verbale al proponente dalla casella del gruppo e chiede l'approvazione. Per registrare l'approvazione e salvare la copia firmata vale la procedura Approvazione di un verbale esterno.
 
 Strumenti: casella email del gruppo, piattaforma video scelta dal proponente, repository della documentazione e repository `lavoro`. Metriche: MPC-01, MPC-04.
 
@@ -336,6 +332,24 @@ Procedura:
 
 Strumenti: repository della documentazione, controlli automatici, issue. Metriche: MPC-01, MPC-04.
 
+==== Approvazione di un verbale esterno
+Quando: il proponente risponde alla richiesta di approvazione di un verbale esterno, approvandolo o rimandandolo firmato (VI-2026-12-01.4). Vale per ogni verbale esterno, di qualsiasi incontro. Ingressi: la risposta del proponente e l'eventuale copia firmata. Uscite: l'approvazione registrata nel verbale e, se c'è, la copia firmata su `main`.
+
+Finché il proponente non approva, il campo dell'approvazione del verbale riporta "in attesa".
+
+Procedura:
++ Il giorno stesso della risposta il Responsabile avvisa su Telegram il redattore del verbale e, se c'è, gli inoltra la copia firmata.
++ Il redattore, in un solo branch, salva l'eventuale copia firmata accanto al verbale, con lo stesso nome e l'estensione `.firmato.pdf`. Nello stesso branch registra l'approvazione nel campo dedicato del verbale, con la data della risposta, e aggiorna versione e data dell'ultimo aggiornamento: Z cresce, perché decisioni e azioni non cambiano.
++ Il redattore esegue i controlli automatici e apre la pull request.
++ Un Verificatore controlla che approvazione e copia firmata corrispondano alla risposta del proponente, approva la pull request e la integra su `main`.
++ Il sito pubblica la copia firmata al posto di quella compilata. Da quel momento il verbale non cambia: una correzione richiede una nuova versione e una nuova firma.
+
+Se il redattore è indisponibile, lo sostituisce l'Amministratore.
+
+Obiettivo: ogni approvazione integrata su `main` entro 72 ore dalla risposta del proponente. La misura sono le ore tra la risposta e l'integrazione della pull request; il gruppo la controlla nella retrospettiva del 2026-12-15.
+
+Strumenti: casella email del gruppo, Telegram, repository della documentazione, controlli automatici.
+
 === Diari di bordo
 Quando: ogni settimana, prima della presentazione ai docenti. Ingressi: i verbali e le issue della settimana. Uscite: il diario pubblicato sul sito.
 
@@ -495,7 +509,7 @@ La gestione dei processi organizza il lavoro del gruppo: chi fa cosa, quando ci 
 === Ruoli
 Il gruppo usa i sei ruoli del regolamento.
 - Responsabile: pianifica e coordina il lavoro, manda l'ordine del giorno delle riunioni, gestisce la casella email del gruppo, approva i rilasci, presenta il diario di bordo.
-- Amministratore: cura repository, strumenti, controlli automatici, sito, board delle issue ed etichette; salva nel repository i verbali firmati dai proponenti; è responsabile di queste norme, ne cura la coerenza e di regola ne scrive le modifiche, compresi i miglioramenti approvati; presenta il diario di bordo in assenza del Responsabile.
+- Amministratore: cura repository, strumenti, controlli automatici, sito, board delle issue ed etichette; è responsabile di queste norme, ne cura la coerenza e di regola ne scrive le modifiche, compresi i miglioramenti approvati; presenta il diario di bordo in assenza del Responsabile.
 - Analista: studia capitolati e requisiti, scrive la Valutazione dei capitolati e l'Analisi dei Requisiti, prepara le domande per i proponenti.
 - Progettista: definisce l'architettura e la progettazione di dettaglio.
 - Programmatore: scrive codice e test.
