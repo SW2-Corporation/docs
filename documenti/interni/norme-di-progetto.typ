@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulle issue in corso alla chiusura dello sprint, sulla versione dei documenti nelle pull request, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.2, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -481,6 +481,20 @@ Ogni modifica segue la procedura per scrivere un documento con registro e passa 
 - Nessuno è Responsabile per due sprint di fila.
 - Le consegne di ruolo si passano all'apertura dello sprint.
 - Ogni periodo è registrato in `dati/ruoli.csv`, con inizio, fine, membro e ruolo. I controlli automatici usano questo file.
+
+=== Issue in corso alla chiusura dello sprint
+Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata. Fa eccezione solo l'indisponibilità, che segue la sua procedura.
+
+Quando: alla chiusura di ogni sprint, dallo sprint 3 (VI-2026-12-01.2). Ingressi: le issue in corso e la loro stima residua. Uscite: la decisione a verbale e `dati/ruoli.csv` aggiornato.
+
+Procedura:
++ Se alla chiusura dello sprint restano issue in corso, il Responsabile, sentito il gruppo, prolunga lo sprint e i turni fino alla loro chiusura, al più di quattro giorni.
++ Il prolungamento si decide a verbale, con le issue in corso e la nuova data di fine.
++ Il Responsabile aggiorna in `dati/ruoli.csv` la fine dei turni dello sprint e l'inizio di quelli successivi, con una pull request.
++ Lo sprint successivo comincia il giorno dopo la nuova data di fine e mantiene la fine prevista.
++ Una issue ancora in corso alla nuova data di fine torna da fare con la stima residua.
+
+Strumenti: riunioni, `dati/ruoli.csv`, issue.
 
 === Riunioni
 Il gruppo tiene due riunioni interne a settimana su Discord, il martedì alle 17:30 e il venerdì alle 18:00.
