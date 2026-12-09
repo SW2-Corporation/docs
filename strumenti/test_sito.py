@@ -1,4 +1,5 @@
 import datetime
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -438,6 +439,104 @@ class TestSito(unittest.TestCase):
         html = sito.pagina("T", "", "", {"gruppo": {}}, None, "#000000", dati={"periodi": [{"membro": "</script>"}]})
         self.assertNotIn("</script>\"", html)
         self.assertIn('<\\/script>', html)
+
+    def test_documenti_pubblica_anche_le_versioni_approvate_precedenti(self):
+        def git(radice, *args):
+            subprocess.run(["git", "-C", str(radice), *args], check=True, capture_output=True, text=True)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            radice, out = Path(tmp) / "repo", Path(tmp) / "site"
+            cartella = radice / "documenti/esterni/gestionali"
+            cartella.mkdir(parents=True)
+            out.mkdir()
+            git(radice, "init")
+            git(radice, "config", "user.name", "Test")
+            git(radice, "config", "user.email", "test@example.com")
+
+            (cartella / "valutazione.typ").write_text('#show: documento.with(titolo: "Valutazione dei capitolati")\nV1\n',
+                                                      encoding="utf-8")
+            (cartella / "valutazione.registro.csv").write_text(
+                "versione,data,autore,verificatore,descrizione\n"
+                "1.0.0,2026-10-27,Anna Rossi,,Approvazione per la candidatura\n"
+                "0.1.0,2026-10-20,Anna Rossi,Luca Bianchi,Stesura\n",
+                encoding="utf-8",
+            )
+            (cartella / "impegni.typ").write_text('#show: documento.with(titolo: "Dichiarazione degli impegni")\nV1\n',
+                                                  encoding="utf-8")
+            (cartella / "impegni.registro.csv").write_text(
+                "versione,data,autore,verificatore,descrizione\n"
+                "1.0.0,2026-10-29,Anna Rossi,,Approvazione per la candidatura\n"
+                "0.1.0,2026-10-28,Anna Rossi,Luca Bianchi,Stesura\n",
+                encoding="utf-8",
+            )
+            git(radice, "add", ".")
+            git(radice, "commit", "-m", "approvazioni v1.0.0")
+
+            # valutazione passa a una bozza 1.0.1; impegni passa a una nuova approvazione 2.0.0
+            (cartella / "valutazione.typ").write_text('#show: documento.with(titolo: "Valutazione dei capitolati")\nBozza\n',
+                                                      encoding="utf-8")
+            (cartella / "valutazione.registro.csv").write_text(
+                "versione,data,autore,verificatore,descrizione\n"
+                "1.0.1,2026-11-30,Anna Rossi,Luca Bianchi,Aggiornamento in verifica\n"
+                "1.0.0,2026-10-27,Anna Rossi,,Approvazione per la candidatura\n"
+                "0.1.0,2026-10-20,Anna Rossi,Luca Bianchi,Stesura\n",
+                encoding="utf-8",
+            )
+            (cartella / "impegni.typ").write_text('#show: documento.with(titolo: "Dichiarazione degli impegni")\nV2\n',
+                                                  encoding="utf-8")
+            (cartella / "impegni.registro.csv").write_text(
+                "versione,data,autore,verificatore,descrizione\n"
+                "2.0.0,2026-11-29,Anna Rossi,,Approvazione nuova versione\n"
+                "1.1.0,2026-11-27,Anna Rossi,Luca Bianchi,Aggiornamento\n"
+                "1.0.0,2026-10-29,Anna Rossi,,Approvazione per la candidatura\n"
+                "0.1.0,2026-10-28,Anna Rossi,Luca Bianchi,Stesura\n",
+                encoding="utf-8",
+            )
+            git(radice, "add", ".")
+            git(radice, "commit", "-m", "aggiornamenti successivi")
+
+            compilati = {}
+
+            def finta_compila(_typst, sorgente, pdf, _dati=None, radice=None):
+                compilati[pdf.name] = (sorgente.read_text(encoding="utf-8"), radice is not None)
+                pdf.write_bytes(b"%PDF")
+
+            with mock.patch.object(sito, "RADICE", radice), mock.patch.object(sito, "compila", finta_compila):
+                voci = sito.documenti("typst", out, "documenti/esterni/gestionali")
+
+            self.assertEqual(set(compilati), {
+                "Valutazione_dei_capitolati_v1.0.0.pdf",
+                "Dichiarazione_degli_impegni_v1.0.0.pdf",
+                "Dichiarazione_degli_impegni_v2.0.0.pdf",
+            })
+            self.assertIn("V1", compilati["Valutazione_dei_capitolati_v1.0.0.pdf"][0])
+            self.assertTrue(compilati["Valutazione_dei_capitolati_v1.0.0.pdf"][1])
+            self.assertIn("V1", compilati["Dichiarazione_degli_impegni_v1.0.0.pdf"][0])
+            self.assertIn("V2", compilati["Dichiarazione_degli_impegni_v2.0.0.pdf"][0])
+            self.assertFalse(compilati["Dichiarazione_degli_impegni_v2.0.0.pdf"][1])
+            # in elenco resta solo l'ultima versione approvata (Dichiarazione 2.0.0)
+            self.assertEqual(len(voci), 1)
+            self.assertIn("Dichiarazione_degli_impegni_v2.0.0.html", voci[0])
+
+    def test_documenti_fallisce_se_manca_storia_git_per_approvazione_passata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            radice, out = Path(tmp) / "repo", Path(tmp) / "site"
+            cartella = radice / "documenti/esterni/gestionali"
+            cartella.mkdir(parents=True)
+            out.mkdir()
+            subprocess.run(["git", "-C", str(radice), "init"], check=True, capture_output=True)
+            (cartella / "doc.typ").write_text('#show: documento.with(titolo: "Documento")\n', encoding="utf-8")
+            (cartella / "doc.registro.csv").write_text(
+                "versione,data,autore,verificatore,descrizione\n"
+                "1.0.1,2026-11-30,Anna Rossi,Luca Bianchi,Verifica\n"
+                "1.0.0,2026-10-27,Anna Rossi,,Approvazione per la candidatura\n",
+                encoding="utf-8",
+            )
+            with mock.patch.object(sito, "RADICE", radice):
+                with self.assertRaises(SystemExit) as cm:
+                    sito.documenti("typst", out, "documenti/esterni/gestionali")
+            self.assertIn("v1.0.0", str(cm.exception))
+            self.assertIn("storia Git", str(cm.exception))
 
 
 if __name__ == "__main__":
