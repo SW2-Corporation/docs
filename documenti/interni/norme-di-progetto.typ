@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti e la progettazione e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -97,15 +97,51 @@ Procedura:
 
 Strumenti: repository della documentazione, sito, casella email del gruppo. Metriche: MPC-03, MPC-05.
 
+=== Incontri di avanzamento con il proponente
+Quando: dopo l'aggiudicazione, almeno prima di chiudere l'Analisi dei Requisiti, il #g("PoC") e l'MVP (VE-2026-11-17.6). Il Responsabile registra ogni incontro come attività in `dati/pianificazione.toml`, prima della candidatura alla revisione che chiude il prodotto. Ingressi: lo stato dei prodotti da chiudere, le domande aperte, i verbali esterni precedenti. Uscite: il verbale esterno approvato dal proponente e le issue delle azioni.
+
+Tra un incontro e l'altro il gruppo si allinea con il proponente via email, dalla casella del gruppo. Una risposta che cambia requisiti o decisioni si porta all'incontro successivo, perché entri in un verbale esterno.
+
+Procedura:
++ Il Responsabile apre una issue per l'incontro e scrive al proponente dalla casella del gruppo per fissare la data, con un anticipo ragionevole sulla fine dell'attività pianificata.
++ Gli Analisti e chi lavora al prodotto da chiudere preparano ordine del giorno e domande, in ordine di valore, nel repository `lavoro`. L'ordine del giorno dice cosa il gruppo mostra e quali decisioni chiede.
++ Il giorno prima il Responsabile manda l'ordine del giorno al proponente dalla casella del gruppo.
++ All'incontro il Responsabile fa da portavoce. Il redattore è un altro membro, scelto come per le riunioni interne.
++ Entro 48 ore il redattore scrive il verbale esterno, secondo la procedura dei verbali.
++ Il Responsabile manda il verbale al proponente dalla casella del gruppo e chiede l'approvazione. Per registrare l'approvazione e salvare la copia firmata vale la procedura della VI-2026-12-01.4.
+
+Strumenti: casella email del gruppo, piattaforma video scelta dal proponente, repository della documentazione e repository `lavoro`. Metriche: MPC-01, MPC-04.
+
+=== Candidatura alle revisioni di avanzamento
+Quando: per la #g("RTB") e per la #g("PB"), alle date di `dati/pianificazione.toml`, solo se i prodotti soddisfano le attese della revisione. Ingressi: i prodotti della revisione. Uscite: la Lettera di Presentazione, la candidatura inviata, l'esito del semaforo e del colloquio.
+
+Il regolamento divide ogni revisione in due parti. Prima il prof. Cardin vaglia i prodotti e dà un esito «a semaforo». Solo con il semaforo verde segue il colloquio con il prof. Vardanega.
+
+I prodotti della revisione sono:
+- per la RTB: Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto, Glossario, verbali, e il PoC nel repository `speccheck`, con le decisioni di progettazione che ne motivano le tecnologie;
+- per la PB: gli stessi documenti aggiornati, la Specifica Tecnica, il Manuale Utente e l'MVP nel repository `speccheck`. Tra il semaforo e il colloquio il proponente valuta l'MVP in un incontro di avanzamento.
+
+Procedura:
++ Il Responsabile mette la candidatura all'ordine del giorno dell'ultima riunione prima della data pianificata. Il gruppo controlla i prodotti uno per uno e decide a verbale se candidarsi o rinviare. Se rinvia, la data prevista della milestone in `dati/pianificazione.toml` non cambia: lo scostamento resta visibile nel cruscotto.
++ Il Responsabile approva ogni documento con registro della revisione, con la riga di approvazione nel registro.
++ Il Responsabile scrive la Lettera di Presentazione in un branch dedicato. La lettera elenca i prodotti consegnati, con versione e link, e descrive in breve lo stato di avanzamento. Un Verificatore la verifica e la integra.
++ Il gruppo controlla il sito: lettera in cima, documenti della revisione approvati con la versione indicata nella lettera, nessuna bozza. Controlla anche che il repository `speccheck` sia pubblico.
++ Il Responsabile invia la candidatura ai docenti dalla casella del gruppo, con il link al sito e nessun allegato. Nella issue scrive la riga che fa da evidenza dell'email. In `dati/pianificazione.toml` scrive la `data_effettiva` della milestone della candidatura.
++ Alla risposta del prof. Cardin il Responsabile avvisa il gruppo su Telegram in giornata e scrive la `data_effettiva` della milestone del semaforo. Per ogni correzione richiesta apre una issue, con la richiesta scritta con parole proprie, un assegnatario e una scadenza prima del colloquio. La riunione successiva conferma le issue a verbale.
++ Con il semaforo verde il Responsabile concorda la data del colloquio dalla casella del gruppo. La data prevista della milestone non cambia: a colloquio svolto il Responsabile ne scrive la `data_effettiva`. Le correzioni entrano nei documenti prima del colloquio, con una nuova versione e la riga di approvazione.
++ Dopo il colloquio la riunione successiva registra l'esito e apre un'azione per ogni correzione richiesta.
+
+Strumenti: repository della documentazione, sito, casella email del gruppo, Telegram. Metriche: MPC-05.
+
 == Sviluppo
 
 === Scopo e aspettative
-Il processo di sviluppo produce il software del capitolato: prima il #g("PoC"), poi l'MVP. Dal 2026-11-17 il gruppo sviluppa il PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8). Il gruppo si aspetta tecnologie motivate e dimostrate dal PoC, e codice tipizzato, provato da test automatici e integrato su `main` solo dopo una verifica indipendente.
+Il processo di sviluppo produce il software del capitolato: prima il PoC, poi l'MVP. Dal 2026-11-17 il gruppo sviluppa il PoC in parallelo all'Analisi dei Requisiti (VE-2026-11-17.8). Il gruppo si aspetta tecnologie motivate e dimostrate dal PoC, e codice tipizzato, provato da test automatici e integrato su `main` solo dopo una verifica indipendente.
 
 Il gruppo norma ogni attività prima di avviarla.
 
 === Analisi dei requisiti
-Quando: prima della #g("RTB") e poi prima della #g("PB"), nei periodi di `dati/pianificazione.toml`. Ingressi: il capitolato e la sua presentazione, i verbali degli incontri con il proponente, gli esiti delle prove del PoC. Uscite: l'Analisi dei Requisiti, con casi d'uso, requisiti e tracciamento.
+Quando: prima della RTB e poi prima della PB, nei periodi di `dati/pianificazione.toml`. Ingressi: il capitolato e la sua presentazione, i verbali degli incontri con il proponente, gli esiti delle prove del PoC. Uscite: l'Analisi dei Requisiti, con casi d'uso, requisiti e tracciamento.
 
 L'Analisi dei Requisiti è un documento tecnico esterno con registro. Dopo l'introduzione (che può includere l'evoluzione del documento) ha queste sezioni, in quest'ordine:
 - descrizione generale: obiettivi e funzioni del prodotto, utenti, piattaforma di esecuzione, vincoli generali, fonti del capitolato con i loro codici, decisioni con il proponente, perimetro delle consegne, assunzioni da confermare con il proponente e ciò che resta fuori ambito;
