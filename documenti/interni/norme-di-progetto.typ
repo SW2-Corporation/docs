@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme e sulla fonte delle soglie, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni, di riportare gli strumenti del modello dei casi d'uso e i modelli LLM e di definire il valore conseguito e le misure del cruscotto (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.16, VI-2026-12-01.17).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme e sulla fonte delle soglie, di normare l'accertamento della qualità, l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni, di riportare gli strumenti del modello dei casi d'uso e i modelli LLM e di definire il valore conseguito e le misure del cruscotto (VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.7, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.16, VI-2026-12-01.17).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -480,7 +480,61 @@ Il verificatore scrive l'esito nella pull request, punto per punto, con le corre
 + La descrizione della pull request dichiara il cambio di versione secondo le regole dei verbali. Dopo l'esito positivo versione e data dell'ultimo aggiornamento sono aggiornate di conseguenza.
 
 == Accertamento della qualità
-Il gruppo norma entro il 2026-11-02 la raccolta delle metriche, il cruscotto e il modo in cui le misure guidano le correzioni. Le definizioni delle metriche già in uso stanno nell'ultima sezione.
+
+=== Scopo e aspettative
+L'accertamento della qualità misura processi e prodotti con le metriche della sezione Metriche e usa le misure per correggere il lavoro (VI-2026-12-01.7). Il gruppo si aspetta che per ogni metrica sia chiaro chi la misura, quando e dove registra la misura. Si aspetta anche che nessuna misura fuori soglia resti senza risposta.
+
+=== Raccolta delle misure
+Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli strumenti; l'ultimo giorno dello sprint, prima della retrospettiva, per tutte. Ingressi: i file di `dati/`, la board, le pull request, i verbali, l'esito dei controlli automatici. Uscite: le misure dello sprint nel Piano di Qualifica.
+
+#figure(
+  table(
+    columns: (1fr, 1.1fr, 1fr, 1.3fr),
+    table.header([Metriche], [Chi misura], [Quando], [Dove si registra]),
+    [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10],
+    [Il Responsabile dello sprint],
+    [L'ultimo giorno dello sprint],
+    [Piano di Qualifica],
+
+    [MPC-03, MPC-04, MPC-05],
+    [`strumenti/verifica.py` e workflow `Verifica`],
+    [A ogni pull request e a ogni integrazione],
+    [Esito del workflow su GitHub, poi Piano di Qualifica],
+
+    [Da MPC-11 a MPC-18],
+    [`strumenti/sito.py`],
+    [A ogni integrazione su `main`],
+    [Cruscotto e pagina Pianificazione, poi Piano di Qualifica],
+  ),
+  caption: [Chi misura ogni metrica, quando e dove],
+)
+
+Procedura:
++ L'ultimo giorno dello sprint il Responsabile dello sprint calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
++ Legge le misure degli strumenti: l'esito del workflow `Verifica` su `main` e il cruscotto del giorno.
++ Scrive tutte le misure nel Piano di Qualifica, nella sezione dello sprint, ognuna con la sua soglia quando ne ha una. Segna le misure fuori soglia.
++ Apre la pull request del Piano di Qualifica prima della retrospettiva, dove presenta le misure fuori soglia.
+
+=== Aggiornamento del cruscotto
+Il cruscotto è la pagina del sito con gli indicatori, le loro soglie e le misure da MPC-11 a MPC-18. Nessuno lo scrive a mano: `strumenti/sito.py` lo rigenera a ogni integrazione su `main`, come dice la sezione Rilascio e pubblicazione. Il cruscotto è aggiornato solo se lo sono i file da cui legge:
+- `dati/ore.csv`, dove ogni membro registra le sue ore, come dice la sezione Tracciamento delle attività;
+- `dati/pianificazione.toml`, dove il Responsabile scrive le date effettive di fasi, attività e milestone quando iniziano e quando finiscono;
+- `dati/preventivo.toml` e `dati/ruoli.csv`, con tariffe, ripartizione delle ore e periodi dei ruoli;
+- `dati/gruppo.toml`, con il costo aggiudicato e le soglie.
+
+Un valore sbagliato del cruscotto si corregge nel file da cui viene, con una pull request.
+
+=== Misure fuori soglia
+Quando: una misura è fuori soglia, nel cruscotto, in un avviso dei controlli automatici o nel Piano di Qualifica. Ingressi: la misura e la sua soglia. Uscite: una correzione del prodotto oppure una decisione nella retrospettiva.
+
+Procedura:
++ Chi vede una misura fuori soglia lo scrive su Telegram, con la metrica e il valore.
++ Il Responsabile dello sprint cerca la causa.
++ Se la causa sta in un prodotto, per esempio un documento sotto la soglia di leggibilità, il prodotto si corregge. La correzione entra nella pull request ancora aperta, oppure in una issue di correzione che apre il Responsabile, con assegnatario, ruolo, stima e scadenza.
++ Se la causa sta in un processo, la misura è una fonte di miglioramento. Il Responsabile la porta nella retrospettiva, dove il gruppo apre un ciclo di miglioramento, lo rinvia o lo scarta con una motivazione, come dice la sezione Miglioramento.
++ Il Piano di Qualifica riporta, per ogni misura fuori soglia, la correzione o la decisione che ne è seguita.
+
+Strumenti: `strumenti/verifica.py`, workflow `Verifica`, `strumenti/sito.py` con il cruscotto, Piano di Qualifica, Telegram. Metriche: tutte quelle della sezione Metriche.
 
 == Risoluzione dei problemi
 Il gruppo norma entro il 2026-11-02 l'analisi dei rischi e la gestione dei problemi: codici dei rischi, indicatori, mitigazioni e registrazione degli eventi.
