@@ -33,7 +33,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale interno 2026-11-02", "1.0.0"), con le decisioni sulle procedure operative.
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
-- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulle issue in corso alla chiusura dello sprint, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.2, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulle issue in corso alla chiusura dello sprint, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro e su chi scrive le modifiche alle norme, di normare l'analisi dei requisiti, la progettazione, apertura e chiusura dello sprint, gli incontri di avanzamento e la candidatura alle revisioni e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.2, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.9, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -518,6 +518,30 @@ Ogni modifica segue la procedura per scrivere un documento con registro e passa 
 - Le consegne di ruolo si passano all'apertura dello sprint.
 - Ogni periodo è registrato in `dati/ruoli.csv`, con inizio, fine, membro e ruolo. I controlli automatici usano questo file.
 
+=== Apertura e chiusura dello sprint
+Lo sprint dura due settimane, dal martedì al lunedì (VI-2026-12-01.9). La prima riunione dello sprint è anche la retrospettiva di quello concluso, con la procedura della sezione Miglioramento.
+
+==== Apertura
+Quando: il primo giorno dello sprint. Ingressi: la tabella dei turni della Dichiarazione degli impegni, le issue da fare con la loro stima, il preventivo a finire dello sprint precedente. Uscite: `dati/ruoli.csv` aggiornato, le issue dello sprint e il preventivo di periodo nel Piano di Progetto.
+
+Procedura:
++ Entro l'ultimo giorno dello sprint precedente il Responsabile uscente aggiunge a `dati/ruoli.csv` i turni del nuovo sprint, secondo la tabella dei turni, con una pull request. Così ognuno registra le ore con il nuovo ruolo dal primo giorno.
++ Nella prima riunione ogni membro passa le consegne a chi prende il suo ruolo: le attività del ruolo in corso, le scadenze vicine e ciò che resta da fare. Le issue in corso restano a chi le ha iniziate.
++ Nella stessa riunione il Responsabile entrante propone le issue dello sprint, ognuna con assegnatario, ruolo e stima, entro le ore dei turni. Il gruppo le conferma a verbale.
++ Entro due giorni il Responsabile entrante scrive nel Piano di Progetto il preventivo di periodo: ore e costo per ruolo, dalle stime delle issue confermate.
+
+==== Chiusura
+Quando: l'ultimo giorno dello sprint. Ingressi: `dati/ore.csv`, le issue dello sprint, il preventivo di periodo. Uscite: le issue non fatte tornate da fare, il consuntivo e il preventivo a finire nel Piano di Progetto.
+
+Procedura:
++ Entro l'ultimo giorno ogni membro ha registrato in `dati/ore.csv` tutte le ore dello sprint.
++ Le issue non fatte tornano da fare con la stima residua. Per le issue in corso vale la sezione Issue in corso alla chiusura dello sprint.
++ Il Responsabile uscente calcola da `dati/ore.csv` il consuntivo del periodo, in ore e costo per ruolo, e lo confronta con il preventivo di periodo.
++ Il Responsabile uscente calcola il preventivo a finire: le ore e il costo che restano fino alla consegna, rispetto al preventivo della Dichiarazione degli impegni.
++ Il Responsabile uscente scrive consuntivo e preventivo a finire nel Piano di Progetto, con una pull request aperta prima della retrospettiva, e li presenta nella retrospettiva.
+
+Strumenti: `dati/ruoli.csv`, `dati/ore.csv`, cruscotto, Piano di Progetto, issue.
+
 === Issue in corso alla chiusura dello sprint
 Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata. Fa eccezione solo l'indisponibilità, che segue la sua procedura.
 
@@ -566,7 +590,7 @@ Ogni attività del gruppo è una issue GitHub nella board del progetto. Una issu
 
 La issue passa per gli stati della board: da fare, in corso, fatto. Una issue passa a fatto solo quando soddisfa la Definition of Done. Di norma la chiude l'integrazione della pull request. Le etichette distinguono il ruolo, il documento e il tipo di attività; le crea l'Amministratore.
 
-Dal 2026-11-03 ogni membro registra ogni settimana le ore produttive per ruolo e le ore di orologio in `dati/ore.csv`. Il gruppo norma entro il 2026-11-02 il ciclo dello sprint: preventivo di periodo, consuntivo, retrospettiva e preventivo a finire.
+Dal 2026-11-03 ogni membro registra in `dati/ore.csv` le ore produttive per ruolo e le ore di orologio, al più tardi entro l'ultimo giorno dello sprint. Se si verifica un rischio legato alle stime delle ore, il gruppo può decidere a verbale di registrarle ogni settimana. Preventivo di periodo, consuntivo e preventivo a finire seguono la sezione Apertura e chiusura dello sprint.
 
 === Definition of Done
 La Definition of Done dice quando il lavoro è fatto. Il lavoro che non la soddisfa non è fatto: non esiste uno stato "quasi fatto" e il lavoro non fatto non entra nel valore conseguito del periodo. Fatto non vuol dire approvato: l'approvazione del Responsabile autorizza il rilascio di un documento e viene dopo.
