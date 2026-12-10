@@ -59,7 +59,7 @@ I processi seguono la tassonomia di ISO/IEC 12207:1995, adattata al progetto. Un
 - gli strumenti, con il modo d'uso;
 - le metriche, con codice e definizione.
 
-Le definizioni delle metriche stanno nell'ultima sezione. Le soglie e le misure stanno nel Piano di Qualifica.
+Le definizioni delle metriche stanno nell'ultima sezione. Le soglie stanno solo in `dati/gruppo.toml`, le misure nel Piano di Qualifica.
 
 = Processi primari
 
@@ -298,7 +298,7 @@ Il registro delle modifiche precede l'indice ed è in ordine dalla riga più rec
 - Tabelle e figure sono numerate e hanno una didascalia: sopra per le tabelle, sotto per le figure.
 - I riferimenti web riportano titolo, indirizzo e data di ultimo accesso.
 - Gli standard ISO stanno tra i riferimenti informativi, in una sola versione.
-- Le frasi sono brevi. L'indice di leggibilità di ogni documento resta sopra la soglia fissata nel modello.
+- Le frasi sono brevi. L'indice di leggibilità di ogni documento resta sopra la soglia di `dati/gruppo.toml`.
 - Il lessico segue il regolamento: "Lettera di Presentazione", "Dichiarazione degli impegni", "decisioni prese", "lo sprint".
 
 === Procedura per scrivere un documento con registro
@@ -519,7 +519,61 @@ Il gruppo norma entro il 2027-01-22 i test del prodotto: quali tipi di test si f
 Il gruppo norma entro il 2027-01-22 la validazione dell'MVP: come si accerta con il proponente che il prodotto soddisfa i requisiti (VI-2026-12-01.19).
 
 == Accertamento della qualità
-Il gruppo norma entro il 2026-11-02 la raccolta delle metriche, il cruscotto e il modo in cui le misure guidano le correzioni. Le definizioni delle metriche già in uso stanno nell'ultima sezione.
+
+=== Scopo e aspettative
+L'accertamento della qualità misura processi e prodotti con le metriche della sezione Metriche e usa le misure per correggere il lavoro (VI-2026-12-01.7). Il gruppo si aspetta che per ogni metrica sia chiaro chi la misura, quando e dove registra la misura. Si aspetta anche che nessuna misura fuori soglia resti senza risposta.
+
+=== Raccolta delle misure
+Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli strumenti; l'ultimo giorno dello sprint, prima della retrospettiva, per tutte. Ingressi: i file di `dati/`, la board, le pull request, i verbali, l'esito dei controlli automatici. Uscite: le misure dello sprint nel Piano di Qualifica.
+
+#figure(
+  table(
+    columns: (1fr, 1.1fr, 1fr, 1.3fr),
+    table.header([Metriche], [Chi misura], [Quando], [Dove si registra]),
+    [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10],
+    [Il Responsabile dello sprint],
+    [L'ultimo giorno dello sprint],
+    [Piano di Qualifica],
+
+    [MPC-03, MPC-04, MPC-05],
+    [`strumenti/verifica.py` e workflow `Verifica`],
+    [A ogni pull request e a ogni integrazione],
+    [Esito del workflow su GitHub, poi Piano di Qualifica],
+
+    [Da MPC-11 a MPC-18],
+    [`strumenti/sito.py`],
+    [A ogni integrazione su `main`],
+    [Cruscotto e pagina Pianificazione, poi Piano di Qualifica],
+  ),
+  caption: [Chi misura ogni metrica, quando e dove],
+)
+
+Procedura:
++ L'ultimo giorno dello sprint il Responsabile dello sprint calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
++ Legge le misure degli strumenti: l'esito del workflow `Verifica` su `main` e il cruscotto del giorno.
++ Scrive tutte le misure nel Piano di Qualifica, nella sezione dello sprint, ognuna con la sua soglia quando ne ha una. Segna le misure fuori soglia.
++ Apre la pull request del Piano di Qualifica prima della retrospettiva, dove presenta le misure fuori soglia.
+
+=== Aggiornamento del cruscotto
+Il cruscotto è la pagina del sito con gli indicatori, le loro soglie e le misure da MPC-11 a MPC-18. Nessuno lo scrive a mano: `strumenti/sito.py` lo rigenera a ogni integrazione su `main`, come dice la sezione Rilascio e pubblicazione. Il cruscotto è aggiornato solo se lo sono i file da cui legge:
+- `dati/ore.csv`, dove ogni membro registra le sue ore, come dice la sezione Tracciamento delle attività;
+- `dati/pianificazione.toml`, dove il Responsabile scrive le date effettive di fasi, attività e milestone quando iniziano e quando finiscono;
+- `dati/preventivo.toml` e `dati/ruoli.csv`, con tariffe, ripartizione delle ore e periodi dei ruoli;
+- `dati/gruppo.toml`, con il costo aggiudicato e le soglie.
+
+Un valore sbagliato del cruscotto si corregge nel file da cui viene, con una pull request.
+
+=== Misure fuori soglia
+Quando: una misura è fuori soglia, nel cruscotto, in un avviso dei controlli automatici o nel Piano di Qualifica. Ingressi: la misura e la sua soglia. Uscite: una correzione del prodotto oppure una decisione nella retrospettiva.
+
+Procedura:
++ Chi vede una misura fuori soglia lo scrive su Telegram, con la metrica e il valore.
++ Il Responsabile dello sprint cerca la causa.
++ Se la causa sta in un prodotto, per esempio un documento sotto la soglia di leggibilità, il prodotto si corregge. La correzione entra nella pull request ancora aperta, oppure in una issue di correzione che apre il Responsabile, con assegnatario, ruolo, stima e scadenza.
++ Se la causa sta in un processo, la misura è una fonte di miglioramento. Il Responsabile la porta nella retrospettiva, dove il gruppo apre un ciclo di miglioramento, lo rinvia o lo scarta con una motivazione, come dice la sezione Miglioramento.
++ Il Piano di Qualifica riporta, per ogni misura fuori soglia, la correzione o la decisione che ne è seguita.
+
+Strumenti: `strumenti/verifica.py`, workflow `Verifica`, `strumenti/sito.py` con il cruscotto, Piano di Qualifica, Telegram. Metriche: tutte quelle della sezione Metriche.
 
 == Risoluzione dei problemi
 
@@ -695,7 +749,7 @@ Procedura:
 
 Chi trova una issue fatta che non soddisfa la Definition of Done la riapre e scrive la condizione mancata. Il gruppo modifica la Definition of Done solo con una decisione a verbale, che vale dall'apertura dello sprint successivo.
 
-Strumenti: protezione di `main` su GitHub, configurata dall'Amministratore; modello di pull request `.github/pull_request_template.md`; workflow `Verifica`. Metriche: MPC-06.
+Strumenti: protezione di `main` su GitHub, configurata dall'Amministratore; modello di pull request `.github/pull_request_template.md`; workflow `Verifica`. Metriche: MPC-06, MPC-10.
 
 === Indisponibilità
 Quando: un membro sa di non poter finire una o più issue entro la scadenza. Ingressi: le issue del membro. Uscite: le issue riassegnate o tornate da fare.
@@ -826,11 +880,13 @@ Strumenti: Telegram, verbali, issue con l'etichetta "miglioramento", repository 
 Ogni membro impara uno strumento prima di usarlo nel progetto. La fonte principale è la documentazione ufficiale dello strumento e il `README.md` del repository. Chi conosce già uno strumento prepara una breve sessione per gli altri, nella riunione in cui lo strumento viene adottato. Le lezioni del corso sono la fonte per i processi e i documenti.
 
 = Metriche
-Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici sono unici e non si riusano. Le soglie stanno nel Piano di Qualifica.
+Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici sono unici e non si riusano.
+
+Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i controlli automatici le leggono da lì e il Piano di Qualifica le riporta. I vincoli fissi, come il limite di 95 ore per membro, non sono soglie: li controllano direttamente gli strumenti.
 
 #figure(
   table(
-    columns: (auto, 1.1fr, 1.5fr, 1.3fr, 1fr),
+    columns: (auto, 1fr, 1.4fr, 1fr, 1.5fr),
     table.header([Codice], [Nome], [Formula], [Scopo], [Strumento]),
     [MPC-01],
     [Puntualità dei verbali],
@@ -885,6 +941,62 @@ Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici
     [Tecnologie, librerie e modelli LLM del PoC con una decisione di progettazione accettata / tecnologie, librerie e modelli LLM del PoC],
     [Nessuna scelta tecnologica senza motivazione],
     [`package.json` del prodotto, tabella degli strumenti, cartella `decisioni/`],
+
+    [MPC-10],
+    [Valore conseguito],
+    [Somma, sulle issue fatte nel periodo, della stima in ore × la tariffa del ruolo della issue],
+    [Lavoro fatto misurato con il preventivo, non con le ore spese],
+    [Stima e ruolo delle issue, tariffe di `dati/preventivo.toml`],
+
+    [MPC-11],
+    [Giorni usati e previsti],
+    [Previsti: dall'inizio alla fine previsti. Usati: dall'inizio effettivo alla fine effettiva, oppure a oggi se la voce non è conclusa. Estremi inclusi, per fase e per attività],
+    [Durata reale a confronto con il piano],
+    [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
+
+    [MPC-12],
+    [Ore consumate],
+    [Somma delle ore di `dati/ore.csv` fino a oggi: in totale, per ruolo, per membro, per fase nel suo periodo effettivo e per periodo di `dati/ruoli.csv`],
+    [Lavoro speso],
+    [`strumenti/sito.py`],
+
+    [MPC-13],
+    [Ore previste a oggi],
+    [Somma, sulle fasi con l'inizio previsto entro oggi, delle ore previste della fase × giorni dall'inizio previsto a oggi, al massimo i giorni previsti, / giorni previsti],
+    [Ore che il piano prevede spese fino a oggi],
+    [`strumenti/sito.py`, ore previste di `dati/pianificazione.toml`],
+
+    [MPC-14],
+    [Scostamento delle ore],
+    [(ore consumate − ore previste a oggi) / ore previste a oggi × 100],
+    [Ritmo di lavoro vicino al piano],
+    [`strumenti/sito.py`],
+
+    [MPC-15],
+    [Costo consuntivo],
+    [Somma delle ore consumate × la tariffa del ruolo: in totale, per ruolo e per periodo. Residui: costo preventivato − costo consuntivo e costo aggiudicato − costo consuntivo],
+    [Spesa entro il costo aggiudicato],
+    [`strumenti/sito.py`, tariffe di `dati/preventivo.toml`],
+
+    [MPC-16],
+    [Voci in ritardo],
+    [Attività non concluse oltre la fine prevista o non iniziate oltre l'inizio previsto, più milestone non raggiunte oltre la data prevista],
+    [Ritardi visti subito],
+    [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
+
+    [MPC-17],
+    [Ore per membro],
+    [Ore consumate dal membro / ore della sua ripartizione × 100. Residue: ripartizione − ore consumate],
+    [Nessun membro oltre la sua ripartizione né oltre 95 ore],
+    [`strumenti/sito.py`, ripartizione di `dati/preventivo.toml`],
+
+    [MPC-18],
+    [Avanzamento],
+    [Attività con la fine effettiva / attività, e milestone con la data effettiva / milestone: in totale e per fase],
+    [Lavoro pianificato già concluso],
+    [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
   ),
   caption: [Metriche di processo definite],
 )
+
+Le metriche da MPC-11 a MPC-18 sono le misure del cruscotto e della pagina Pianificazione del sito, con le formule di `strumenti/sito.py`.
