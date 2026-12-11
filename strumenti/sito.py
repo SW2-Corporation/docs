@@ -3,6 +3,7 @@
 Uso: python strumenti/sito.py --out site [--typst percorso]
 
 Vanno sul sito i documenti rilasciati (prima riga del registro = approvazione),
+tutte le versioni approvate precedenti di ogni documento (ai rispettivi URL stabili),
 tutte le lettere, tutti i verbali e tutti i diari di bordo, più le pagine del cruscotto,
 della pianificazione, del gruppo e del glossario.
 Ogni PDF ha la sua pagina di lettura (pdf.js), con lo stesso nome e l'estensione .html.
@@ -12,17 +13,20 @@ import argparse
 import csv
 import datetime
 import html
+import io
 import json
 import math
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 import tomllib
 import unicodedata
 from pathlib import Path
 
-from verifica import RADICE, RUOLI, data_iso, nome_verbale, numero, rilascio, slug
+from verifica import RADICE, RUOLI, data_iso, leggi_csv, nome_verbale, numero, rilascio, slug
 
 ACCENTO_PREDEFINITO = "#d7262f"
 SOTTOTITOLO = "Progetto didattico di Ingegneria del Software, Università degli Studi di Padova"
@@ -630,13 +634,15 @@ def pagina(titolo, testata, corpo, gruppo, logo, accento, dati=None, laterale=""
 """
 
 
-def compila(typst, sorgente, pdf, dati=None):
-    comando = [typst, "compile", "--root", str(RADICE), str(sorgente), str(pdf)]
+def compila(typst, sorgente, pdf, dati=None, radice=None):
+    base = radice or RADICE
+    comando = [typst, "compile", "--root", str(base), str(sorgente), str(pdf)]
     if dati:
         comando += ["--input", f"dati={dati}"]
     esito = subprocess.run(comando, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if esito.returncode != 0:
-        sys.exit(f"errore nella compilazione di {dati or sorgente.relative_to(RADICE).as_posix()}:\n{esito.stderr}")
+        rel = sorgente.relative_to(base).as_posix() if sorgente.is_relative_to(base) else str(sorgente)
+        sys.exit(f"errore nella compilazione di {dati or rel}:\n{esito.stderr}")
 
 
 def lettere(typst, out):
@@ -649,19 +655,112 @@ def lettere(typst, out):
     return voci
 
 
+def _riga_approvazione(campi):
+    if len(campi) != 5:
+        return None
+    versione, data, _, verificatore, descrizione = (c.strip() for c in campi)
+    if not verificatore and descrizione.startswith("Approvazione"):
+        return versione, data
+    return None
+
+
+def approvazioni(percorso):
+    """Tutte le righe di approvazione di un registro, dalla più recente alla più vecchia."""
+    if not percorso.exists():
+        return []
+    return [a for _, campi in leggi_csv(percorso)[1:] if (a := _riga_approvazione(campi))]
+
+
+def _rilascio_da_testo(testo):
+    righe = [r for r in csv.reader(io.StringIO(testo.lstrip("\ufeff"))) if r][1:]
+    return _riga_approvazione(righe[0]) if righe else None
+
+
+def _titolo_documento(sorgente):
+    titolo = re.search(r'titolo:\s*"([^"]+)"', sorgente.read_text(encoding="utf-8-sig"))
+    return titolo[1] if titolo else sorgente.stem
+
+
+def _cerca_commit_approvazioni(registro, versioni):
+    """Mappa (versione, data) -> sha del commit in cui era l'approvazione più recente."""
+    if not versioni:
+        return {}
+    rel = registro.relative_to(RADICE).as_posix()
+    rimaste = set(versioni)
+    trovati = {}
+    # prima lungo la storia principale (--first-parent), poi su tutti i commit per i casi in un solo merge
+    for flag in (["--first-parent"], []):
+        if not rimaste:
+            break
+        log = subprocess.run(
+            ["git", "-C", str(RADICE), "log", *flag, "--format=%H", "--", rel],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if log.returncode != 0:
+            break
+        for sha in reversed(log.stdout.splitlines()):
+            if not rimaste:
+                break
+            mostra = subprocess.run(
+                ["git", "-C", str(RADICE), "show", f"{sha}:{rel}"],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            if mostra.returncode != 0:
+                continue
+            stato = _rilascio_da_testo(mostra.stdout)
+            if stato in rimaste:
+                trovati[stato] = sha
+                rimaste.remove(stato)
+    return trovati
+
+
+def _compila_storici(typst, out, da_storia):
+    per_commit = {}
+    for sha, rel, versione in da_storia:
+        per_commit.setdefault(sha, []).append((rel, versione))
+    for sha, voci in per_commit.items():
+        archivio = subprocess.run(["git", "-C", str(RADICE), "archive", sha], capture_output=True)
+        if archivio.returncode != 0:
+            sys.exit(f"errore nell'estrazione dello snapshot {sha[:7]}:\n{archivio.stderr.decode('utf-8', 'replace')}")
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            with tarfile.open(fileobj=io.BytesIO(archivio.stdout), mode="r:*") as tf:
+                tf.extractall(tmp, filter="data")
+            for rel, versione in voci:
+                sorgente = tmp / rel
+                if not sorgente.is_file():
+                    sys.exit(f"errore: {rel} non presente nello snapshot {sha[:7]}")
+                pdf = f"{_titolo_documento(sorgente).replace(' ', '_')}_v{versione}.pdf"
+                if not (out / pdf).exists():
+                    compila(typst, sorgente, out / pdf, radice=tmp)
+
+
 def documenti(typst, out, cartella):
     rilasciati = []
-    for sorgente in (RADICE / cartella).glob("*.typ"):
+    da_storia = []
+    for sorgente in sorted((RADICE / cartella).glob("*.typ")):
         registro = sorgente.with_name(sorgente.stem + ".registro.csv")
         stato = rilascio(registro) if registro.exists() else None
-        if not stato:
-            continue
-        versione, data = stato
-        titolo = re.search(r'titolo:\s*"([^"]+)"', sorgente.read_text(encoding="utf-8-sig"))
-        titolo = titolo[1] if titolo else sorgente.stem
-        pdf = f"{titolo.replace(' ', '_')}_v{versione}.pdf"
-        compila(typst, sorgente, out / pdf)
-        rilasciati.append((data, titolo, voce(pdf, titolo, f"v{versione}", sotto=f"aggiornato\u00a0il\u00a0{e(data)}")))
+        if stato:
+            versione, data = stato
+            titolo = _titolo_documento(sorgente)
+            pdf = f"{titolo.replace(' ', '_')}_v{versione}.pdf"
+            compila(typst, sorgente, out / pdf)
+            rilasciati.append((data, titolo, voce(pdf, titolo, f"v{versione}", sotto=f"aggiornato\u00a0il\u00a0{e(data)}")))
+        storiche = [a for a in approvazioni(registro) if a != stato]
+        if storiche:
+            commits = _cerca_commit_approvazioni(registro, storiche)
+            mancanti = [a for a in storiche if a not in commits]
+            if mancanti and (RADICE / ".git").exists():
+                elenco = ", ".join(f"v{v}" for v, _ in mancanti)
+                rel_reg = registro.relative_to(RADICE).as_posix()
+                sys.exit(f"errore: approvazioni di {rel_reg} non trovate nella storia Git ({elenco}); "
+                         "verificare che il clone non sia shallow")
+            rel = sorgente.relative_to(RADICE).as_posix()
+            for approvazione in storiche:
+                if sha := commits.get(approvazione):
+                    da_storia.append((sha, rel, approvazione[0]))
+    _compila_storici(typst, out, da_storia)
     # le ultime approvazioni in cima
     rilasciati.sort(key=lambda d: d[1])
     rilasciati.sort(key=lambda d: d[0], reverse=True)
