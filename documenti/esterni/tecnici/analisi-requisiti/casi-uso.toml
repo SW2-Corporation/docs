@@ -573,6 +573,9 @@ passi = [
 id = "UC7.2"
 titolo = "giudizio di rispondenza di un caso d'uso"
 secondari = ["modello"]
+estende = ["UC10"]
+punto = "passo 6"
+condizione = "Il requisito verificato ha almeno un caso d'uso collegato."
 pre = ["Il caso d'uso del progetto ha almeno un elemento delle specifiche collegato."]
 post = ["Il sistema ha registrato il giudizio di rispondenza del caso d'uso, con l'esito di ogni elemento delle specifiche collegato, i passi e gli scenari scoperti, le motivazioni e le citazioni, oppure ha annotato perché non l'ha ottenuto."]
 trigger = "Serve il giudizio di rispondenza di un caso d'uso del progetto."
@@ -756,6 +759,9 @@ passi = [
 id = "UC8.2"
 titolo = "giudizio di implementazione di un requisito"
 secondari = ["modello"]
+estende = ["UC10"]
+punto = "passo 7"
+condizione = "Il requisito verificato è funzionale e ha codice collegato."
 pre = ["Il requisito funzionale del progetto ha codice collegato."]
 post = ["Il sistema ha registrato il giudizio di implementazione del requisito, con esito, descrizione del comportamento del codice, parti del requisito non realizzate, parti di codice non pertinenti, motivazione ed evidenze, oppure ha annotato perché non l'ha ottenuto."]
 trigger = "Serve il giudizio di implementazione di un requisito funzionale del progetto."
@@ -894,7 +900,7 @@ passi = [
 id = "UC10"
 titolo = "verifica di un requisito"
 attori = ["agente"]
-include = ["UC4.1", "UC7.1", "UC7.2", "UC8.1", "UC8.2"]
+include = ["UC4.1", "UC7.1", "UC8.1"]
 diagramma = "UC10"
 pre = ["SpecCheck è installato nel progetto verificato."]
 post = ["Il sistema ha registrato una verifica di un requisito, con ambito il requisito e i casi d'uso collegati, ha aggiornato l'esito corrente del requisito e dei casi d'uso collegati e ha restituito all'agente esiti, motivazioni, evidenze e discrepanze."]
@@ -905,8 +911,8 @@ scenario = [
   "Il sistema raccoglie i casi d'uso del progetto che il requisito dichiara come origine, le parti di codice e i test che lo citano con un marcatore di tracciamento e, come candidati per la deduzione, tutti i casi d'uso del progetto.",
   "Il sistema esegue la deduzione dei collegamenti tra casi d'uso e requisiti (UC7.1).",
   "Il sistema esegue la deduzione del codice collegato ai requisiti (UC8.1).",
-  "Per ogni caso d'uso collegato al requisito il sistema esegue il giudizio di rispondenza (UC7.2), con tutti i requisiti collegati a quel caso d'uso: dichiarati, dedotti in questa verifica o dedotti in verifiche precedenti.",
-  "Se il requisito è funzionale e ha codice collegato, il sistema esegue il giudizio di implementazione (UC8.2).",
+  "Il sistema raccoglie per ciascun caso d'uso collegato al requisito tutti i requisiti collegati: dichiarati, dedotti in questa verifica o dedotti in verifiche precedenti.",
+  "Il sistema riunisce per il requisito le parti di codice e i test collegati, dichiarati con i marcatori o dedotti.",
   "Il sistema calcola gli esiti con le regole delle assunzioni A9 e A14, compresi quelli che non richiedono il modello.",
   "Il sistema ricava dagli esiti avanzamento, discrepanze e avvisi (assunzione A16).",
   "Il sistema registra la verifica di un requisito con data, ambito, esiti, discrepanze e avvisi.",
