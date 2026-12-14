@@ -602,7 +602,7 @@ Le convenzioni di questa sezione e della sezione 5.1 attuano la norma sull'anali
 - *estensione* («extend»): l'estensione interviene in un punto del caso base, il punto di estensione, solo se vale la condizione dichiarata; comportamento e condizione appartengono all'estensione e lo scenario del caso base non la nomina;
 - *generalizzazione*: il caso figlio eredita precondizioni e scenario del padre e ne specializza i passi.
 
-L'inclusione raccoglie un comportamento comune a più casi d'uso, come la lettura degli ingressi (UC4.1), la deduzione dei collegamenti (UC7.1, UC8.1) e i giudizi (UC7.2, UC8.2). Un caso incluso che in certe situazioni non ha nulla da fare, come la deduzione quando ogni caso d'uso e requisito ha collegamenti dichiarati, lo dice nei propri scenari alternativi. Un'elaborazione interna comune a più casi d'uso diventa un caso incluso quando ha scenari alternativi propri, come la lettura degli ingressi; il calcolo degli esiti non ne ha e resta un passo dello scenario.
+L'inclusione raccoglie un comportamento comune a più casi d'uso, come la lettura degli ingressi (UC4.1), la deduzione dei collegamenti (UC7.1, UC8.1) e i giudizi (UC7.2, UC8.2). Quando un giudizio scatta solo al verificarsi di una condizione del caso base, come nella verifica di un requisito (UC10), interviene come estensione. Un caso incluso che in certe situazioni non ha nulla da fare, come la deduzione quando ogni caso d'uso e requisito ha collegamenti dichiarati, lo dice nei propri scenari alternativi. Un'elaborazione interna comune a più casi d'uso diventa un caso incluso quando ha scenari alternativi propri, come la lettura degli ingressi; il calcolo degli esiti non ne ha e resta un passo dello scenario.
 
 Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso: una scelta diversa dell'attore, una rinuncia, un elenco vuoto, un errore che il sistema mostra o registra. Il codice di uno scenario alternativo è il numero del passo in cui comincia seguito da una lettera; l'asterisco indica uno scenario che può cominciare a qualunque passo.
 
@@ -633,14 +633,12 @@ Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso:
 #let punto-di(e, base) = { let p = e.punto; if type(p) == str { p } else { p.at(base) } }
 #let al-punto(p) = if p.starts-with("passi") [ai #p] else [al #p]
 #for e in dati.uc.filter(e => estende-di(e).len() > 0) { assert("punto" in e, message: e.id + ": estensione senza punto di estensione") }
-#let basi-di(u) = (
-  dati.uc.filter(b => b.at("include", default: ()).contains(u.id)).map(b => b.id)
-    + estende-di(u)
-    + if "generalizza" in u { (u.generalizza,) } else { () }
+#let basi-eredita(u) = (
+  estende-di(u) + if "generalizza" in u { (u.generalizza,) } else { () }
 )
 #let attori-di(u) = {
   let propri = u.at("attori", default: ())
-  if propri.len() > 0 { propri } else { basi-di(u).map(b => attori-di(uc-di(b))).flatten() }
+  if propri.len() > 0 { propri } else { basi-eredita(u).map(b => attori-di(uc-di(b))).flatten().dedup() }
 }
 #let secondari-di(u) = u.at("secondari", default: ()) + u.at("include", default: ()).map(i => secondari-di(uc-di(i))).flatten()
 #let nomi-attori(ids) = dati.attore.filter(a => ids.contains(a.id)).map(a => a.nome).join(", ")
@@ -656,15 +654,19 @@ Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso:
 // alternativo, ogni riga finale; le ultime due righe finali formano un solo pezzo.
 #let scheda(u) = {
   let est = estende-di(u)
-  // un caso incluso non ha un attore primario proprio: lo esegue il caso base
-  let incluso = u.at("attori", default: ()).len() == 0 and dati.uc.any(b => b.at("include", default: ()).contains(u.id))
-  let primari = if incluso { () } else { attori-di(u) }
+  let inclusori = dati.uc.filter(b => b.at("include", default: ()).contains(u.id))
+  // un caso incluso non ha un attore primario proprio: lo esegue il caso base; se è anche
+  // un'estensione o una specializzazione, eredita gli attori primari dei casi che estende o specializza
+  let incluso = u.at("attori", default: ()).len() == 0 and inclusori.len() > 0
+  let primari = attori-di(u)
   assert(incluso or primari.len() > 0, message: u.id + ": nessun attore primario")
   let testa = (
     ([Priorità], nomi-priorita.at(priorita-uc(u.id))),
     (
       if primari.dedup().len() > 1 [Attori primari] else [Attore primario],
-      if incluso [nessuno: caso incluso] else [#nomi-attori(primari)],
+      if incluso and primari.len() == 0 [nessuno: caso incluso]
+      else if incluso [#nomi-attori(primari) (come estensione; nessuno come caso incluso)]
+      else [#nomi-attori(primari)],
     ),
   )
   if secondari-di(u).len() > 0 { testa.push(([Attori secondari], nomi-attori(secondari-di(u)))) }
@@ -690,7 +692,6 @@ Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso:
   if figli.len() > 0 { rel.push([Generalizzazione di #figli.map(f => titolo-uc(f.id)).join(", ").]) }
   let estensioni = estensori(u.id).sorted(key: e => int(punto-di(e, u.id).match(regex("\\d+")).text))
   if estensioni.len() > 0 { rel.push([Punti di estensione: #estensioni.map(e => [#punto-di(e, u.id), #titolo-uc(e.id)]).join("; ").]) }
-  let inclusori = dati.uc.filter(b => b.at("include", default: ()).contains(u.id))
   if inclusori.len() > 0 { rel.push([Incluso da #inclusori.map(b => titolo-uc(b.id)).join(", ").]) }
   if rel.len() > 0 { coda.push(([Relazioni], elenco(rel))) }
   let figura-scheda = if "diagramma" in u { u.diagramma } else if u.id.contains(".") { uc-di(u.id.split(".").at(0)).at("diagramma", default: none) }
