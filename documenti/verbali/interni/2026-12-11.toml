@@ -1,0 +1,126 @@
+tipo = "interno"
+data = 2026-12-11
+versione = "1.0.0"
+aggiornato = 2026-12-13
+inizio = "17:30"
+fine = "18:15"
+luogo = "Discord"
+redattore = "David Sirbu"
+verificatore = "Patrizio Eleuteri"
+partecipanti = [
+  "Davide Baraldo",
+  "Matteo Bellato",
+  "Patrizio Eleuteri",
+  "Oussama Mahdi",
+  "Alessandro Paduret",
+  "David Sirbu",
+]
+assenti = []
+titolo = "Uso dell'IA generativa, flessibilità dei ruoli e preparazione della RTB"
+ordine_del_giorno = [
+  "Uso dell'IA generativa nello sviluppo del progetto",
+  "Flessibilità nella rotazione dei ruoli",
+  "Passaggi di stato delle decisioni di progettazione",
+  "Completamento del Piano di Qualifica in vista della RTB",
+]
+
+[[punto]]
+titolo = "Uso dell'IA generativa nello sviluppo del progetto"
+sintesi = """Durante la lezione del 2026-12-11 i docenti hanno confermato che l'uso dell'intelligenza artificiale (IA) generativa è consentito, purché rispetti i principi dell'ingegneria del software. Le Norme di Progetto non regolano ancora l'IA come strumento di lavoro. Il gruppo decide quindi di normarne l'uso."""
+
+[[punto]]
+titolo = "Flessibilità nella rotazione dei ruoli"
+sintesi = """La proposta di rendere i ruoli più flessibili nasce da un suggerimento del committente, emerso con la pubblicazione e la revisione delle candidature. Il gruppo ha inoltre rilevato che la mancanza di un ruolo per due settimane crea difficoltà nel lavoro. Una rotazione più flessibile richiede però di controllare con attenzione le ore consumate da ciascun ruolo, per non superare il preventivo."""
+
+[[punto]]
+titolo = "Passaggi di stato delle decisioni di progettazione"
+sintesi = """Il gruppo si è accorto che la norma sugli stati delle decisioni di progettazione non è stata applicata: le quattro decisioni presenti su main nel repository speccheck sono ancora «proposta». Si apre una issue per sistemarle."""
+
+[[punto]]
+titolo = "Completamento del Piano di Qualifica in vista della RTB"
+sintesi = """Il Piano di Qualifica è tra i documenti richiesti per la RTB. La stesura è iniziata il 2026-11-23 e doveva chiudersi il 2026-12-09, ma il documento non è ancora su main.
+
+Il regolamento chiede tre contenuti: gli obiettivi quantitativi di qualità di prodotto e di processo, la misura del loro raggiungimento tramite il cruscotto, le retrospettive con le iniziative di miglioramento. Le Norme di Progetto vi collocano inoltre le misure di ogni sprint, che senza il documento non si possono registrare.
+
+Per completarlo servono anche le metriche di prodotto, non ancora definite nelle Norme di Progetto (VI-2026-12-01.15), e le soglie delle metriche: dati/gruppo.toml riporta solo quelle della leggibilità e dello scostamento delle ore."""
+
+[[decisione]]
+id = "VI-2026-12-11.1"
+testo = "Aprire un ciclo di miglioramento sull'uso dell'IA generativa. Modifica: le Norme di Progetto regolano l'IA come strumento di supporto; l'autore risponde del risultato e sa spiegarlo, la verifica resta affidata a un altro membro e ogni pull request dichiara lo strumento, l'uso fatto e i controlli svolti. Obiettivo: tutte le pull request integrate dopo l'entrata in vigore della norma hanno la dichiarazione completa. Metrica: quota di pull request con la dichiarazione completa. Verifica: nella retrospettiva del 2026-12-29."
+motivazione = "I docenti ammettono l'IA generativa se si rispettano i principi dell'ingegneria del software. Le norme regolano solo i modelli usati per sviluppare e provare il PoC, non l'IA come strumento di lavoro: senza una regola e una traccia il gruppo non può dimostrare di averli rispettati."
+
+[[decisione]]
+id = "VI-2026-12-11.2"
+testo = "Rendere più flessibile la rotazione dei ruoli, così che nessun ruolo necessario resti scoperto per un intero sprint. La durata dei turni e la nuova matrice di rotazione si decidono nella riunione del 2026-12-15, nel rispetto del preventivo e delle ore per ruolo."
+motivazione = "Con turni di due settimane un ruolo non assegnato manca per tutto lo sprint. La Dichiarazione degli impegni ammette già turni più brevi, con una decisione a verbale."
+
+[[decisione]]
+id = "VI-2026-12-11.3"
+testo = "Verificare le quattro decisioni di progettazione del repository speccheck e portarle ad «accettata», con la data effettiva, prima della candidatura alla RTB. Aggiungere alla lista di controllo dei prodotti di progettazione, nelle Norme di Progetto, la verifica dello stato prima dell'integrazione su main."
+motivazione = "La regola sugli stati esiste già ma non è stata applicata, e la lista di controllo non chiede di verificarla. Per la RTB le scelte tecnologiche devono risultare motivate e accettate."
+
+[[decisione]]
+id = "VI-2026-12-11.4"
+testo = "Completare e verificare il Piano di Qualifica prima della candidatura alla RTB, con gli obiettivi di qualità, le soglie delle metriche e le misure degli sprint conclusi."
+motivazione = "Il documento è richiesto per la RTB e raccoglie le misure previste dalle Norme di Progetto. La fine pianificata, il 2026-12-09, è passata."
+
+[[decisione]]
+id = "VI-2026-12-11.5"
+testo = "Estendere lo sprint 3 di 4 giorni"
+motivazione = "Per permettere l'applicazione di ruoli più flessibili e utilizzo dell'IA già al prossimo sprint, è stato deciso di estendere lo sprint 3 di 4 giorni, nella modalità prevista dalle Norme di Progetto."
+
+[[azione]]
+decisione = "VI-2026-12-11.1"
+descrizione = "Normare l'uso dell'IA generativa nelle Norme di Progetto e nel modello di pull request."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-18
+issue = "#441"
+
+[[azione]]
+decisione = "VI-2026-12-11.2"
+descrizione = "Preparare la proposta sulla durata dei turni e sulla nuova matrice di rotazione dei ruoli."
+assegnatario = "Alessandro Paduret"
+scadenza = 2026-12-18
+issue = "#442"
+
+[[azione]]
+decisione = "VI-2026-12-11.3"
+descrizione = "Portare ad «accettata» le quattro decisioni di progettazione di speccheck."
+assegnatario = "Matteo Bellato"
+scadenza = 2026-12-18
+issue = "#443"
+
+[[azione]]
+decisione = "VI-2026-12-11.3"
+descrizione = "Aggiungere lo stato della decisione alla lista di controllo dei prodotti di progettazione nelle Norme di Progetto."
+assegnatario = "David Sirbu"
+scadenza = 2026-12-18
+issue = "#444"
+
+[[azione]]
+decisione = "VI-2026-12-11.4"
+descrizione = "Creare il Piano di Qualifica per la RTB."
+assegnatario = "Matteo Bellato"
+scadenza = 2026-12-28
+issue = "#446"
+
+[[azione]]
+decisione = "VI-2026-12-11.4"
+descrizione = "Completare in dati/gruppo.toml le soglie delle metriche e leggere da lì quella di CPI e SPI nel Piano di Progetto."
+assegnatario = "Alessandro Paduret"
+scadenza = 2026-12-14
+issue = "#447"
+
+[[azione]]
+decisione = "VI-2026-12-11.5"
+descrizione = "Registrare le ore dello sprint 3 in dati/ore.csv"
+assegnatario = "David Sirbu"
+scadenza = 2026-12-18
+issue = "#451"
+
+[[azione]]
+decisione = "VI-2026-12-11.5"
+descrizione = "Rilevare e sistemare le incongruenze presenti nelle Norme di Progetto"
+assegnatario = "David Sirbu"
+scadenza = 2026-12-18
+issue = "#452"
