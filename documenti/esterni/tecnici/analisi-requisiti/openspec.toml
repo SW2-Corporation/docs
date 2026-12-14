@@ -11,7 +11,7 @@
 #              dalle specifiche.
 #              completa (facoltativo): requisiti del Proof of Concept che citano una funzione
 #              aggiunta da questo change; il testo resta quello, il change li rispetta nei casi nuovi.
-# L'ordine dei change è quello di applicazione.
+# L'ordine dei change segue l'ordine di applicazione.
 
 # --- Capacità ---
 
@@ -164,6 +164,13 @@ perche = "Il Minimum Viable Product legge anche il codice con i marcatori (CO-6,
 casi = ["UC4", "UC4.1"]
 
 [[change]]
+id = "mvp-esecuzione-verifiche"
+consegna = "MVP"
+titolo = "Registrazione ed esiti correnti delle verifiche"
+perche = "La dashboard mostra lo stato della realizzazione (CO-9) solo se le verifiche hanno esiti correnti e uno stato affidabile, anche quando il modello non risponde o il consumo raggiunge il limite, con limiti di dimensione e di consumo configurabili e con modello e consumo registrati (CV-7, A15, A19, A20)."
+casi = ["UC3", "UC5", "UC7", "UC8", "UC9", "UC10"]
+
+[[change]]
 id = "mvp-pre-proposta"
 consegna = "MVP"
 titolo = "Pre-proposta di un change"
@@ -185,6 +192,7 @@ consegna = "MVP"
 titolo = "Verifica tra requisiti e codice"
 perche = "I compiti obbligatori CO-6, CO-7 e CO-8 riguardano tutti i requisiti del progetto: servono il giudizio di implementazione con il suo controllo, la deduzione del codice senza marcatori (A6) e gli esiti che il sistema assegna senza il modello (A14)."
 casi = ["UC8", "UC8.1", "UC8.2"]
+completa = ["RF-56", "RF-57", "RF-58", "RF-76", "RF-78", "RQ-14"]
 
 [[change]]
 id = "mvp-verifica-change"
@@ -201,13 +209,6 @@ titolo = "Verifica di un requisito"
 perche = "L'agente di OpenCode chiede la verifica di un requisito appena ne ha scritto il codice (A25): le discrepanze emergono durante il lavoro e non solo a fine change."
 casi = ["UC10"]
 completa = ["RF-76"]
-
-[[change]]
-id = "mvp-esecuzione-verifiche"
-consegna = "MVP"
-titolo = "Registrazione ed esiti correnti delle verifiche"
-perche = "La dashboard mostra lo stato della realizzazione (CO-9) solo se le verifiche hanno esiti correnti e uno stato affidabile, anche quando il modello non risponde o il consumo raggiunge il limite, con limiti di dimensione e di consumo configurabili (CV-7, A15, A19, A20)."
-casi = ["UC7", "UC8", "UC9", "UC10"]
 
 [[change]]
 id = "mvp-dashboard-dettagli"

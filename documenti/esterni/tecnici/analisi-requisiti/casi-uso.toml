@@ -328,6 +328,7 @@ scenario = [
 ]
 note = [
   "La proposta la scrive OpenSpec: le regole di SpecCheck nella sua configurazione chiedono di riportare la pre-proposta in `proposal.md` (assunzione A17). SpecCheck non scrive i file del change (assunzione A24).",
+  "Il sistema registra con ogni interpretazione il modello linguistico che l'ha formulata e il consumo della richiesta (assunzione A19).",
 ]
 
 [[uc.alternativo]]
