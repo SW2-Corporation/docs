@@ -21,7 +21,7 @@
 # capacita la capacità di OpenSpec del requisito, tra quelle di openspec.toml.
 # change   il change di OpenSpec che realizza il requisito, tra quelli di openspec.toml; la sua
 #          consegna è quella del requisito. Senza change il requisito va alle consegne successive.
-# incremento  l'incremento del documento in cui il requisito è nato (1-4, sezione «Evoluzione del
+# incremento  l'incremento del documento in cui il requisito è nato (1-6, sezione «Evoluzione del
 #          documento»); modificato: gli incrementi in cui sono cambiati testo, priorità o fonti e,
 #          dopo l'incremento che li ha introdotti, il metodo di verifica (2), il nome o il criterio
 #          di verifica (4).
@@ -1474,14 +1474,16 @@ modificato = [2, 3]
 [[req]]
 id = "RF-83"
 sezione = "verifica"
-nome = "Modello e consumo di ogni giudizio"
-testo = "Il sistema registra per ogni giudizio il modello linguistico che lo ha formulato e il consumo della richiesta."
-quando = "un giudizio è registrato"
-allora = "il giudizio riporta il modello linguistico che lo ha formulato e il consumo della richiesta"
+nome = "Modello e consumo di ogni giudizio e interpretazione"
+testo = "Il sistema registra per ogni giudizio e per ogni interpretazione il modello linguistico che li ha formulati e il consumo della richiesta."
+quando = "un giudizio o un'interpretazione sono registrati"
+allora = "riportano il modello linguistico che li ha formulati e il consumo della richiesta"
 priorita = "D"
-fonti = ["C9:CV-7", "A19", "UC7.2", "UC8.2"]
+fonti = ["C9:CV-7", "A19", "UC5", "UC7.2", "UC8.2"]
 capacita = "giudizi"
+change = "mvp-esecuzione-verifiche"
 incremento = 1
+modificato = [6]
 
 [[req]]
 id = "RF-84"
@@ -1493,6 +1495,7 @@ allora = "il riepilogo mostra il modello linguistico usato e il consumo compless
 priorita = "D"
 fonti = ["C9:CV-7", "A19", "UC7", "UC8", "UC9"]
 capacita = "esecuzione-verifiche"
+change = "mvp-esecuzione-verifiche"
 incremento = 1
 modificato = [3]
 
@@ -1643,7 +1646,7 @@ allora = "cambiano l'esito corrente di REQ-4 e quelli dei casi d'uso collegati, 
 priorita = "O"
 fonti = ["C9:CO-9", "A20", "UC10"]
 capacita = "verifica-requisito"
-change = "mvp-verifica-requisito"
+change = "mvp-esecuzione-verifiche"
 incremento = 1
 
 [[req]]
