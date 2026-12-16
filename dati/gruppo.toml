@@ -12,9 +12,23 @@ proponente = "Zucchetti S.p.A."
 costo_aggiudicato = 10330.0   # preventivo ridotto per C9 (VI-2026-11-13.3)
 consegna_prevista = "2027-03-19"  # AAAA-MM-GG
 
+# Soglie delle metriche delle Norme di Progetto. Le percentuali vanno da 0 a 100.
+# Senza soglia: MPC-10, MPC-11, MPC-12, MPC-13 e MPC-18, che sono misure;
+# MPC-15 e MPC-17, che hanno già un limite fisso (costo aggiudicato e 95 ore per membro).
 [soglie]
-gulpease = 40
-scostamento_ore = 10      # cruscotto: scarto massimo, in percentuale, tra ore consumate e ore previste a oggi
+verbali_ore = 48             # MPC-01: ore massime per aprire la pull request del verbale
+pull_request_ore = 48        # MPC-02: ore massime tra apertura e integrazione
+gulpease = 40                # MPC-03: indice minimo
+azioni_tracciate = 100       # MPC-04: percentuale minima
+errori_main = 0              # MPC-05: numero massimo
+issue_riaperte = 5           # MPC-06: percentuale massima
+cicli_verificati = 100       # MPC-07: percentuale minima
+cicli_efficaci = 70          # MPC-08: percentuale minima
+baseline_tecnologica = 100   # MPC-09: percentuale minima
+scostamento_ore = 10         # MPC-14, cruscotto: scarto massimo, in percentuale, tra ore consumate e ore previste a oggi
+voci_in_ritardo = 0          # MPC-16, cruscotto: numero massimo
+cpi = 0.95                   # Piano di Progetto: valore minimo
+spi = 0.95                   # Piano di Progetto: valore minimo
 
 # Un blocco per membro. Altrove il membro si scrive sempre "Nome Cognome".
 [[membro]]

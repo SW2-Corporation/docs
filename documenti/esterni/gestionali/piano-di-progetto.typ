@@ -21,6 +21,9 @@
 #let ore-pb = fase-pb.ore_previste
 #let ore-totali = ripartizione.map(ore-membro).sum()
 
+// soglia di dati/gruppo.toml con la virgola decimale
+#let soglia(nome) = str(gruppo.soglie.at(nome)).replace(".", ",")
+
 #let righe-ore = csv("/dati/ore.csv").slice(1).filter(r => r.len() == 5)
 #let righe-ore-c8 = righe-ore.filter(r => r.at(0).trim() <= "2026-11-13")
 #let righe-ore-pre-c9 = righe-ore.filter(r => r.at(0).trim() <= "2026-11-23")
@@ -331,7 +334,7 @@ Al termine di ogni sprint il Responsabile calcola gli indicatori standard del me
 - *Schedule Variance (SV):* scostamento temporale $S V = E V - P V$. Valori negativi segnalano ritardo rispetto al piano;
 - *Indici di efficienza (CPI e SPI):*
   $ C P I = (E V) / (A C), quad S P I = (E V) / (P V) $
-  Valori inferiori a 0,95 attivano misure correttive sullo sprint successivo.
+  Un CPI inferiore a #soglia("cpi") o un SPI inferiore a #soglia("spi") attiva misure correttive sullo sprint successivo.
 
 Gli indicatori completi dello sprint 2 (`PV`, `EV`, `CV`, `SV`, `CPI`, `SPI`) saranno calcolati a chiusura dello sprint una volta registrate le ore del 2026-11-30 in `dati/ore.csv` (attualmente `AC` = #euro(costo-consuntivo())).
 
