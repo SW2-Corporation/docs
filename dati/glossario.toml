@@ -130,7 +130,7 @@ definizione = "Vista testuale a caratteri presentata da SpecCheck in OpenCode pe
 
 [[voce]]
 termine = "diagramma dei casi d'uso"
-definizione = "Rappresentazione grafica o testuale (in Mermaid o PlantUML) degli attori, dei casi d'uso e delle relative relazioni di associazione, inclusione, estensione e generalizzazione."
+definizione = "Rappresentazione grafica o testuale (in Mermaid) degli attori, dei casi d'uso e delle relative relazioni di associazione, inclusione, estensione e generalizzazione."
 sinonimi = ["diagrammi dei casi d'uso"]
 
 [[voce]]

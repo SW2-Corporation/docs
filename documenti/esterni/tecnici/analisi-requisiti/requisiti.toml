@@ -21,7 +21,7 @@
 # capacita la capacità di OpenSpec del requisito, tra quelle di openspec.toml.
 # change   il change di OpenSpec che realizza il requisito, tra quelli di openspec.toml; la sua
 #          consegna è quella del requisito. Senza change il requisito va alle consegne successive.
-# incremento  l'incremento del documento in cui il requisito è nato (1-6, sezione «Evoluzione del
+# incremento  l'incremento del documento in cui il requisito è nato (1-7, sezione «Evoluzione del
 #          documento»); modificato: gli incrementi in cui sono cambiati testo, priorità o fonti e,
 #          dopo l'incremento che li ha introdotti, il metodo di verifica (2), il nome o il criterio
 #          di verifica (4).
@@ -281,14 +281,14 @@ id = "RF-19"
 sezione = "preparazione"
 nome = "Lettura dei diagrammi nel formato concordato"
 testo = "Il sistema legge i diagrammi dei casi d'uso scritti nel formato concordato per i diagrammi (RV-10) nei file dei casi d'uso e ne ricava gli attori e i casi d'uso, ciascuno con identificativo e nome."
-quando = "un file dei casi d'uso contiene un diagramma nel formato concordato con un attore e il caso d'uso «CU1 Prestito di un libro»"
-allora = "la lettura restituisce l'attore e il caso d'uso con identificativo CU1 e nome «Prestito di un libro»"
+quando = "un file dei casi d'uso contiene un diagramma nel formato concordato con un attore e il caso d'uso «UC1 Prestito di un libro»"
+allora = "la lettura restituisce l'attore e il caso d'uso con identificativo UC1 e nome «Prestito di un libro»"
 priorita = "O"
 fonti = ["C9:CO-1", "A2", "A3", "UC4.1"]
 capacita = "lettura-casi-uso"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [2]
+modificato = [2, 7]
 
 [[req]]
 id = "RF-20"
@@ -347,14 +347,14 @@ id = "RF-24"
 sezione = "preparazione"
 nome = "Testo dei casi d'uso"
 testo = "Il sistema legge il testo dei casi d'uso scritto in Markdown nel formato concordato (RV-11) e associa ogni caso d'uso descritto al caso d'uso dei diagrammi con lo stesso identificativo."
-quando = "un file Markdown ha una sezione «CU1 …» con le voci del formato concordato"
-allora = "la lettura associa quel testo al caso d'uso CU1 dei diagrammi"
+quando = "un file Markdown ha una sezione «UC1 …» con le voci del formato concordato"
+allora = "la lettura associa quel testo al caso d'uso UC1 dei diagrammi"
 priorita = "O"
 fonti = ["C9:CO-2", "A4", "UC4.1"]
 capacita = "lettura-casi-uso"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [2]
+modificato = [2, 7]
 
 [[req]]
 id = "RF-25"
@@ -514,11 +514,11 @@ testo = "Se il progetto usa OpenSpec, lo script di installazione aggiunge alla c
 quando = "lo script di installazione si esegue in un progetto con `openspec/config.yaml`"
 allora = "il file contiene le regole di SpecCheck per `proposal.md`, per il formato dei requisiti e per la verifica del change prima dell'applicazione"
 priorita = "O"
-fonti = ["C9:CO-4", "C9:CV-2", "VE-2026-11-17.2", "VE-2026-11-17.4", "A23", "UC1"]
+fonti = ["C9:CO-4", "C9:CV-2", "VE-2026-11-17.2", "VE-2026-11-17.4", "A5", "A17", "A23", "A35", "UC1"]
 capacita = "installazione"
 change = "mvp-installazione"
 incremento = 2
-modificato = [3]
+modificato = [3, 7]
 
 [[req]]
 id = "RF-127"
@@ -675,10 +675,11 @@ testo = "Il sistema registra come ingresso mancante il `proposal.md` o il `desig
 quando = "un change non archiviato non ha `design.md`"
 allora = "il sistema registra `design.md` come ingresso mancante del change"
 priorita = "O"
-fonti = ["C9:CO-3", "VE-2026-11-17.4", "UC4.1"]
+fonti = ["C9:CO-3", "VE-2026-11-17.4", "A7", "UC4.1"]
 capacita = "controllo-ingressi"
 change = "mvp-lettura-ingressi"
 incremento = 3
+modificato = [7]
 
 
 # --- Requisiti funzionali: dai casi d'uso alla proposta ---
@@ -731,11 +732,11 @@ testo = "Il sistema registra la pre-proposta di un change nella cartella dei ris
 quando = "la pre-proposta del change «aggiungi-restituzione» è pronta"
 allora = "il sistema la registra nella cartella dei risultati con il nome «aggiungi-restituzione»"
 priorita = "O"
-fonti = ["VE-2026-11-17.2", "VE-2026-11-17.4", "A24", "UC5"]
+fonti = ["VE-2026-11-17.2", "VE-2026-11-17.4", "A17", "A24", "UC5"]
 capacita = "pre-proposta"
 change = "mvp-pre-proposta"
 incremento = 2
-modificato = [3]
+modificato = [3, 7]
 
 [[req]]
 id = "RF-137"
@@ -840,10 +841,11 @@ testo = "Il sistema mostra la pre-proposta allo sviluppatore, con l'indicazione 
 quando = "la pre-proposta è registrata"
 allora = "il sistema la mostra con l'indicazione di avviare da essa la proposta di OpenSpec e di dare al change lo stesso nome"
 priorita = "O"
-fonti = ["VE-2026-11-17.2", "UC5"]
+fonti = ["VE-2026-11-17.2", "A17", "A24", "UC5"]
 capacita = "pre-proposta"
 change = "mvp-pre-proposta"
 incremento = 3
+modificato = [7]
 
 
 # --- Requisiti funzionali: verifica ---
@@ -866,14 +868,14 @@ id = "RF-37"
 sezione = "verifica"
 nome = "Verifica di un solo caso d'uso"
 testo = "Il sistema permette allo sviluppatore di limitare la verifica tra casi d'uso e requisiti a un caso d'uso del progetto, indicandone l'identificativo."
-quando = "lo sviluppatore limita la verifica al caso d'uso CU2"
-allora = "la verifica registrata ha come ambito CU2"
+quando = "lo sviluppatore limita la verifica al caso d'uso UC2"
+allora = "la verifica registrata ha come ambito UC2"
 priorita = "D"
 fonti = ["UC7"]
 capacita = "verifica-casi-requisiti"
 change = "mvp-verifica-casi-requisiti"
 incremento = 1
-modificato = [4]
+modificato = [4, 7]
 
 [[req]]
 id = "RF-38"
@@ -907,14 +909,14 @@ id = "RF-40"
 sezione = "verifica"
 nome = "Collegamenti dichiarati verso i casi d'uso"
 testo = "Il sistema collega ogni caso d'uso del progetto ai requisiti che lo dichiarano come origine."
-quando = "un requisito dichiara come origine i casi d'uso CU1 e CU2"
-allora = "nella verifica il requisito è un elemento collegato di CU1 e di CU2, con collegamento dichiarato"
+quando = "un requisito dichiara come origine i casi d'uso UC1 e UC2"
+allora = "nella verifica il requisito è un elemento collegato di UC1 e di UC2, con collegamento dichiarato"
 priorita = "O"
 fonti = ["C9:CO-4", "A6", "UC7", "UC9", "UC10"]
 capacita = "verifica-casi-requisiti"
 change = "poc-verifica-change"
 incremento = 1
-modificato = [3]
+modificato = [3, 7]
 
 [[req]]
 id = "RF-41"
@@ -1425,11 +1427,11 @@ testo = "Il sistema registra come incompleta una verifica in cui il modello ling
 quando = "il modello linguistico non risponde a una richiesta della verifica"
 allora = "la verifica è registrata come incompleta, con il motivo"
 priorita = "O"
-fonti = ["C9:CO-9", "A9", "UC7", "UC8", "UC9", "UC10"]
+fonti = ["C9:CO-9", "A9", "A19", "UC7", "UC8", "UC9", "UC10"]
 capacita = "esecuzione-verifiche"
 change = "mvp-esecuzione-verifiche"
 incremento = 1
-modificato = [2, 3]
+modificato = [2, 3, 7]
 
 [[req]]
 id = "RF-80"
@@ -1769,10 +1771,11 @@ testo = "Nella verifica di un change i casi d'uso da cercare sono quelli della p
 quando = "nessuna pre-proposta è registrata con il nome del change e `proposal.md` ha la sezione dei casi d'uso"
 allora = "i casi d'uso da cercare sono quelli della sezione dei casi d'uso di `proposal.md`"
 priorita = "O"
-fonti = ["C9:CO-4", "VE-2026-11-17.4", "A9", "UC9"]
+fonti = ["C9:CO-4", "VE-2026-11-17.4", "A9", "A17", "UC9"]
 capacita = "verifica-change"
 change = "poc-verifica-change"
 incremento = 3
+modificato = [7]
 
 [[req]]
 id = "RF-156"
@@ -2045,53 +2048,56 @@ id = "RF-107"
 sezione = "esiti"
 nome = "Dettaglio di un caso d'uso"
 testo = "Il sistema mostra su richiesta il dettaglio di un caso d'uso del progetto: identificativo, titolo, file di origine, attori e relazioni letti dai diagrammi, esito corrente con la data della verifica."
-quando = "lo sviluppatore chiede il dettaglio del caso d'uso CU2"
+quando = "lo sviluppatore chiede il dettaglio del caso d'uso UC2"
 allora = "lo sviluppatore vede identificativo, titolo, file di origine, attori e relazioni, esito corrente e data della verifica"
 priorita = "O"
 fonti = ["C9:CO-9", "C9:CV-5", "UC12"]
 capacita = "dettagli"
 change = "mvp-dashboard-dettagli"
 incremento = 1
+modificato = [7]
 
 [[req]]
 id = "RF-108"
 sezione = "esiti"
 nome = "Requisiti collegati nel dettaglio"
 testo = "Il dettaglio di un caso d'uso del progetto mostra per ogni requisito collegato il tipo di collegamento, dichiarato o dedotto, l'esito, la motivazione e le citazioni."
-quando = "il caso d'uso CU2 ha un requisito dichiarato e uno dedotto"
+quando = "il caso d'uso UC2 ha un requisito dichiarato e uno dedotto"
 allora = "il dettaglio mostra per ciascuno il tipo di collegamento, l'esito, la motivazione e le citazioni"
 priorita = "O"
 fonti = ["C9:CO-5", "C9:CV-5", "UC12"]
 capacita = "dettagli"
 change = "mvp-dashboard-dettagli"
 incremento = 1
+modificato = [7]
 
 [[req]]
 id = "RF-109"
 sezione = "esiti"
 nome = "Passi non riportati nel dettaglio"
 testo = "Il dettaglio di un caso d'uso del progetto mostra i passi e gli scenari che nessun requisito riporta."
-quando = "lo scenario 2a di CU2 non è riportato da alcun requisito"
-allora = "il dettaglio di CU2 lo mostra tra i passi e gli scenari non riportati"
+quando = "lo scenario 2a di UC2 non è riportato da alcun requisito"
+allora = "il dettaglio di UC2 lo mostra tra i passi e gli scenari non riportati"
 priorita = "O"
 fonti = ["C9:CO-5", "C9:CV-5", "UC12"]
 capacita = "dettagli"
 change = "mvp-dashboard-dettagli"
 incremento = 1
+modificato = [7]
 
 [[req]]
 id = "RF-110"
 sezione = "esiti"
 nome = "Esito sul codice nel dettaglio di un caso d'uso"
 testo = "Il dettaglio di un caso d'uso del progetto mostra per ogni requisito collegato l'esito corrente sul codice."
-quando = "un requisito collegato a CU2 ha un esito corrente sul codice"
-allora = "il dettaglio di CU2 lo mostra accanto al requisito"
+quando = "un requisito collegato a UC2 ha un esito corrente sul codice"
+allora = "il dettaglio di UC2 lo mostra accanto al requisito"
 priorita = "O"
 fonti = ["C9:CO-9", "UC12"]
 capacita = "dettagli"
 change = "mvp-dashboard-dettagli"
 incremento = 1
-modificato = [3]
+modificato = [3, 7]
 
 [[req]]
 id = "RF-111"
