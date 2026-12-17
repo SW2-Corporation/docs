@@ -35,6 +35,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
 - #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulle issue in corso alla chiusura dello sprint, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme, sul Glossario e sulle parti superate delle norme, di normare l'analisi dei requisiti, la progettazione, l'analisi dei rischi e la gestione dei problemi, apertura e chiusura dello sprint, gli incontri di avanzamento e la candidatura alle revisioni, di rinviare le norme su test, validazione, versione e rilascio del prodotto e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.2, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.8, VI-2026-12-01.9, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.18, VI-2026-12-01.19, VI-2026-12-01.20).
+- #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con le decisioni sull'uso dell'IA generativa e sullo stato delle decisioni di progettazione (VI-2026-12-11.1, VI-2026-12-11.3).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -445,11 +446,11 @@ Ogni commit porta l'identità git del membro, con nome e cognome. Il messaggio �
 
 === Pull request
 Procedura:
-+ L'autore apre la pull request verso `main`. Il titolo dice cosa cambia. La descrizione cita la issue nella forma `Closes #N`, così l'integrazione la chiude, e riporta il contenuto della modifica e come verificarla.
++ L'autore apre la pull request verso `main`. Il titolo dice cosa cambia. La descrizione cita la issue nella forma `Closes #N`, così l'integrazione la chiude, e riporta il contenuto della modifica, come verificarla e la dichiarazione della sezione Uso dell'IA generativa.
 + Per ogni documento con versione la descrizione dice come cambia la versione se la verifica è positiva, cioè X, Y o Z, con la regola del tipo di documento che lo giustifica, oppure che il documento è nuovo. La nuova versione non si scrive ancora: un verbale o un diario nuovo nasce alla 1.0.0 già all'apertura.
 + I controlli automatici devono risultare verdi. Un errore si corregge nel contenuto, mai nel controllo.
 + L'autore chiede la verifica a un membro diverso da sé. Per un documento, per il codice e per le decisioni di progettazione del prodotto è un Verificatore, per il sito e gli strumenti l'Amministratore o un Verificatore.
-+ Il verificatore controlla la modifica con la #g("Definition of Done"), compreso il cambio di versione dichiarato, e scrive l'esito come revisione della pull request: positivo oppure con le modifiche richieste. Se la pull request modifica un documento con versione, l'esito positivo è un commento e l'approvazione viene dopo l'ultimo commit.
++ Il verificatore controlla la modifica con la #g("Definition of Done"), compresi il cambio di versione dichiarato e la dichiarazione d'uso dell'IA, e scrive l'esito come revisione della pull request: positivo oppure con le modifiche richieste. Se la pull request modifica un documento con versione, l'esito positivo è un commento e l'approvazione viene dopo l'ultimo commit.
 + A esito positivo l'autore aggiorna il branch con `main`. Poi scrive nell'ultimo commit la nuova versione, la data dell'ultimo aggiornamento e, per un documento con registro, la riga del registro: così il numero segue l'ordine di integrazione. Se prima dell'integrazione entra su `main` un'altra modifica dello stesso documento, l'autore ripete questo passo.
 + Il verificatore controlla che l'ultimo commit scriva la versione dichiarata, dopo quella su `main`. Approva la pull request e la integra con un commit di merge, senza riscrivere la storia.
 + L'integrazione chiude la issue collegata.
@@ -501,6 +502,7 @@ Il verificatore controlla una decisione di progettazione con questa lista, che r
 + Per una scelta di tecnologia, la decisione riporta la versione provata. Le fonti riportano la prova nel PoC, con il link, il comando che la ripete e la versione degli strumenti usati solo nella prova.
 + La decisione sull'architettura del PoC cita il perimetro dell'Analisi dei Requisiti, e ogni componente serve ad almeno uno dei suoi casi d'uso.
 + I diagrammi passano il controllo con mermaid-cli e nelle immagini rispettano la notazione.
++ Durante la verifica lo stato è "proposta". Dopo l'esito positivo e prima dell'integrazione su `main` è "accettata", con la data. Se la decisione ne sostituisce un'altra, lo stato di quella è "sostituita", con il numero della nuova (VI-2026-12-11.3).
 
 Il verificatore scrive l'esito nella pull request, punto per punto, con le correzioni richieste.
 
@@ -530,7 +532,7 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
   table(
     columns: (1fr, 1.1fr, 1fr, 1.3fr),
     table.header([Metriche], [Chi misura], [Quando], [Dove si registra]),
-    [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10],
+    [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10, MPC-19],
     [Il Responsabile dello sprint],
     [L'ultimo giorno dello sprint],
     [Piano di Qualifica],
@@ -804,6 +806,9 @@ Strumenti: Telegram, issue.
 
     [bash], [Esecuzione dello script `installa.sh` su Linux e macOS; su Windows si usa il bash di Git], [--],
 
+    [Claude], [Strumento di IA generativa di Anthropic, di supporto al lavoro secondo la sezione Uso dell'IA generativa. Il modello usato si scrive nella pull request], [--],
+    [Gemini], [Strumento di IA generativa di Google, con le stesse regole di Claude], [--],
+
     [Discord], [Riunioni], [--],
     [Telegram], [Coordinamento interno], [--],
     [Casella email del gruppo], [Comunicazioni con proponenti e docenti], [--],
@@ -816,6 +821,28 @@ Ogni membro installa Git, Typst e Python, clona il repository della documentazio
 Per il repository del prodotto ogni membro installa anche Node.js 26. Il file `.npmrc` del repository contiene `engine-strict=true`, così npm non installa le dipendenze con una versione di Node.js diversa. Nel clone il membro esegue `npm ci`, che installa OpenCode, la CLI di OpenSpec, TypeScript e `@types/node` nelle versioni della tabella. Avvia OpenCode dal clone con `npm run opencode`, che usa la versione fissata e non un'eventuale installazione globale. Il file `README.md` del repository del prodotto spiega i comandi.
 
 Chi introduce uno strumento nuovo scrive prima la norma che ne regola l'uso in questo documento. Uno strumento usato solo in una prova, che il repository non installa, non entra nella tabella: lo riportano, con la versione, il resoconto della prova e le fonti della decisione di progettazione che la cita.
+
+=== Uso dell'IA generativa
+Quando: ogni volta che un membro usa uno strumento di intelligenza artificiale (IA) generativa per produrre, modificare o verificare un prodotto del gruppo. Ingressi: la issue con i criteri di accettazione. Uscite: il prodotto verificato e la dichiarazione d'uso nella pull request.
+
+L'IA è uno strumento di supporto: non sostituisce l'autore né il verificatore (VI-2026-12-11.1). Questa sezione riguarda l'IA come strumento di lavoro. I modelli LLM usati da SpecCheck e nelle sue prove seguono la sezione Codifica del PoC.
+
+Regole:
+- Si usano solo gli strumenti di IA della tabella degli strumenti.
+- L'autore risponde del risultato come se lo avesse scritto da solo: lo rilegge per intero, lo corregge e sa spiegarne ogni parte.
+- Requisiti, decisioni e scelte di progettazione restano al gruppo. L'IA può proporre alternative, ma non è una fonte: ogni affermazione si controlla sulla fonte originale.
+- La verifica resta affidata a un membro diverso dall'autore. Il verificatore può usare l'IA come aiuto, ma controlla il prodotto di persona e risponde dell'esito.
+- Il codice prodotto con l'IA segue le stesse regole di codifica e supera gli stessi test.
+- Allo strumento non si danno segreti, corrispondenza privata né dati personali. La regola vale anche per i file che lo strumento legge da solo.
+
+Procedura:
++ L'autore usa lo strumento, poi rilegge il risultato e lo prova o lo confronta con le fonti.
++ Nella pull request l'autore compila la dichiarazione d'uso: strumento e modello, uso fatto con le parti interessate, controlli svolti sul risultato. Se non ha usato l'IA scrive "nessun uso".
++ Il verificatore controlla che la dichiarazione sia completa e può chiedere all'autore di spiegare qualunque parte. Senza dichiarazione completa non approva la pull request.
+
+La dichiarazione è obbligatoria per ogni pull request integrata dopo l'entrata di questa norma su `main`, anche se aperta prima.
+
+Strumenti: strumenti di IA della tabella, modello di pull request. Metriche: MPC-19.
 
 == Miglioramento
 
@@ -995,6 +1022,12 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
     [Attività con la fine effettiva / attività, e milestone con la data effettiva / milestone: in totale e per fase],
     [Lavoro pianificato già concluso],
     [`strumenti/sito.py`, date di `dati/pianificazione.toml`],
+
+    [MPC-19],
+    [Uso dell'IA dichiarato],
+    [Pull request integrate nel periodo con la dichiarazione d'uso dell'IA completa / pull request integrate nel periodo × 100, nei repository della documentazione e del prodotto],
+    [Uso dell'IA tracciato e verificato],
+    [Descrizioni delle pull request su GitHub],
   ),
   caption: [Metriche di processo definite],
 )
