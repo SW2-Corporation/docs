@@ -6,8 +6,8 @@
 
 # Versione e data dell'ultima modifica, come nei verbali: il glossario nasce alla 1.0.0 e ogni
 # modifica verificata fa crescere Y se aggiunge, toglie o cambia una voce, Z negli altri casi.
-versione = "1.2.0"
-aggiornato = 2026-12-01
+versione = "1.3.0"
+aggiornato = 2026-12-17
 
 [[voce]]
 termine = "Definition of Done"

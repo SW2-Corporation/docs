@@ -271,9 +271,9 @@ Il testo richiama i riferimenti con la loro sigla: N per i normativi, I per gli 
 #elenco-riferimenti("N", (
   rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-11-16"),
   rif-web("Capitolato C9 - SpecCheck: sviluppo di skill per OpenCode per la verifica della tracciabilità end-to-end da casi d’uso a requisiti e codice sorgente, Zucchetti S.p.A.", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-16"),
-  rif-web([#rif-doc("Norme di Progetto", "0.19.0"), nel repository della documentazione del gruppo], "https://github.com/SW2-Corporation/docs", "2026-12-16"),
+  rif-web([#rif-doc("Norme di Progetto", "0.20.0"), nel repository della documentazione del gruppo], "https://github.com/SW2-Corporation/docs", "2026-12-17"),
   [Verbale interno del 2026-11-13, v1.0.0 del 2026-11-15, sul sito della documentazione del gruppo, con le decisioni da VI-2026-11-13.1 a VI-2026-11-13.4],
-  [#rif-doc("Glossario", "1.3.0") del 2026-12-16, nel repository della documentazione del gruppo],
+  [#rif-doc("Glossario", "1.3.0") del 2026-12-17, nel repository della documentazione del gruppo],
   [Verbale esterno del 2026-11-17 con Zucchetti S.p.A., v1.0.1 del 2026-11-19, approvato con firma il 2026-11-19, sul sito della documentazione del gruppo, con le decisioni da VE-2026-11-17.1 a VE-2026-11-17.8],
   [Verbale esterno del 2026-11-26 con Zucchetti S.p.A., v1.0.1 del 2026-12-12, approvato con firma il 2026-11-30, sul sito della documentazione del gruppo, con le decisioni da VE-2026-11-26.1 a VE-2026-11-26.5],
 ))
