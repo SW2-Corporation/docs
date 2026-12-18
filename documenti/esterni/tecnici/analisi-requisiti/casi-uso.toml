@@ -219,9 +219,9 @@ note = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Manca la configurazione della verifica"
+titolo = "2a. La configurazione della verifica manca o non è valida"
 passi = [
-  "Il sistema lo indica, rimanda a come crearla e termina.",
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina.",
 ]
 
 [[uc]]
@@ -247,6 +247,12 @@ note = [
 titolo = "1a. Manca la configurazione della verifica"
 passi = [
   "Il sistema annota che la configurazione della verifica manca e termina senza leggere altri file.",
+]
+
+[[uc.alternativo]]
+titolo = "1b. La configurazione della verifica non è valida"
+passi = [
+  "Il sistema annota i motivi per cui la configurazione della verifica non è valida e termina senza leggere altri file (assunzione A7).",
 ]
 
 [[uc.alternativo]]
@@ -344,9 +350,15 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Manca la configurazione della verifica"
+titolo = "1c. Il nome indicato per il change non è valido"
 passi = [
-  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una pre-proposta.",
+  "Il sistema ne indica il motivo e termina senza registrare una pre-proposta (assunzione A17).",
+]
+
+[[uc.alternativo]]
+titolo = "2a. La configurazione della verifica manca o non è valida"
+passi = [
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una pre-proposta.",
 ]
 
 [[uc.alternativo]]
@@ -474,9 +486,9 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Manca la configurazione della verifica"
+titolo = "2a. La configurazione della verifica manca o non è valida"
 passi = [
-  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una verifica.",
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
@@ -667,9 +679,9 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Manca la configurazione della verifica"
+titolo = "2a. La configurazione della verifica manca o non è valida"
 passi = [
-  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una verifica.",
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
@@ -843,9 +855,9 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Manca la configurazione della verifica"
+titolo = "2a. La configurazione della verifica manca o non è valida"
 passi = [
-  "Il sistema lo indica, rimanda a come crearla e termina senza registrare una verifica.",
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
@@ -931,13 +943,13 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Manca la configurazione della verifica"
+titolo = "2a. La configurazione della verifica manca o non è valida"
 passi = [
-  "Il sistema restituisce all'agente l'indicazione che manca la configurazione della verifica, con il rimando a come crearla, e termina senza registrare una verifica.",
+  "Il sistema lo indica all'agente, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
-titolo = "2b. Non si legge alcun requisito o alcun file di codice"
+titolo = "2b. Non si legge alcun caso d'uso, alcun requisito o alcun file di codice"
 passi = [
   "Il sistema restituisce all'agente l'indicazione dell'ingresso mancante e termina senza registrare una verifica.",
 ]
@@ -975,9 +987,9 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "9a. Il requisito è modificato da un change non archiviato"
+titolo = "9a. Il requisito è modificato o rimosso da un change non archiviato"
 passi = [
-  "Il sistema registra l'avviso «modifica in corso», con il nome del change, al posto della discrepanza «requisito non conforme» (assunzione A16).",
+  "Il sistema registra l'avviso «modifica in corso», con il nome del change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
 ]
 
 # --- Consultazione degli esiti ---
@@ -1070,6 +1082,12 @@ passi = [
 titolo = "1b. Lo sviluppatore chiede il dettaglio dal terminale, fuori da OpenCode"
 passi = [
   "Il sistema mostra lo stesso contenuto nel terminale.",
+]
+
+[[uc.alternativo]]
+titolo = "3a. Il caso d'uso non ha un giudizio di rispondenza"
+passi = [
+  "Il sistema mostra l'esito corrente e il motivo per cui il giudizio manca.",
 ]
 
 [[uc]]
