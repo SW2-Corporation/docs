@@ -165,7 +165,7 @@ La pagina `cruscotto.html` risponde a una domanda: il progetto è sotto controll
 - **Sotto controllo?** Quattro indicatori, ognuno con l'esito (sotto controllo, fuori soglia, da misurare) e la sua soglia:
   - costo: il costo consuntivo non supera il costo aggiudicato (`costo_aggiudicato` di `dati/gruppo.toml`) o, prima dell'aggiudicazione, il costo preventivato;
   - ore rispetto al previsto: le ore consumate fino a oggi restano entro ±`scostamento_ore` per cento dalle ore previste a oggi (`[soglie]` di `dati/gruppo.toml`). Le ore previste a una data sono le `ore_previste` delle fasi di `dati/pianificazione.toml`, distribuite in modo uniforme sui giorni previsti di ogni fase;
-  - tempi: nessuna attività né milestone in ritardo;
+  - tempi: le attività e le milestone in ritardo non superano `voci_in_ritardo` (`[soglie]` di `dati/gruppo.toml`);
   - ore per membro: nessuno oltre le ore della sua ripartizione in `dati/preventivo.toml` né oltre 95 ore.
 - **Ore e costi**: ore e costo preventivati, dalla ripartizione di `dati/preventivo.toml`, e consuntivi, dalle righe di `dati/ore.csv` alle tariffe del preventivo. Sono riportati in totale, per ruolo e per membro, con il residuo e il costo aggiudicato.
 - **Andamento delle ore**: ore consumate e previste cumulate, un punto a settimana, con il totale del preventivo e la linea di oggi. Il puntatore o le frecce mostrano i valori di ogni punto, che stanno anche nella tabella sotto il grafico.
