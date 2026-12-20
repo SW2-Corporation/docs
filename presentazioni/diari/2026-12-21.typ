@@ -7,7 +7,7 @@
   evento: "Diario di bordo",
   data: "2026-12-21",
   versione: "1.0.0",
-  aggiornato: "2026-12-19",
+  aggiornato: "2026-12-20",
   titolo: "Da 2026-12-14 a 2026-12-20",
 )
 
@@ -17,36 +17,35 @@
     column-gutter: 1.5cm,
     [
       *Fatto*
-      - Norme: IA generativa e decisioni di progettazione (\#441, \#444)
-      - Analisi dei Requisiti: UC7.2/UC8.2, roadmap OpenSpec, riferimenti e assunzioni (\#404, \#454, \#461)
-      - PoC 0.1.1 e progettazione della lettura degli ingressi (\#445, \#376)
-      - Verbale esterno 2026-11-26 di Zucchetti (PR \#371); sprint 3 esteso al 2026-12-18
+      - Norme: uso dell'IA e stato delle decisioni (\#441, \#444)
+      - Analisi dei Requisiti: UC10, change e assunzioni (\#404, \#454, \#461)
+      - PoC 0.1.1 (\#445) e decisione 05 sulla lettura degli ingressi dell'MVP (\#376)
+      - In verifica: 20 pull request di speccheck, quasi tutte sulla decisione 05 (\#456, \#457, \#468--\#484)
     ],
     [
       *Da fare*
-      - 2026-12-28: Piano di Qualifica per la RTB (\#446)
-      - 2026-12-29 -- 2027-02-08 (sprint 5--7): intensità ridotta per la sessione d'esami, circa 3 h settimanali a persona
-      - 2027-01-08: colloquio RTB con Vardanega, se il semaforo del prof. Cardin è verde
+      - 2026-12-28: Piano di Qualifica (\#446), da cui dipende la nuova data della candidatura alla RTB
+      - 2026-12-29: retrospettiva, con la verifica della norma sull'IA (VI-2026-12-11.1)
+      - 2026-12-29 -- 2027-02-08 (sprint 5--7): sessione d'esami, circa 3~h settimanali a persona
     ],
   )
 ]
 
 #slide(titolo: "Difficoltà e dubbi")[
   *Difficoltà*
-  - La candidatura alla RTB, prevista per il 2026-12-11, non risulta ancora presentata: manca il Piano di Qualifica (\#446). Oggi era previsto il semaforo del prof. Cardin
-  - Sei azioni del verbale del 2026-12-11 sono scadute (2026-12-18) e restano aperte: ruoli/ore (\#463, \#451, PR \#465), turni (\#442), decisioni (\#443), soglie (\#447, PR \#459), incongruenze (\#452)
-  - In speccheck restano 23 pull request aperte in attesa di verifica, con un solo Verificatore nello sprint 3: la coda si allunga
+  - La candidatura alla RTB, prevista il 2026-12-11, aspetta il Piano di Qualifica (\#446) e non ha una nuova data: slitta anche il semaforo del prof. Cardin, previsto il 2026-12-21
+  - Cinque azioni del verbale del 2026-12-11 sono scadute e ancora aperte: turni (\#442), decisioni (\#443), soglie (\#447), ore (\#451), incongruenze delle Norme (\#452)
+  - In speccheck 22 pull request attendono la verifica, 20 di Davide Baraldo aperte il 2026-12-18; dopo il 2026-12-14 non si è integrato nulla
 
   *Dubbi*
-  - Con la candidatura ancora da presentare, il colloquio RTB con Vardanega del 2027-01-08 resta confermato, o si sposta insieme al semaforo?
+  - Le metriche di prodotto misurano la quota di discrepanze note che SpecCheck trova nel progetto di prova, ma il modello LLM non risponde sempre allo stesso modo: basta la media di più esecuzioni, o serve una soglia anche sulla variabilità?
 ]
 
 #slide(titolo: "Situazione di gruppo e costi")[
   *Situazione di gruppo*
-  - Davide Baraldo è Responsabile dal 2026-12-19 per lo sprint 4; i nuovi periodi non sono ancora su main (pull request \#465)
-  - Nello sprint 4 ci sono due Verificatori, Matteo Bellato e Oussama Mahdi, per smaltire la coda delle verifiche
+  - Sprint 3 prolungato fino al 2026-12-18; nello sprint 4 Davide Baraldo è Responsabile, Matteo Bellato e Oussama Mahdi sono i due Verificatori per la coda delle verifiche (turni nella PR \#465, non ancora su main)
 
   *Costi e avanzamento*
-  - Costo registrato: #euro(costo-consuntivo()) su #euro(costo-aggiudicato) totali (ore registrate fino al 2026-11-29)
-  - Analisi dei Requisiti e PoC avanzano; per la RTB mancano il Piano di Qualifica, le decisioni accettate di speccheck e l'aggiornamento di ruoli e ore
+  - Costo registrato: #euro(costo-consuntivo()) su #euro(costo-aggiudicato) totali, ma le ore registrate si fermano al 2026-11-29: mancano quelle dal 2026-11-30 in poi (\#451)
+  - PoC completo (0.1.1) e codice dell'MVP in verifica; per la RTB mancano Piano di Qualifica, decisioni di progettazione accettate e incontro con Zucchetti
 ]
