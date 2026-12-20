@@ -1,10 +1,11 @@
+import re
 import shutil
 import tempfile
 import textwrap
 import unittest
 from pathlib import Path
 
-from verifica import Verifica, gulpease, testo_leggibile
+from verifica import SOGLIE, Verifica, gulpease, testo_leggibile
 
 GRUPPO = """\
 [gruppo]
@@ -21,7 +22,19 @@ costo_aggiudicato = 0.0
 consegna_prevista = ""
 
 [soglie]
+verbali_ore = 48
+pull_request_ore = 48
 gulpease = 40
+azioni_tracciate = 100
+errori_main = 0
+issue_riaperte = 5
+cicli_verificati = 100
+cicli_efficaci = 70
+baseline_tecnologica = 100
+scostamento_ore = 10
+voci_in_ritardo = 0
+cpi = 0.95
+spi = 0.95
 
 [[membro]]
 nome = "Anna"
@@ -433,12 +446,22 @@ class TestOre(Base):
 
 
 class TestGruppo(Base):
-    def test_soglia_dello_scostamento(self):
-        self.scrivi("dati/gruppo.toml", GRUPPO.replace("gulpease = 40", "gulpease = 40\nscostamento_ore = 7.5"))
-        self.assertEqual(self.codici(), [])
-        for valore in ('"10%"', "0", "150"):
-            self.scrivi("dati/gruppo.toml", GRUPPO.replace("gulpease = 40", f"gulpease = 40\nscostamento_ore = {valore}"))
-            self.assertEqual(self.codici(), ["E-DATI"])
+    def test_soglie_mancanti(self):
+        for nome in SOGLIE:
+            with self.subTest(nome):
+                self.scrivi("dati/gruppo.toml", re.sub(rf"(?m)^{nome} = .*\n", "", GRUPPO))
+                self.assertEqual(self.codici(), ["E-DATI"])
+
+    def test_valori_delle_soglie(self):
+        casi = {"scostamento_ore": (["7.5", "100"], ['"10%"', "0", "150"]),
+                "cicli_efficaci": (["0", "62.5"], ["-1", "101", "true"]),
+                "voci_in_ritardo": (["0", "2"], ["-1", "1.5"]),
+                "cpi": (["0.9", "1"], ['"0,95"', "0", "nan", "inf"])}
+        for nome, (validi, errati) in casi.items():
+            for valore in validi + errati:
+                with self.subTest(nome, valore=valore):
+                    self.scrivi("dati/gruppo.toml", re.sub(rf"(?m)^{nome} = .*$", f"{nome} = {valore}", GRUPPO))
+                    self.assertEqual(self.codici(), [] if valore in validi else ["E-DATI"])
 
 
 class TestRuoli(Base):
