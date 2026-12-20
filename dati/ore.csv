@@ -20,3 +20,30 @@ data,membro,ruolo,ore,riferimento
 2026-11-29,David Sirbu,Programmatore,2.5,#157 prove PoC su codice TypeScript con OpenCode
 2026-11-29,Davide Baraldo,Verificatore,1,Verifica bozza PdP (#131) e avanzamento sprint
 2026-11-29,Oussama Mahdi,Responsabile,0.5,Diario di bordo 2026-11-30
+2026-11-30,Matteo Bellato,Analista,2.5,#141 struttura dei file dei casi d'uso e UC1 (speccheck PR #1)
+2026-11-30,Oussama Mahdi,Responsabile,2,#131 Piano di Progetto (PR #200) e approvazione DdI (PR #163)
+2026-11-30,David Sirbu,Programmatore,3,Skill di confronto e prove del PoC su TypeScript (speccheck PR #2 e #3)
+2026-11-30,Alessandro Paduret,Amministratore,1,Copertina con capitolato e proponente (PR #164)
+2026-11-30,Davide Baraldo,Verificatore,1,Verifica delle PR #160 e #163
+2026-12-02,Matteo Bellato,Progettista,3,Norma della progettazione (PR #197) e verbale 2026-12-01 (PR #195)
+2026-12-02,Oussama Mahdi,Analista,2,Norme per l'Analisi dei Requisiti (PR #196)
+2026-12-03,Patrizio Eleuteri,Verificatore,4,Verifica delle PR delle Norme di Progetto e dell'Analisi dei Requisiti
+2026-12-04,Oussama Mahdi,Analista,5,Prima bozza dell'Analisi dei Requisiti e Piano di Progetto (PR #199 e #200)
+2026-12-05,Matteo Bellato,Progettista,4,Decisioni di progettazione e architettura del PoC (speccheck PR #12)
+2026-12-06,Davide Baraldo,Programmatore,5,Codice del PoC e lettura degli ingressi (speccheck)
+2026-12-07,David Sirbu,Amministratore,3,Ruoli dello sprint 3 e Norme su versioni e installazione (PR #224 #225 e #226)
+2026-12-08,Patrizio Eleuteri,Verificatore,6,Verifica delle PR del codice del PoC (speccheck)
+2026-12-09,Matteo Bellato,Progettista,4,Decisione 04: comando senza modello e blocco delle scritture (speccheck PR #69)
+2026-12-09,Alessandro Paduret,Responsabile,3,Norme su sprint e rischi (PR #248-#256)
+2026-12-09,David Sirbu,Amministratore,2,Norme su Glossario e qualità (PR #257 e #275)
+2026-12-10,Davide Baraldo,Programmatore,8,Codice e test dell'MVP (speccheck)
+2026-12-11,Patrizio Eleuteri,Verificatore,6,Verifica delle PR del codice e dei test dell'MVP (speccheck)
+2026-12-13,Davide Baraldo,Programmatore,6,Test dei casi limite e README dell'MVP (speccheck)
+2026-12-13,Oussama Mahdi,Analista,5,Analisi dei Requisiti: UC10 e roadmap OpenSpec (PR #405 e #455)
+2026-12-14,Matteo Bellato,Progettista,5,Decisioni 05 e 06: lettura degli ingressi e installazione (speccheck PR #229 e #232)
+2026-12-14,Alessandro Paduret,Responsabile,1,Diario di bordo 2026-12-14 (PR #450)
+2026-12-14,David Sirbu,Amministratore,1,Verbale 2026-12-11 (PR #453)
+2026-12-16,Patrizio Eleuteri,Verificatore,4,Verifica delle PR delle decisioni di progettazione e dei documenti
+2026-12-16,Oussama Mahdi,Analista,5,Analisi dei Requisiti: riferimenti e scenari d'errore (PR #462 e #467)
+2026-12-16,Alessandro Paduret,Responsabile,2,Soglie delle metriche (PR #459) e coordinamento dello sprint
+2026-12-16,David Sirbu,Amministratore,2,Norme sull'uso dell'IA (PR #460) e dipendenze di speccheck (speccheck PR #234)
