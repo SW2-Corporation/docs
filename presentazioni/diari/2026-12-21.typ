@@ -34,11 +34,11 @@
 #slide(titolo: "Difficoltà e dubbi")[
   *Difficoltà*
   - La candidatura alla RTB, prevista il 2026-12-11, aspetta il Piano di Qualifica (\#446) e non ha una nuova data: slitta anche il semaforo del prof. Cardin, previsto il 2026-12-21
-  - Cinque azioni del verbale del 2026-12-11 sono scadute e ancora aperte: turni (\#442), decisioni (\#443), soglie (\#447), ore (\#451), incongruenze delle Norme (\#452)
-  - In speccheck 22 pull request attendono la verifica, 20 di Davide Baraldo aperte il 2026-12-18; dopo il 2026-12-14 non si è integrato nulla
+  - Cinque azioni del 2026-12-11 sono scadute e aperte: \#442, \#443, \#447, \#451, \#452
+  - In speccheck 22 pull request attendono la verifica, 20 di Davide Baraldo; dopo il 2026-12-14 non si è integrato nulla
 
   *Dubbi*
-  - Le metriche di prodotto misurano la quota di discrepanze note che SpecCheck trova nel progetto di prova, ma il modello LLM non risponde sempre allo stesso modo: basta la media di più esecuzioni, o serve una soglia anche sulla variabilità?
+  - Metriche di prodotto decise il 2026-12-01: con un modello LLM che non risponde sempre uguale, basta la media di più esecuzioni o serve una soglia sulla variabilità?
 ]
 
 #slide(titolo: "Situazione di gruppo e costi")[
