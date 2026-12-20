@@ -103,6 +103,27 @@ def numero(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
+# Soglie obbligatorie di dati/gruppo.toml: valore atteso e controllo
+PERCENTUALE = ("una percentuale tra 0 e 100", lambda x: 0 <= x <= 100)
+MAGGIORE_DI_ZERO = ("un numero maggiore di 0", lambda x: 0 < x < float("inf"))
+CONTEGGIO = ("un numero intero, 0 o più", lambda x: isinstance(x, int) and x >= 0)
+SOGLIE = {
+    "verbali_ore": MAGGIORE_DI_ZERO,
+    "pull_request_ore": MAGGIORE_DI_ZERO,
+    "gulpease": PERCENTUALE,
+    "azioni_tracciate": PERCENTUALE,
+    "errori_main": CONTEGGIO,
+    "issue_riaperte": PERCENTUALE,
+    "cicli_verificati": PERCENTUALE,
+    "cicli_efficaci": PERCENTUALE,
+    "baseline_tecnologica": PERCENTUALE,
+    "scostamento_ore": ("una percentuale maggiore di 0 e fino a 100", lambda x: 0 < x <= 100),
+    "voci_in_ritardo": CONTEGGIO,
+    "cpi": MAGGIORE_DI_ZERO,
+    "spi": MAGGIORE_DI_ZERO,
+}
+
+
 def di_tipo(valore, tipo):
     # tomllib restituisce datetime (sottoclasse di date) per data e ora: qui serve la sola data
     if tipo is dt.date:
@@ -794,12 +815,11 @@ class Verifica:
         progetto, soglie = self.gruppo.get("progetto", {}), self.gruppo.get("soglie", {})
         if not numero(progetto.get("costo_aggiudicato", 0)):
             self.segnala(rel, riga_valore(testo, "costo_aggiudicato"), "E-DATI", "costo_aggiudicato deve essere un numero")
-        if not numero(soglie.get("gulpease", 40)):
-            self.segnala(rel, riga_valore(testo, "gulpease"), "E-DATI", "la soglia gulpease deve essere un numero")
-        scostamento = soglie.get("scostamento_ore", 10)
-        if not (numero(scostamento) and 0 < scostamento <= 100):
-            self.segnala(rel, riga_valore(testo, "scostamento_ore"), "E-DATI",
-                         "la soglia scostamento_ore deve essere una percentuale tra 0 e 100")
+        for nome, (atteso, valida) in SOGLIE.items() if isinstance(soglie, dict) else ():
+            if nome not in soglie:
+                self.segnala(rel, riga_valore(testo, "[soglie]"), "E-DATI", f"soglia {nome} mancante")
+            elif not (numero(soglie[nome]) and valida(soglie[nome])):
+                self.segnala(rel, riga_valore(testo, f"{nome} ="), "E-DATI", f"la soglia {nome} deve essere {atteso}")
         for i, membro in enumerate(self.gruppo.get("membro", []), start=1):
             if not isinstance(membro, dict) or not membro.get("nome") or not membro.get("cognome"):
                 self.segnala(rel, riga_voce(testo, "membro", i), "E-DATI", "membro senza nome o cognome")

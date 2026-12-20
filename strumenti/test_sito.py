@@ -378,6 +378,10 @@ class TestSito(unittest.TestCase):
         self.assertEqual(valori[3], "Al massimo 45\u00a0h per membro.")
         self.assertEqual(risultati[1][3], "scostamento entro ±10% dalle ore previste a oggi.")
         self.assertIn("Fuori soglia</span>: 1 indicatore su 4 (tempi).", sito.esito(risultati))
+        # con una voce in ritardo ammessa i tempi tornano nella soglia
+        tempi = sito.controlli({**GRUPPO, "soglie": {"voci_in_ritardo": 1}}, FASI_ORE, ORE, sito.conti(ORE, PREVENTIVO), OGGI)[2]
+        self.assertEqual((tempi[1], tempi[3]),
+                         ("Sotto controllo", "al massimo 1 tra attività e milestone oltre la data prevista."))
         # costo aggiudicato superato, soglia più stretta, un membro oltre la sua ripartizione
         gruppo = {**GRUPPO, "progetto": {"costo_aggiudicato": 1800.0}, "soglie": {"scostamento_ore": 5}}
         troppe = ORE + [(D(2026, 10, 23), 60.0, "Anna Rossi", "Responsabile")]
