@@ -35,7 +35,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con le decisioni sull'estensione di OpenCode, sul formato dei casi d'uso letti da SpecCheck, sui modelli LLM, sull'avvio dello sviluppo e sulla cadenza degli incontri (VE-2026-11-17.2, VE-2026-11-17.3, VE-2026-11-17.5, VE-2026-11-17.6, VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
 - #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulle issue in corso alla chiusura dello sprint, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme, sul Glossario e sulle parti superate delle norme, di normare l'analisi dei requisiti, la progettazione, l'analisi dei rischi e la gestione dei problemi, apertura e chiusura dello sprint, gli incontri di avanzamento e la candidatura alle revisioni, di rinviare le norme su test, validazione, versione e rilascio del prodotto e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.2, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.8, VI-2026-12-01.9, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.18, VI-2026-12-01.19, VI-2026-12-01.20).
-- #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con le decisioni sull'uso dell'IA generativa e sullo stato delle decisioni di progettazione (VI-2026-12-11.1, VI-2026-12-11.3).
+- #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con le decisioni sull'uso dell'IA generativa, sullo stato delle decisioni di progettazione e sul Piano di Qualifica (VI-2026-12-11.1, VI-2026-12-11.3, VI-2026-12-11.4).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -525,6 +525,34 @@ Il gruppo norma entro il 2027-01-22 la validazione dell'MVP: come si accerta con
 === Scopo e aspettative
 L'accertamento della qualità misura processi e prodotti con le metriche della sezione Metriche e usa le misure per correggere il lavoro (VI-2026-12-01.7). Il gruppo si aspetta che per ogni metrica sia chiaro chi la misura, quando e dove registra la misura. Si aspetta anche che nessuna misura fuori soglia resti senza risposta.
 
+=== Piano di Qualifica
+Quando: prima della RTB (VI-2026-12-11.4), poi a ogni chiusura di sprint prima della retrospettiva e prima della PB. Ingressi: le metriche della sezione Metriche, le soglie di `dati/gruppo.toml`, il cruscotto, gli esiti del workflow `Verifica`, i dati dell'Analisi dei Requisiti, i verbali e la board delle issue. Uscite: il Piano di Qualifica verificato in `documenti/esterni/gestionali/piano-di-qualifica.typ`, con il suo registro `piano-di-qualifica.registro.csv` e le misure raccolte a mano in `piano-di-qualifica/misure.toml`.
+
+Il Piano di Qualifica è un documento gestionale esterno con registro. Ha queste sezioni, in quest'ordine:
+- introduzione: scopo del documento, scopo del prodotto, glossario, riferimenti e stato della stesura, con i punti ancora aperti;
+- obiettivi di qualità: per ogni metrica di processo codice, nome, obiettivo e soglia letta da `dati/gruppo.toml`, con l'indicazione delle metriche prive di soglia o in corso di definizione. Gli obiettivi di prodotto sono i requisiti di qualità e prestazionali, letti dai dati dell'Analisi dei Requisiti, e le metriche MPD quando sono definite;
+- strategia di verifica: principi, livelli di test, controlli automatici, test di sistema e di accettazione, regole per misurare i giudizi dei modelli LLM e macchina di riferimento per i tempi. Fino alle norme delle sezioni Test del prodotto e Validazione, livelli e codici dei test sono una proposta;
+- misure degli sprint: il quadro di tutte le misure a confronto con le soglie, il modo in cui sono state raccolte, una sottosezione per ogni sprint contabilizzato e le misure del prodotto. La sottosezione di uno sprint riporta, per ogni misura fuori soglia, la causa e la correzione o la decisione. Le misure del prodotto sono il resoconto dei test e delle prove con i modelli LLM;
+- valutazione e miglioramento: le retrospettive, i cicli di miglioramento aperti e chiusi, le azioni aperte con obiettivo, issue e scadenza, la valutazione complessiva in vista della revisione successiva. Ogni ciclo riporta decisione, obiettivo, metrica, data della verifica ed esito;
+- appendice: i requisiti già realizzati, ognuno con il metodo di verifica e il numero di test che lo provano.
+
+Una misura fuori soglia può non avere ancora una decisione. In quel caso il Piano di Qualifica riporta una proposta, segnata "da decidere in retrospettiva". Dopo la retrospettiva la decisione presa la sostituisce.
+
+Regole:
+- La redazione e l'aggiornamento del Piano di Qualifica spettano a un Verificatore dello sprint.
+- Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o nuove metriche in attesa di soglia come MPC-19) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
+- Versione: `Y` cresce quando si aggiunge uno sprint, si cambiano obiettivi o si aggiornano cicli di miglioramento; `Z` cresce per correzioni formali o allineamenti di riferimenti; `X` cresce solo con l'approvazione del Responsabile.
+- Verifica indipendente: nessuno verifica un proprio prodotto. Negli sprint con due Verificatori la verifica del Piano di Qualifica spetta all'altro Verificatore. Negli sprint con un solo Verificatore la redazione dell'aggiornamento di sprint spetta al Responsabile dello sprint, così il Verificatore in carica esegue la verifica indipendente rispettando i ruoli registrati in `dati/ruoli.csv`.
+
+Procedura:
++ Il Verificatore incaricato (o il Responsabile negli sprint con un solo Verificatore) apre la issue e il branch `documento/piano-di-qualifica` (o `documento/piano-di-qualifica-sprint-n` per l'aggiornamento di periodo).
++ Raccoglie le misure automatiche e calcola quelle manuali secondo la sezione Raccolta delle misure. Scrive quelle manuali in `misure.toml`, da cui il documento le legge.
++ Aggiorna gli obiettivi, la strategia di verifica, il quadro delle misure, la sezione dello sprint con le misure fuori soglia, i cicli di miglioramento e le azioni aperte.
++ Segue la procedura per scrivere un documento con registro e apre la pull request prima della retrospettiva.
++ Il verificatore indipendente controlla anche la lettura delle soglie da `dati/gruppo.toml`, la coerenza delle misure con i dati del repository e la presenza di una risposta per ogni misura fuori soglia.
+
+Strumenti: Typst con il modello del gruppo, `dati/gruppo.toml`, `strumenti/verifica.py`, `strumenti/sito.py`, repository della documentazione. Metriche: MPC-03, MPC-05, MPC-07, MPC-08.
+
 === Raccolta delle misure
 Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli strumenti; l'ultimo giorno dello sprint, prima della retrospettiva, per tutte. Ingressi: i file di `dati/`, la board, le pull request, i verbali, l'esito dei controlli automatici. Uscite: le misure dello sprint nel Piano di Qualifica.
 
@@ -533,7 +561,7 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
     columns: (1fr, 1.1fr, 1fr, 1.3fr),
     table.header([Metriche], [Chi misura], [Quando], [Dove si registra]),
     [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10, MPC-19],
-    [Il Responsabile dello sprint],
+    [Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore)],
     [L'ultimo giorno dello sprint],
     [Piano di Qualifica],
 
@@ -551,10 +579,10 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
 )
 
 Procedura:
-+ L'ultimo giorno dello sprint il Responsabile dello sprint calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
++ L'ultimo giorno dello sprint il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
 + Legge le misure degli strumenti: l'esito del workflow `Verifica` su `main` e il cruscotto del giorno.
-+ Scrive tutte le misure nel Piano di Qualifica, nella sezione dello sprint, ognuna con la sua soglia quando ne ha una. Segna le misure fuori soglia.
-+ Apre la pull request del Piano di Qualifica prima della retrospettiva, dove presenta le misure fuori soglia.
++ Scrive tutte le misure nel quadro del Piano di Qualifica, ognuna con la sua soglia quando ne ha una. Segna le misure fuori soglia e le commenta nella sezione dello sprint.
++ Apre la pull request del Piano di Qualifica prima della retrospettiva, dove il Responsabile presenta le misure fuori soglia.
 
 === Aggiornamento del cruscotto
 Il cruscotto è la pagina del sito con gli indicatori, le loro soglie e le misure da MPC-11 a MPC-18. Nessuno lo scrive a mano: `strumenti/sito.py` lo rigenera a ogni integrazione su `main`, come dice la sezione Rilascio e pubblicazione. Il cruscotto è aggiornato solo se lo sono i file da cui legge:
@@ -573,7 +601,7 @@ Procedura:
 + Il Responsabile dello sprint cerca la causa.
 + Se la causa sta in un prodotto, per esempio un documento sotto la soglia di leggibilità, il prodotto si corregge. La correzione entra nella pull request ancora aperta, oppure in una issue di correzione che apre il Responsabile, con assegnatario, ruolo, stima e scadenza.
 + Se la causa sta in un processo, la misura è una fonte di miglioramento. Il Responsabile la porta nella retrospettiva, dove il gruppo apre un ciclo di miglioramento, lo rinvia o lo scarta con una motivazione, come dice la sezione Miglioramento.
-+ Il Piano di Qualifica riporta, per ogni misura fuori soglia, la correzione o la decisione che ne è seguita.
++ Il Verificatore incaricato (o il Responsabile negli sprint con un solo Verificatore) riporta nel Piano di Qualifica, per ogni misura fuori soglia, la correzione o la decisione che ne è seguita.
 
 Strumenti: `strumenti/verifica.py`, workflow `Verifica`, `strumenti/sito.py` con il cruscotto, Piano di Qualifica, Telegram. Metriche: tutte quelle della sezione Metriche.
 
@@ -641,10 +669,10 @@ Il gruppo usa i sei ruoli del regolamento.
 - Analista: studia capitolati e requisiti, scrive la Valutazione dei capitolati e l'Analisi dei Requisiti, prepara le domande per i proponenti.
 - Progettista: definisce l'architettura e la progettazione di dettaglio.
 - Programmatore: scrive codice e test.
-- Verificatore: verifica i prodotti degli altri membri e le pull request.
+- Verificatore: verifica i prodotti degli altri membri e le pull request; redige e aggiorna il Piano di Qualifica secondo la sezione Accertamento della qualità.
 
 Le modifiche a queste norme le scrive di regola l'Amministratore, con tre eccezioni:
-- la norma di un'attività svolta da un altro ruolo la scrive quel ruolo: il Responsabile per pianificazione, rischi e rapporti con il proponente, l'Analista per l'analisi dei requisiti, il Progettista per la progettazione, il Programmatore per la codifica;
+- la norma di un'attività svolta da un altro ruolo la scrive quel ruolo: il Responsabile per pianificazione, rischi e rapporti con il proponente, l'Analista per l'analisi dei requisiti, il Progettista per la progettazione, il Programmatore per la codifica, il Verificatore per verifica e accertamento della qualità;
 - la norma di uno strumento nuovo la scrive chi lo introduce, come dice la sezione Infrastruttura;
 - se il ruolo indicato non ha ore sufficienti nello sprint, il Responsabile assegna la modifica a un altro membro e ne scrive il motivo nella issue.
 
