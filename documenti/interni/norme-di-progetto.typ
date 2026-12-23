@@ -532,11 +532,11 @@ Il Piano di Qualifica è un documento gestionale esterno con registro. Ha queste
 - introduzione: scopo del documento, scopo del prodotto, glossario, riferimenti e stato della stesura, con i punti ancora aperti;
 - obiettivi di qualità: per ogni metrica di processo codice, nome, obiettivo e soglia letta da `dati/gruppo.toml`, con l'indicazione delle metriche prive di soglia o in corso di definizione. Gli obiettivi di prodotto sono i requisiti di qualità e prestazionali, letti dai dati dell'Analisi dei Requisiti, e le metriche MPD quando sono definite;
 - strategia di verifica: principi, livelli di test, controlli automatici, test di sistema e di accettazione, regole per misurare i giudizi dei modelli LLM e macchina di riferimento per i tempi. Fino alle norme delle sezioni Test del prodotto e Validazione, livelli e codici dei test sono una proposta;
-- misure degli sprint: il quadro di tutte le misure a confronto con le soglie, il modo in cui sono state raccolte, una sottosezione per ogni sprint contabilizzato e le misure del prodotto. La sottosezione di uno sprint riporta, per ogni misura fuori soglia, la causa e la correzione o la decisione. Le misure del prodotto sono il resoconto dei test e delle prove con i modelli LLM;
-- valutazione e miglioramento: le retrospettive, i cicli di miglioramento aperti e chiusi, le azioni aperte con obiettivo, issue e scadenza, la valutazione complessiva in vista della revisione successiva. Ogni ciclo riporta decisione, obiettivo, metrica, data della verifica ed esito;
+- misure degli sprint: il quadro di tutte le misure a confronto con le soglie, compresi gli obiettivi quantitativi sui test (copertura dei requisiti e numero di test specificati, eseguiti e superati), il modo in cui sono state raccolte, una sottosezione per ogni sprint contabilizzato e le misure del prodotto. Per ogni metrica si commenta la tendenza tra gli sprint; la sottosezione di uno sprint riporta inoltre, per ogni misura fuori soglia, la causa e la correzione o la decisione. Le misure del prodotto sono il resoconto dei test e delle prove con i modelli LLM;
+- valutazione e miglioramento: il riepilogo delle retrospettive, i cicli di miglioramento aperti e chiusi, le azioni aperte con obiettivo, issue e scadenza, la valutazione complessiva in vista della revisione successiva. Per evitare ripetizioni, ogni ciclo è riassunto con un rimando al verbale che lo ha deciso e riporta obiettivo, metrica, data della verifica e misura dell'effetto;
 - appendice: i requisiti già realizzati, ognuno con il metodo di verifica e il numero di test che lo provano.
 
-Una misura fuori soglia può non avere ancora una decisione. In quel caso il Piano di Qualifica riporta una proposta, segnata "da decidere in retrospettiva". Dopo la retrospettiva la decisione presa la sostituisce.
+Una misura fuori soglia può non avere ancora una decisione. In quel caso il Piano di Qualifica riporta una proposta, segnata "da decidere in retrospettiva". Dopo la retrospettiva, il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) sostituisce la proposta con la decisione messa a verbale nella pull request dello sprint ancora aperta, se non è stata ancora integrata, oppure nella pull request di aggiornamento dello sprint successivo.
 
 Regole:
 - La redazione e l'aggiornamento del Piano di Qualifica spettano a un Verificatore dello sprint.
@@ -547,7 +547,7 @@ Regole:
 Procedura:
 + Il Verificatore incaricato (o il Responsabile negli sprint con un solo Verificatore) apre la issue e il branch `documento/piano-di-qualifica` (o `documento/piano-di-qualifica-sprint-n` per l'aggiornamento di periodo).
 + Raccoglie le misure automatiche e calcola quelle manuali secondo la sezione Raccolta delle misure. Scrive quelle manuali in `misure.toml`, da cui il documento le legge.
-+ Aggiorna gli obiettivi, la strategia di verifica, il quadro delle misure, la sezione dello sprint con le misure fuori soglia, i cicli di miglioramento e le azioni aperte.
++ Aggiorna gli obiettivi, la strategia di verifica, il quadro delle misure con la tendenza tra gli sprint, la sezione dello sprint con le misure fuori soglia, i cicli di miglioramento e le azioni aperte.
 + Segue la procedura per scrivere un documento con registro e apre la pull request prima della retrospettiva.
 + Il verificatore indipendente controlla anche la lettura delle soglie da `dati/gruppo.toml`, la coerenza delle misure con i dati del repository e la presenza di una risposta per ogni misura fuori soglia.
 
