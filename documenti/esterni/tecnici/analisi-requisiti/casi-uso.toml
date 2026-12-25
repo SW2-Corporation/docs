@@ -995,7 +995,7 @@ passi = [
 [[uc.alternativo]]
 titolo = "9a. Il requisito è modificato da un change non archiviato, oppure è toccato da più change non archiviati tra cui uno che lo rimuove"
 passi = [
-  "Il sistema registra l'avviso «modifica in corso», con il nome dei change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
+  "Il sistema registra l'avviso «modifica in corso», con i nomi dei change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
 ]
 
 # --- Consultazione degli esiti ---
