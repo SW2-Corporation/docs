@@ -21,7 +21,7 @@
 # capacita la capacità di OpenSpec del requisito, tra quelle di openspec.toml.
 # change   il change di OpenSpec che realizza il requisito, tra quelli di openspec.toml; la sua
 #          consegna è quella del requisito. Senza change il requisito va alle consegne successive.
-# incremento  l'incremento del documento in cui il requisito è nato (1-7, sezione «Evoluzione del
+# incremento  l'incremento del documento in cui il requisito è nato (1-8, sezione «Evoluzione del
 #          documento»); modificato: gli incrementi in cui sono cambiati testo, priorità o fonti e,
 #          dopo l'incremento che li ha introdotti, il metodo di verifica (2), il nome o il criterio
 #          di verifica (4).
@@ -275,6 +275,19 @@ capacita = "configurazione"
 change = "poc-lettura-ingressi"
 incremento = 1
 modificato = [3]
+
+[[req]]
+id = "RF-172"
+sezione = "preparazione"
+nome = "Configurazione non valida"
+testo = "Se la configurazione della verifica non è valida, il sistema ne indica i motivi e non legge altri file."
+quando = "la configurazione della verifica non rispetta il formato documentato"
+allora = "il sistema ne indica i motivi e non legge altri file del progetto"
+priorita = "O"
+fonti = ["C9:CO-1", "A7", "UC4", "UC4.1", "UC5", "UC7", "UC8", "UC9", "UC10"]
+capacita = "configurazione"
+change = "poc-lettura-ingressi"
+incremento = 8
 
 [[req]]
 id = "RF-19"
@@ -753,6 +766,19 @@ incremento = 2
 modificato = [3]
 
 [[req]]
+id = "RF-173"
+sezione = "proposta"
+nome = "Nome del change non valido per la pre-proposta"
+testo = "Se il nome indicato per il change della pre-proposta non è valido, il sistema ne indica il motivo e non registra la pre-proposta."
+quando = "lo sviluppatore chiede la pre-proposta di un change con il nome «Aggiungi restituzione», che ha una maiuscola e uno spazio"
+allora = "il sistema indica perché il nome non è valido e non registra alcuna pre-proposta"
+priorita = "O"
+fonti = ["VE-2026-11-17.2", "A17", "UC5"]
+capacita = "pre-proposta"
+change = "mvp-pre-proposta"
+incremento = 8
+
+[[req]]
 id = "RF-138"
 sezione = "proposta"
 nome = "Richiesta di interpretazione"
@@ -1182,15 +1208,15 @@ incremento = 1
 id = "RF-61"
 sezione = "verifica"
 nome = "Verifica senza requisiti o senza codice"
-testo = "Il sistema non registra una verifica tra requisiti e codice o una verifica di un requisito se non ha letto alcun requisito o alcun file di codice, e indica quale ingresso manca."
+testo = "Il sistema non registra una verifica tra requisiti e codice se non ha letto alcun requisito o alcun file di codice, e indica quale ingresso manca."
 quando = "la lettura non trova alcun requisito o alcun file di codice"
 allora = "il sistema indica l'ingresso che manca e non registra la verifica"
 priorita = "O"
-fonti = ["C9:CO-8", "UC8", "UC10"]
+fonti = ["C9:CO-8", "UC8"]
 capacita = "verifica-requisiti-codice"
 change = "mvp-verifica-requisiti-codice"
 incremento = 1
-modificato = [3]
+modificato = [3, 8]
 
 [[req]]
 id = "RF-62"
@@ -1573,15 +1599,15 @@ incremento = 1
 id = "RF-90"
 sezione = "verifica"
 nome = "Requisito inesistente chiesto dall'agente"
-testo = "Se l'identificativo indicato dall'agente di OpenCode non esiste, il sistema gli restituisce l'errore con gli identificativi dei requisiti letti e non registra una verifica."
-quando = "l'agente chiede la verifica di un identificativo che non esiste"
-allora = "l'agente riceve l'errore con gli identificativi dei requisiti letti e nessuna verifica è registrata"
+testo = "Se l'identificativo indicato dall'agente di OpenCode non esiste tra i requisiti in vigore del progetto né tra quelli rimossi da un change non archiviato, il sistema gli restituisce l'errore con gli identificativi dei requisiti in vigore e non registra una verifica."
+quando = "l'agente chiede la verifica di un identificativo assente sia dai requisiti in vigore del progetto sia da quelli rimossi da un change non archiviato"
+allora = "l'agente riceve l'errore con gli identificativi dei requisiti in vigore e nessuna verifica è registrata"
 priorita = "O"
 fonti = ["C9:CO-5", "C9:CO-8", "C9:CV-1", "UC10"]
 capacita = "verifica-requisito"
 change = "mvp-verifica-requisito"
 incremento = 1
-modificato = [4]
+modificato = [4, 8]
 
 [[req]]
 id = "RF-91"
@@ -1833,15 +1859,55 @@ modificato = [4]
 [[req]]
 id = "RF-170"
 sezione = "verifica"
-nome = "Requisito rimosso da un change in corso"
-testo = "Nella verifica tra requisiti e codice un requisito rimosso da un change non archiviato riceve l'avviso «modifica in corso», con il nome del change."
-quando = "un change non archiviato rimuove un requisito"
-allora = "la verifica tra requisiti e codice registra per quel requisito l'avviso «modifica in corso» con il nome del change"
+nome = "Requisito rimosso da un change in corso nella verifica tra requisiti e codice"
+testo = "Nella verifica tra requisiti e codice, un requisito rimosso da un solo change non archiviato non è in vigore nel progetto (RF-130), non è giudicato e riceve l'avviso «modifica in corso», con il nome del change."
+quando = "un solo change non archiviato rimuove un requisito"
+allora = "la verifica tra requisiti e codice non giudica il requisito e registra l'avviso «modifica in corso» con il nome del change"
 priorita = "O"
 fonti = ["C9:CO-8", "A5", "A16", "UC8"]
 capacita = "verifica-requisiti-codice"
 change = "mvp-verifica-requisiti-codice"
 incremento = 4
+modificato = [8]
+
+[[req]]
+id = "RF-176"
+sezione = "verifica"
+nome = "Requisito rimosso da un change in corso nella verifica di un requisito"
+testo = "Nella verifica di un requisito, se il requisito indicato è rimosso da un solo change non archiviato, non è in vigore nel progetto (RF-130): il sistema non lo giudica, non aggiorna l'esito corrente, non registra una verifica e restituisce all'agente l'avviso «modifica in corso», con il nome del change."
+quando = "l'agente chiede la verifica di un requisito rimosso da un solo change non archiviato"
+allora = "il sistema restituisce all'agente l'avviso «modifica in corso» con il nome del change, non giudica il requisito, non aggiorna l'esito corrente e non registra una verifica"
+priorita = "O"
+fonti = ["C9:CO-8", "A5", "A16", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 8
+
+[[req]]
+id = "RF-177"
+sezione = "verifica"
+nome = "Requisito rimosso da un change e toccato da altri change"
+testo = "Nella verifica tra requisiti e codice e nella verifica di un requisito, un requisito rimosso da un change non archiviato e toccato anche da un altro change non archiviato vale nella versione principale (RF-169), è giudicato e riceve l'avviso «modifica in corso» con i nomi dei change."
+quando = "più change non archiviati toccano un requisito e uno di essi lo rimuove"
+allora = "il requisito è giudicato nella versione principale e riceve l'avviso «modifica in corso» con i nomi dei change"
+priorita = "O"
+fonti = ["C9:CO-8", "A5", "A16", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 8
+
+[[req]]
+id = "RF-174"
+sezione = "verifica"
+nome = "Verifica di un requisito con un ingresso mancante"
+testo = "Il sistema non registra una verifica di un requisito se non ha letto alcun caso d'uso, alcun requisito o alcun file di codice, e indica quale ingresso manca."
+quando = "l'agente chiede la verifica di un requisito e la lettura non trova alcun caso d'uso"
+allora = "il sistema indica che mancano i casi d'uso e non registra la verifica"
+priorita = "O"
+fonti = ["C9:CO-4", "C9:CO-8", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 8
 
 [[req]]
 id = "RF-163"
@@ -2191,6 +2257,19 @@ fonti = ["C9:CO-9", "C9:CV-5", "UC13"]
 capacita = "dettagli"
 change = "mvp-dashboard-dettagli"
 incremento = 3
+
+[[req]]
+id = "RF-175"
+sezione = "esiti"
+nome = "Caso d'uso senza giudizio nel dettaglio"
+testo = "Se un caso d'uso del progetto non ha un giudizio di rispondenza, il suo dettaglio mostra l'esito corrente e il motivo per cui il giudizio manca."
+quando = "UC2 è «non coperto» senza un giudizio di rispondenza"
+allora = "il dettaglio mostra l'esito corrente e il motivo per cui il giudizio manca"
+priorita = "O"
+fonti = ["C9:CO-9", "C9:CV-5", "UC12"]
+capacita = "dettagli"
+change = "mvp-dashboard-dettagli"
+incremento = 8
 
 [[req]]
 id = "RF-166"
