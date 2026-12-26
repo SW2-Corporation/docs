@@ -77,7 +77,7 @@ id = "UC1"
 titolo = "installazione di SpecCheck"
 attori = ["sviluppatore"]
 pre = ["OpenCode è installato sulla macchina dello sviluppatore."]
-post = ["I componenti di SpecCheck sono disponibili in OpenCode per il progetto verificato, nella versione dello script eseguito, e la configurazione di OpenSpec del progetto contiene le regole di SpecCheck."]
+post = ["I componenti di SpecCheck sono disponibili in OpenCode per il progetto verificato, nella versione dello script eseguito, e, se il progetto usa OpenSpec, la sua configurazione contiene le regole di SpecCheck."]
 trigger = "Lo sviluppatore ha scaricato lo script di installazione di SpecCheck."
 scenario = [
   "Lo sviluppatore esegue lo script di installazione dalla cartella del progetto verificato.",
@@ -518,7 +518,7 @@ passi = [
 
 [[uc.errore]]
 titolo = "2b. Non si legge alcun caso d'uso o alcun requisito"
-da = { uc = "UC4.1", scenari = ["2a", "2b", "5a", "5d"] }
+da = { uc = "UC4.1", scenari = ["2a", "2b", "3a", "5a", "5d"] }
 passi = [
   "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
 ]
@@ -999,7 +999,7 @@ passi = [
 
 [[uc.errore]]
 titolo = "2b. Non si legge alcun caso d'uso, alcun requisito o alcun file di codice"
-da = { uc = "UC4.1", scenari = ["2a", "2b", "5a", "5d", "6a"] }
+da = { uc = "UC4.1", scenari = ["2a", "2b", "3a", "5a", "5d", "6a"] }
 passi = [
   "Il sistema restituisce all'agente l'indicazione dell'ingresso mancante e termina senza registrare una verifica.",
 ]

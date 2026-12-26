@@ -111,7 +111,7 @@
     data: "2026-12-24",
     titolo: [Scenari di errore separati],
     origine: [Annuncio del prof. Cardin «Rappresentazione Use-Cases» del 2026-12-12, sulla base di UML 2.5.1 [I3]: uno scenario alternativo, come un'estensione, riporta alle postcondizioni dello scenario principale, un errore no; gli scenari di errore si collegano ai casi d'uso che li rappresentano.],
-    contenuto: [Nuova riga «Scenari di errore» nella scheda, dopo gli scenari alternativi e con la stessa numerazione; spostati tra gli scenari di errore i 30 scenari che terminano senza le postcondizioni; in UC1 lo scenario 3a diviso tra la stessa versione già installata (3a) e una versione più recente (3d, di errore); gli scenari di errore che nascono nella lettura degli ingressi rimandano agli scenari di UC4.1 che li rappresentano. Requisiti invariati.],
+    contenuto: [Nuova riga «Scenari di errore» nella scheda, dopo gli scenari alternativi e con la stessa numerazione; spostati tra gli scenari di errore gli scenari che terminano senza le postcondizioni; in UC1 lo scenario 3a diviso tra la stessa versione già installata (3a) e una versione più recente (3d, di errore); gli scenari di errore che nascono nella lettura degli ingressi rimandano agli scenari di UC4.1 che li rappresentano. Requisiti invariati.],
     assunzioni: [nessuna],
     tolti: (),
   ),
