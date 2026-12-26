@@ -7,7 +7,10 @@
 #              attori: gli attori primari che avviano il caso; un caso incluso non ne ha;
 #              secondari: i sistemi esterni che il caso interpella nei propri passi;
 #              pre, post (elenchi); trigger; scenario (passi); note (elenco facoltativo);
-#              [[uc.alternativo]] con titolo e passi; include (elenco di id, sempre eseguiti);
+#              [[uc.alternativo]] con titolo e passi: le varianti che arrivano alle post;
+#              [[uc.errore]] con titolo e passi: gli scenari che terminano senza le post;
+#              da (facoltativo) = { uc, scenari }: il caso d'uso e i suoi scenari da cui nasce l'errore;
+#              include (elenco di id, sempre eseguiti);
 #              estende, punto e condizione, solo per le estensioni; generalizza; diagramma.
 #              Un caso incluso non ha passi d'attore e non nomina i casi che lo includono.
 # [[diagramma]] id, titolo, casi: i casi d'uso disegnati. Con l'id di un caso d'uso il diagramma
@@ -74,7 +77,7 @@ id = "UC1"
 titolo = "installazione di SpecCheck"
 attori = ["sviluppatore"]
 pre = ["OpenCode è installato sulla macchina dello sviluppatore."]
-post = ["I componenti di SpecCheck sono disponibili in OpenCode per il progetto verificato, nella versione dello script eseguito, e la configurazione di OpenSpec del progetto contiene le regole di SpecCheck."]
+post = ["I componenti di SpecCheck sono disponibili in OpenCode per il progetto verificato, nella versione dello script eseguito, e, se il progetto usa OpenSpec, la sua configurazione contiene le regole di SpecCheck."]
 trigger = "Lo sviluppatore ha scaricato lo script di installazione di SpecCheck."
 scenario = [
   "Lo sviluppatore esegue lo script di installazione dalla cartella del progetto verificato.",
@@ -89,16 +92,10 @@ note = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Prerequisito mancante"
-passi = [
-  "Il sistema indica il prerequisito mancante, oppure la versione trovata e quella richiesta, e termina senza installare nulla.",
-]
-
-[[uc.alternativo]]
-titolo = "3a. SpecCheck è già installato nella stessa versione o in una più recente"
+titolo = "3a. SpecCheck è già installato nella stessa versione"
 passi = [
   "Il sistema indica la versione installata e non sostituisce i componenti.",
-  "Con la stessa versione lo scenario prosegue dal passo 4; con una versione più recente il sistema termina senza modificare nulla.",
+  "Lo scenario prosegue dal passo 4.",
 ]
 
 [[uc.alternativo]]
@@ -106,12 +103,6 @@ titolo = "3b. SpecCheck è installato in una versione precedente"
 passi = [
   "Il sistema sostituisce i componenti con quelli della nuova versione e conserva configurazione e risultati delle verifiche.",
   "Lo scenario prosegue dal passo 4.",
-]
-
-[[uc.alternativo]]
-titolo = "3c. Un componente non si installa"
-passi = [
-  "Il sistema riporta le configurazioni di OpenCode e di OpenSpec del progetto allo stato precedente, indica il componente e il motivo, e termina.",
 ]
 
 [[uc.alternativo]]
@@ -128,7 +119,25 @@ passi = [
   "Lo scenario prosegue dal passo 5.",
 ]
 
-[[uc.alternativo]]
+[[uc.errore]]
+titolo = "2a. Prerequisito mancante"
+passi = [
+  "Il sistema indica il prerequisito mancante, oppure la versione trovata e quella richiesta, e termina senza installare nulla.",
+]
+
+[[uc.errore]]
+titolo = "3c. Un componente non si installa"
+passi = [
+  "Il sistema riporta le configurazioni di OpenCode e di OpenSpec del progetto allo stato precedente, indica il componente e il motivo, e termina.",
+]
+
+[[uc.errore]]
+titolo = "3d. SpecCheck è installato in una versione più recente"
+passi = [
+  "Il sistema indica la versione installata e quella dello script, e termina senza modificare nulla.",
+]
+
+[[uc.errore]]
 titolo = "4c. Le regole non si possono aggiungere alla configurazione di OpenSpec"
 passi = [
   "Il sistema riporta le configurazioni di OpenCode e di OpenSpec del progetto allo stato precedente, indica il motivo e termina.",
@@ -183,12 +192,6 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "1b. Lo sviluppatore non conferma la sostituzione"
-passi = [
-  "Il sistema termina senza modificare la configurazione.",
-]
-
-[[uc.alternativo]]
 titolo = "2a. Per un tipo di ingresso non si trova alcun file"
 passi = [
   "Il sistema lo indica per quel tipo e chiede il percorso, che può restare vuoto.",
@@ -198,6 +201,12 @@ passi = [
 titolo = "3a. Un percorso indicato dallo sviluppatore non esiste"
 passi = [
   "Il sistema lo indica e chiede di correggerlo o di lasciarlo vuoto.",
+]
+
+[[uc.errore]]
+titolo = "1b. Lo sviluppatore non conferma la sostituzione"
+passi = [
+  "Il sistema termina senza modificare la configurazione.",
 ]
 
 [[uc]]
@@ -218,8 +227,9 @@ note = [
   "Il controllo è deterministico: non interpella il modello linguistico e sugli stessi file dà sempre lo stesso risultato.",
 ]
 
-[[uc.alternativo]]
+[[uc.errore]]
 titolo = "2a. La configurazione della verifica manca o non è valida"
+da = { uc = "UC4.1", scenari = ["1a", "1b"] }
 passi = [
   "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina.",
 ]
@@ -241,18 +251,6 @@ scenario = [
 ]
 note = [
   "La lettura non interpella il modello linguistico.",
-]
-
-[[uc.alternativo]]
-titolo = "1a. Manca la configurazione della verifica"
-passi = [
-  "Il sistema annota che la configurazione della verifica manca e termina senza leggere altri file.",
-]
-
-[[uc.alternativo]]
-titolo = "1b. La configurazione della verifica non è valida"
-passi = [
-  "Il sistema annota i motivi per cui la configurazione della verifica non è valida e termina senza leggere altri file (assunzione A7).",
 ]
 
 [[uc.alternativo]]
@@ -309,6 +307,18 @@ passi = [
   "Il sistema registra un errore di lettura con file, riga e motivo, esclude i marcatori di quel file e prosegue con gli altri file (assunzione A8).",
 ]
 
+[[uc.errore]]
+titolo = "1a. Manca la configurazione della verifica"
+passi = [
+  "Il sistema annota che la configurazione della verifica manca e termina senza leggere altri file.",
+]
+
+[[uc.errore]]
+titolo = "1b. La configurazione della verifica non è valida"
+passi = [
+  "Il sistema annota i motivi per cui la configurazione della verifica non è valida e termina senza leggere altri file (assunzione A7).",
+]
+
 # --- Dai casi d'uso alla proposta ---
 
 [[uc]]
@@ -341,30 +351,6 @@ note = [
 titolo = "1a. Esiste già una pre-proposta con lo stesso nome"
 passi = [
   "Il sistema mostra la pre-proposta esistente e chiede se sostituirla.",
-]
-
-[[uc.alternativo]]
-titolo = "1b. Lo sviluppatore non conferma la sostituzione"
-passi = [
-  "Il sistema termina senza modificare la pre-proposta.",
-]
-
-[[uc.alternativo]]
-titolo = "1c. Il nome indicato per il change non è valido"
-passi = [
-  "Il sistema ne indica il motivo e termina senza registrare una pre-proposta (assunzione A17).",
-]
-
-[[uc.alternativo]]
-titolo = "2a. La configurazione della verifica manca o non è valida"
-passi = [
-  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una pre-proposta.",
-]
-
-[[uc.alternativo]]
-titolo = "3a. Un identificativo indicato non esiste"
-passi = [
-  "Il sistema indica che l'identificativo non esiste, elenca gli identificativi letti e termina senza registrare una pre-proposta.",
 ]
 
 [[uc.alternativo]]
@@ -406,6 +392,31 @@ passi = [
   "Lo scenario prosegue dal passo 7.",
 ]
 
+[[uc.errore]]
+titolo = "1b. Lo sviluppatore non conferma la sostituzione"
+passi = [
+  "Il sistema termina senza modificare la pre-proposta.",
+]
+
+[[uc.errore]]
+titolo = "1c. Il nome indicato per il change non è valido"
+passi = [
+  "Il sistema ne indica il motivo e termina senza registrare una pre-proposta (assunzione A17).",
+]
+
+[[uc.errore]]
+titolo = "2a. La configurazione della verifica manca o non è valida"
+da = { uc = "UC4.1", scenari = ["1a", "1b"] }
+passi = [
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una pre-proposta.",
+]
+
+[[uc.errore]]
+titolo = "3a. Un identificativo indicato non esiste"
+passi = [
+  "Il sistema indica che l'identificativo non esiste, elenca gli identificativi letti e termina senza registrare una pre-proposta.",
+]
+
 [[uc]]
 id = "UC6"
 titolo = "elicitazione dei casi d'uso"
@@ -433,7 +444,7 @@ passi = [
   "Lo scenario prosegue dal passo 5 con le risposte date fin qui.",
 ]
 
-[[uc.alternativo]]
+[[uc.errore]]
 titolo = "*a. Il modello linguistico non risponde"
 passi = [
   "Il sistema lo indica, mostra le risposte date fin qui e termina.",
@@ -468,12 +479,6 @@ note = [
 ]
 
 [[uc.alternativo]]
-titolo = "1a. È già in corso una verifica nello stesso progetto"
-passi = [
-  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
-]
-
-[[uc.alternativo]]
 titolo = "1b. Lo sviluppatore indica un modello linguistico per questa verifica"
 passi = [
   "La deduzione e i giudizi di questa verifica usano il modello indicato (assunzione A19).",
@@ -483,24 +488,6 @@ passi = [
 titolo = "1c. Lo sviluppatore chiede la verifica di un solo caso d'uso del progetto"
 passi = [
   "L'ambito della verifica è quel caso d'uso, con tutti i requisiti del progetto come candidati della deduzione.",
-]
-
-[[uc.alternativo]]
-titolo = "2a. La configurazione della verifica manca o non è valida"
-passi = [
-  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "2b. Non si legge alcun caso d'uso o alcun requisito"
-passi = [
-  "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "3a. Il caso d'uso indicato nello scenario 1c non esiste"
-passi = [
-  "Il sistema indica che l'identificativo non esiste, elenca gli identificativi letti e termina senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
@@ -514,6 +501,32 @@ titolo = "*a. Lo sviluppatore interrompe la verifica"
 passi = [
   "Il sistema non invia altre richieste al modello linguistico.",
   "Lo scenario prosegue dal passo 6; al passo 8 il sistema registra la verifica come interrotta, con i giudizi già ottenuti.",
+]
+
+[[uc.errore]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
+]
+
+[[uc.errore]]
+titolo = "2a. La configurazione della verifica manca o non è valida"
+da = { uc = "UC4.1", scenari = ["1a", "1b"] }
+passi = [
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "2b. Non si legge alcun caso d'uso o alcun requisito"
+da = { uc = "UC4.1", scenari = ["2a", "2b", "3a", "5a", "5d"] }
+passi = [
+  "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "3a. Il caso d'uso indicato nello scenario 1c non esiste"
+passi = [
+  "Il sistema indica che l'identificativo non esiste, elenca gli identificativi letti e termina senza registrare una verifica.",
 ]
 
 [[uc]]
@@ -661,12 +674,6 @@ note = [
 ]
 
 [[uc.alternativo]]
-titolo = "1a. È già in corso una verifica nello stesso progetto"
-passi = [
-  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
-]
-
-[[uc.alternativo]]
 titolo = "1b. Lo sviluppatore indica un modello linguistico per questa verifica"
 passi = [
   "La deduzione e i giudizi di questa verifica usano il modello indicato (assunzione A19).",
@@ -676,18 +683,6 @@ passi = [
 titolo = "1c. Lo sviluppatore chiede anche il codice che non deriva dai requisiti"
 passi = [
   "Dopo il passo 5 il sistema individua le parti del codice che non derivano da alcun requisito del progetto e al passo 10 le mostra nel riepilogo.",
-]
-
-[[uc.alternativo]]
-titolo = "2a. La configurazione della verifica manca o non è valida"
-passi = [
-  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "2b. Non si legge alcun requisito o alcun file di codice"
-passi = [
-  "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
@@ -707,6 +702,26 @@ titolo = "*a. Lo sviluppatore interrompe la verifica"
 passi = [
   "Il sistema non invia altre richieste al modello linguistico.",
   "Lo scenario prosegue dal passo 6; al passo 8 il sistema registra la verifica come interrotta, con i giudizi già ottenuti.",
+]
+
+[[uc.errore]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
+]
+
+[[uc.errore]]
+titolo = "2a. La configurazione della verifica manca o non è valida"
+da = { uc = "UC4.1", scenari = ["1a", "1b"] }
+passi = [
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "2b. Non si legge alcun requisito o alcun file di codice"
+da = { uc = "UC4.1", scenari = ["5a", "5d", "6a"] }
+passi = [
+  "Il sistema indica quale ingresso manca e termina senza registrare una verifica.",
 ]
 
 [[uc]]
@@ -849,30 +864,6 @@ note = [
 ]
 
 [[uc.alternativo]]
-titolo = "1a. È già in corso una verifica nello stesso progetto"
-passi = [
-  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
-]
-
-[[uc.alternativo]]
-titolo = "2a. La configurazione della verifica manca o non è valida"
-passi = [
-  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "3a. Il change indicato non esiste"
-passi = [
-  "Il sistema lo indica, elenca i change letti e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "3b. Il change non ha né una pre-proposta registrata con il suo nome né la sezione dei casi d'uso in `proposal.md`"
-passi = [
-  "Il sistema lo indica e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
 titolo = "3c. Nessuna pre-proposta è registrata con il nome del change, ma `proposal.md` ha la sezione dei casi d'uso"
 passi = [
   "Il sistema registra l'avviso «pre-proposta non registrata» e prosegue con i casi d'uso della sezione di `proposal.md`.",
@@ -909,6 +900,31 @@ passi = [
   "Lo scenario prosegue dal passo 7; al passo 9 il sistema registra la verifica come interrotta, con i giudizi già ottenuti.",
 ]
 
+[[uc.errore]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema rifiuta l'avvio, ne indica il motivo e termina.",
+]
+
+[[uc.errore]]
+titolo = "2a. La configurazione della verifica manca o non è valida"
+da = { uc = "UC4.1", scenari = ["1a", "1b"] }
+passi = [
+  "Il sistema lo indica, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "3a. Il change indicato non esiste"
+passi = [
+  "Il sistema lo indica, elenca i change letti e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "3b. Il change non ha né una pre-proposta registrata con il suo nome né la sezione dei casi d'uso in `proposal.md`"
+passi = [
+  "Il sistema lo indica e termina senza registrare una verifica.",
+]
+
 [[uc]]
 id = "UC10"
 titolo = "verifica di un requisito"
@@ -934,36 +950,6 @@ scenario = [
 ]
 note = [
   "L'agente riferisce l'esito allo sviluppatore nella sessione. La skill della verifica di un requisito descrive all'agente quando chiederla (assunzione A25). SpecCheck verifica e non corregge (assunzione A24).",
-]
-
-[[uc.alternativo]]
-titolo = "1a. È già in corso una verifica nello stesso progetto"
-passi = [
-  "Il sistema restituisce all'agente il rifiuto con il motivo e termina.",
-]
-
-[[uc.alternativo]]
-titolo = "2a. La configurazione della verifica manca o non è valida"
-passi = [
-  "Il sistema lo indica all'agente, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "2b. Non si legge alcun caso d'uso, alcun requisito o alcun file di codice"
-passi = [
-  "Il sistema restituisce all'agente l'indicazione dell'ingresso mancante e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "3a. L'identificativo indicato non esiste tra i requisiti in vigore né tra quelli rimossi da un change non archiviato"
-passi = [
-  "Il sistema restituisce all'agente l'errore e gli identificativi dei requisiti in vigore, e termina senza registrare una verifica.",
-]
-
-[[uc.alternativo]]
-titolo = "3b. Il requisito è rimosso da un solo change non archiviato"
-passi = [
-  "Il requisito non è più in vigore nel progetto (RF-130): il sistema restituisce all'agente l'avviso «modifica in corso», con il nome del change, e termina senza giudicare il requisito, senza aggiornare l'esito corrente e senza registrare una verifica.",
 ]
 
 [[uc.alternativo]]
@@ -996,6 +982,38 @@ passi = [
 titolo = "9a. Il requisito è modificato da un change non archiviato, oppure è toccato da più change non archiviati tra cui uno che lo rimuove"
 passi = [
   "Il sistema registra l'avviso «modifica in corso», con i nomi dei change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
+]
+
+[[uc.errore]]
+titolo = "1a. È già in corso una verifica nello stesso progetto"
+passi = [
+  "Il sistema restituisce all'agente il rifiuto con il motivo e termina.",
+]
+
+[[uc.errore]]
+titolo = "2a. La configurazione della verifica manca o non è valida"
+da = { uc = "UC4.1", scenari = ["1a", "1b"] }
+passi = [
+  "Il sistema lo indica all'agente, con il rimando a come crearla se manca o con i motivi se non è valida, e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "2b. Non si legge alcun caso d'uso, alcun requisito o alcun file di codice"
+da = { uc = "UC4.1", scenari = ["2a", "2b", "3a", "5a", "5d", "6a"] }
+passi = [
+  "Il sistema restituisce all'agente l'indicazione dell'ingresso mancante e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "3a. L'identificativo indicato non esiste tra i requisiti in vigore né tra quelli rimossi da un change non archiviato"
+passi = [
+  "Il sistema restituisce all'agente l'errore e gli identificativi dei requisiti in vigore, e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "3b. Il requisito è rimosso da un solo change non archiviato"
+passi = [
+  "Il requisito non è più in vigore nel progetto (RF-130): il sistema restituisce all'agente l'avviso «modifica in corso», con il nome del change, e termina senza giudicare il requisito, senza aggiornare l'esito corrente e senza registrare una verifica.",
 ]
 
 # --- Consultazione degli esiti ---
@@ -1034,12 +1052,6 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "2a. Non è stata registrata alcuna verifica"
-passi = [
-  "Il sistema lo indica, propone i comandi per avviare una verifica e termina.",
-]
-
-[[uc.alternativo]]
 titolo = "2b. I file del progetto sono cambiati dopo l'ultima verifica"
 passi = [
   "Il sistema avvisa che gli esiti mostrati possono non essere aggiornati e indica i file cambiati.",
@@ -1063,6 +1075,12 @@ passi = [
   "Il sistema mostra anche l'ultimo esito dei test collegati a ogni requisito.",
 ]
 
+[[uc.errore]]
+titolo = "2a. Non è stata registrata alcuna verifica"
+passi = [
+  "Il sistema lo indica, propone i comandi per avviare una verifica e termina.",
+]
+
 [[uc]]
 id = "UC12"
 titolo = "consultazione del dettaglio di un caso d'uso del progetto"
@@ -1079,12 +1097,6 @@ scenario = [
 ]
 
 [[uc.alternativo]]
-titolo = "1a. L'identificativo non ha un esito corrente"
-passi = [
-  "Il sistema lo indica, elenca gli identificativi con un esito e termina.",
-]
-
-[[uc.alternativo]]
 titolo = "1b. Lo sviluppatore chiede il dettaglio dal terminale, fuori da OpenCode"
 passi = [
   "Il sistema mostra lo stesso contenuto nel terminale.",
@@ -1094,6 +1106,12 @@ passi = [
 titolo = "3a. Il caso d'uso non ha un giudizio di rispondenza"
 passi = [
   "Il sistema mostra l'esito corrente e il motivo per cui il giudizio manca.",
+]
+
+[[uc.errore]]
+titolo = "1a. L'identificativo non ha un esito corrente"
+passi = [
+  "Il sistema lo indica, elenca gli identificativi con un esito e termina.",
 ]
 
 [[uc]]
@@ -1108,12 +1126,6 @@ scenario = [
   "Il sistema mostra il requisito: identificativo, nome, testo, tipo, file di origine e casi d'uso collegati con il loro esito corrente.",
   "Il sistema mostra le parti di codice e i test collegati, ciascuno con file, righe e tipo di collegamento, dichiarato o dedotto.",
   "Il sistema mostra l'ultimo giudizio di implementazione: esito, descrizione del comportamento del codice, parti del requisito non realizzate, parti di codice non pertinenti, motivazione ed evidenze.",
-]
-
-[[uc.alternativo]]
-titolo = "1a. L'identificativo non ha un esito corrente"
-passi = [
-  "Il sistema lo indica, elenca gli identificativi con un esito e termina.",
 ]
 
 [[uc.alternativo]]
@@ -1132,6 +1144,12 @@ passi = [
 titolo = "4a. Il requisito non ha un giudizio di implementazione"
 passi = [
   "Il sistema mostra l'esito corrente e il motivo per cui il giudizio manca.",
+]
+
+[[uc.errore]]
+titolo = "1a. L'identificativo non ha un esito corrente"
+passi = [
+  "Il sistema lo indica, elenca gli identificativi con un esito e termina.",
 ]
 
 # --- Diagrammi ---
