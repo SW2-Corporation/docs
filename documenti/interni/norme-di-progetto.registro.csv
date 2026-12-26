@@ -1,4 +1,5 @@
 versione,data,autore,verificatore,descrizione
+0.21.0,2026-12-25,Oussama Mahdi,Matteo Bellato,"Sezione Piano di Qualifica in Accertamento della qualità e allineamento del ruolo del Verificatore (VI-2026-12-11.4)"
 0.20.0,2026-12-16,David Sirbu, Patrizio Eleuteri,"Aggiunta delle norme sull'uso dell'IA (VI-2026-12-11.1)"
 0.19.0,2026-12-10,David Sirbu,Patrizio Eleuteri,"Accertamento della qualità, valore conseguito e misure del cruscotto, soglie solo in dati/gruppo.toml (VI-2026-12-01.7, VI-2026-12-01.16, VI-2026-12-01.17)"
 0.18.0,2026-12-10,Alessandro Paduret,Patrizio Eleuteri,Procedura per registrare l'approvazione e la copia firmata di ogni verbale esterno (VI-2026-12-01.4)

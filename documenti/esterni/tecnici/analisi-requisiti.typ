@@ -103,7 +103,7 @@
     data: "2026-12-18",
     titolo: [Scenari d'errore e valori dei limiti],
     origine: [Revisione interna degli scenari alternativi e dei parametri delle assunzioni, con i risultati del Proof of Concept.],
-    contenuto: [Configurazione della verifica non valida distinta da quella mancante (RF-172; UC4.1 e i casi d'uso che la includono); nome del change non valido nella pre-proposta (RF-173, UC5); verifica di un requisito ferma anche senza casi d'uso letti (RF-174, UC10), con RF-61 ristretto alla verifica tra requisiti e codice; avviso «modifica in corso» per un requisito rimosso anche nella verifica di un requisito (RF-170, UC10); dettaglio di un caso d'uso senza giudizio (RF-175, UC12); valore proposto del limite di dimensione, unità del limite di consumo e regola del nome di un change.],
+    contenuto: [Configurazione della verifica non valida distinta da quella mancante (RF-172; UC4.1 e i casi d'uso che la includono); nome del change non valido nella pre-proposta (RF-173, UC5); verifica di un requisito ferma anche senza casi d'uso letti (RF-174, UC10), con RF-61 ristretto alla verifica tra requisiti e codice; regole sui requisiti rimossi da change non archiviati (RF-90, RF-170, RF-176, RF-177), compreso l'arresto di UC10 per un requisito rimosso da un solo change; dettaglio di un caso d'uso senza giudizio (RF-175, UC12); valore proposto del limite di dimensione, unità del limite di consumo e regola del nome di un change.],
     assunzioni: [riviste A7, A15, A17, A19],
     tolti: (),
   ),

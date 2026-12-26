@@ -1599,15 +1599,15 @@ incremento = 1
 id = "RF-90"
 sezione = "verifica"
 nome = "Requisito inesistente chiesto dall'agente"
-testo = "Se l'identificativo indicato dall'agente di OpenCode non esiste, il sistema gli restituisce l'errore con gli identificativi dei requisiti letti e non registra una verifica."
-quando = "l'agente chiede la verifica di un identificativo che non esiste"
-allora = "l'agente riceve l'errore con gli identificativi dei requisiti letti e nessuna verifica è registrata"
+testo = "Se l'identificativo indicato dall'agente di OpenCode non esiste tra i requisiti in vigore del progetto né tra quelli rimossi da un change non archiviato, il sistema gli restituisce l'errore con gli identificativi dei requisiti in vigore e non registra una verifica."
+quando = "l'agente chiede la verifica di un identificativo assente sia dai requisiti in vigore del progetto sia da quelli rimossi da un change non archiviato"
+allora = "l'agente riceve l'errore con gli identificativi dei requisiti in vigore e nessuna verifica è registrata"
 priorita = "O"
 fonti = ["C9:CO-5", "C9:CO-8", "C9:CV-1", "UC10"]
 capacita = "verifica-requisito"
 change = "mvp-verifica-requisito"
 incremento = 1
-modificato = [4]
+modificato = [4, 8]
 
 [[req]]
 id = "RF-91"
@@ -1859,16 +1859,42 @@ modificato = [4]
 [[req]]
 id = "RF-170"
 sezione = "verifica"
-nome = "Requisito rimosso da un change in corso"
-testo = "Nella verifica tra requisiti e codice e nella verifica di un requisito, un requisito rimosso da un change non archiviato riceve l'avviso «modifica in corso», con il nome del change."
-quando = "un change non archiviato rimuove un requisito"
-allora = "la verifica tra requisiti e codice e la verifica di quel requisito registrano l'avviso «modifica in corso» con il nome del change"
+nome = "Requisito rimosso da un change in corso nella verifica tra requisiti e codice"
+testo = "Nella verifica tra requisiti e codice, un requisito rimosso da un solo change non archiviato non è in vigore nel progetto (RF-130), non è giudicato e riceve l'avviso «modifica in corso», con il nome del change."
+quando = "un solo change non archiviato rimuove un requisito"
+allora = "la verifica tra requisiti e codice non giudica il requisito e registra l'avviso «modifica in corso» con il nome del change"
 priorita = "O"
-fonti = ["C9:CO-8", "A5", "A16", "UC8", "UC10"]
+fonti = ["C9:CO-8", "A5", "A16", "UC8"]
 capacita = "verifica-requisiti-codice"
 change = "mvp-verifica-requisiti-codice"
 incremento = 4
 modificato = [8]
+
+[[req]]
+id = "RF-176"
+sezione = "verifica"
+nome = "Requisito rimosso da un change in corso nella verifica di un requisito"
+testo = "Nella verifica di un requisito, se il requisito indicato è rimosso da un solo change non archiviato, non è in vigore nel progetto (RF-130): il sistema non lo giudica, non aggiorna l'esito corrente, non registra una verifica e restituisce all'agente l'avviso «modifica in corso», con il nome del change."
+quando = "l'agente chiede la verifica di un requisito rimosso da un solo change non archiviato"
+allora = "il sistema restituisce all'agente l'avviso «modifica in corso» con il nome del change, non giudica il requisito, non aggiorna l'esito corrente e non registra una verifica"
+priorita = "O"
+fonti = ["C9:CO-8", "A5", "A16", "UC10"]
+capacita = "verifica-requisito"
+change = "mvp-verifica-requisito"
+incremento = 8
+
+[[req]]
+id = "RF-177"
+sezione = "verifica"
+nome = "Requisito rimosso da un change e toccato da altri change"
+testo = "Nella verifica tra requisiti e codice e nella verifica di un requisito, un requisito rimosso da un change non archiviato e toccato anche da un altro change non archiviato vale nella versione principale (RF-169), è giudicato e riceve l'avviso «modifica in corso» con i nomi dei change."
+quando = "più change non archiviati toccano un requisito e uno di essi lo rimuove"
+allora = "il requisito è giudicato nella versione principale e riceve l'avviso «modifica in corso» con i nomi dei change"
+priorita = "O"
+fonti = ["C9:CO-8", "A5", "A16", "UC8", "UC10"]
+capacita = "verifica-requisiti-codice"
+change = "mvp-verifica-requisiti-codice"
+incremento = 8
 
 [[req]]
 id = "RF-174"

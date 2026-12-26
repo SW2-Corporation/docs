@@ -1485,17 +1485,20 @@ def controlli(gruppo, fasi, ore, c, oggi):
     risultati.append(("Ore rispetto al previsto", stato, valore, f"scostamento entro ±{numero_it(soglia)}% dalle ore previste a oggi."))
 
     in_ritardo = ritardi(fasi, oggi)
+    massimo = gruppo.get("soglie", {}).get("voci_in_ritardo", 0)
+    massimo = massimo if numero(massimo) and massimo > 0 else 0
     if not fasi:
         stato, valore = "Da misurare", "Manca la pianificazione in dati/pianificazione.toml."
     elif in_ritardo:
         nomi = [nome for nome, _, _ in in_ritardo]
         quante = "1 voce" if len(nomi) == 1 else f"{len(nomi)} voci"
         elenco_nomi = ", ".join(nomi[:3]) + (f" e altre {len(nomi) - 3}" if len(nomi) > 3 else "")
-        stato = "Fuori soglia"
+        stato = "Fuori soglia" if len(nomi) > massimo else "Sotto controllo"
         valore = f'{quante} in ritardo: {e(elenco_nomi)}. <a href="pianificazione.html#situazione">Dettagli</a>'
     else:
         stato, valore = "Sotto controllo", "Nessuna attività né milestone in ritardo."
-    risultati.append(("Tempi", stato, valore, "nessuna attività né milestone oltre la data prevista."))
+    limite_tempi = f"al massimo {numero_it(massimo)} tra attività e milestone" if massimo else "nessuna attività né milestone"
+    risultati.append(("Tempi", stato, valore, f"{limite_tempi} oltre la data prevista."))
 
     if not ore:
         stato, valore = "Da misurare", "Nessuna ora ancora registrata in dati/ore.csv."

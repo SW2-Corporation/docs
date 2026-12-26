@@ -694,7 +694,7 @@ passi = [
 [[uc.alternativo]]
 titolo = "7a. Un requisito è modificato o rimosso da un change non archiviato"
 passi = [
-  "Il sistema registra per quel requisito l'avviso «modifica in corso», con il nome del change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
+  "Il sistema registra per quel requisito l'avviso «modifica in corso», con il nome del change; se il requisito è rimosso da un solo change non archiviato, non è in vigore e non è giudicato (RF-130); se è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
 ]
 
 [[uc.alternativo]]
@@ -979,9 +979,9 @@ passi = [
 ]
 
 [[uc.alternativo]]
-titolo = "9a. Il requisito è modificato o rimosso da un change non archiviato"
+titolo = "9a. Il requisito è modificato da un change non archiviato, oppure è toccato da più change non archiviati tra cui uno che lo rimuove"
 passi = [
-  "Il sistema registra l'avviso «modifica in corso», con il nome del change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
+  "Il sistema registra l'avviso «modifica in corso», con i nomi dei change; se il requisito è modificato, l'avviso prende il posto della discrepanza «requisito non conforme» (assunzione A16).",
 ]
 
 [[uc.errore]]
@@ -1005,9 +1005,15 @@ passi = [
 ]
 
 [[uc.errore]]
-titolo = "3a. L'identificativo indicato non esiste"
+titolo = "3a. L'identificativo indicato non esiste tra i requisiti in vigore né tra quelli rimossi da un change non archiviato"
 passi = [
-  "Il sistema restituisce all'agente l'errore e gli identificativi dei requisiti letti, e termina senza registrare una verifica.",
+  "Il sistema restituisce all'agente l'errore e gli identificativi dei requisiti in vigore, e termina senza registrare una verifica.",
+]
+
+[[uc.errore]]
+titolo = "3b. Il requisito è rimosso da un solo change non archiviato"
+passi = [
+  "Il requisito non è più in vigore nel progetto (RF-130): il sistema restituisce all'agente l'avviso «modifica in corso», con il nome del change, e termina senza giudicare il requisito, senza aggiornare l'esito corrente e senza registrare una verifica.",
 ]
 
 # --- Consultazione degli esiti ---
