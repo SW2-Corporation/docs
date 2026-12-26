@@ -373,15 +373,15 @@ modificato = [2, 7]
 id = "RF-25"
 sezione = "preparazione"
 nome = "Voci, scenari e passi"
-testo = "Il sistema riconosce nel testo di un caso d'uso le voci, lo scenario principale e gli scenari alternativi, con i loro passi."
-quando = "il testo di un caso d'uso ha le voci, lo scenario principale e uno scenario alternativo «3a»"
-allora = "la lettura restituisce le voci, i passi numerati dello scenario principale e lo scenario 3a con i suoi passi"
+testo = "Il sistema riconosce nel testo di un caso d'uso le voci, lo scenario principale, gli scenari alternativi e gli scenari di errore, con i loro passi; un testo senza la sezione degli scenari di errore resta valido."
+quando = "il testo di un caso d'uso ha le voci, lo scenario principale, uno scenario alternativo «3a» e uno scenario di errore «3b»"
+allora = "la lettura restituisce le voci, i passi numerati dello scenario principale, lo scenario alternativo 3a e lo scenario di errore 3b con i loro passi"
 priorita = "O"
 fonti = ["C9:CO-2", "C9:CO-5", "A4", "UC4.1"]
 capacita = "lettura-casi-uso"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [2]
+modificato = [2, 10]
 
 [[req]]
 id = "RF-26"
@@ -782,7 +782,7 @@ incremento = 8
 id = "RF-138"
 sezione = "proposta"
 nome = "Richiesta di interpretazione"
-testo = "Per ogni caso d'uso della pre-proposta il sistema chiede al modello linguistico l'interpretazione: l'obiettivo dell'attore primario, il comportamento atteso nello scenario principale e negli scenari alternativi, le ambiguità del testo."
+testo = "Per ogni caso d'uso della pre-proposta il sistema chiede al modello linguistico l'interpretazione: l'obiettivo dell'attore primario, il comportamento atteso nello scenario principale, negli scenari alternativi e negli scenari di errore, le ambiguità del testo."
 quando = "il sistema prepara la richiesta di interpretazione di un caso d'uso"
 allora = "la richiesta chiede l'obiettivo dell'attore primario, il comportamento atteso negli scenari e le ambiguità del testo"
 priorita = "O"
@@ -790,7 +790,7 @@ fonti = ["VE-2026-11-17.2", "A17", "UC5"]
 capacita = "pre-proposta"
 change = "mvp-pre-proposta"
 incremento = 2
-modificato = [3]
+modificato = [3, 10]
 
 [[req]]
 id = "RF-139"
@@ -1112,15 +1112,15 @@ modificato = [2]
 id = "RF-53"
 sezione = "verifica"
 nome = "Passi e scenari non riportati"
-testo = "Il giudizio di rispondenza elenca i passi e gli scenari del caso d'uso del progetto che nessun elemento delle specifiche collegato riporta."
-quando = "nessun elemento collegato riporta lo scenario alternativo 2a di un caso d'uso"
-allora = "il giudizio elenca 2a tra i passi e gli scenari non riportati"
+testo = "Il giudizio di rispondenza elenca i passi, gli scenari alternativi e gli scenari di errore del caso d'uso del progetto che nessun elemento delle specifiche collegato riporta."
+quando = "nessun elemento collegato riporta lo scenario alternativo 2a né lo scenario di errore 3b di un caso d'uso"
+allora = "il giudizio elenca 2a e 3b tra i passi e gli scenari non riportati"
 priorita = "O"
 fonti = ["C9:CO-5", "A9", "UC7.2"]
 capacita = "giudizi"
 change = "poc-verifica-change"
 incremento = 1
-modificato = [2, 3]
+modificato = [2, 3, 10]
 
 [[req]]
 id = "RF-54"
@@ -2765,7 +2765,7 @@ modificato = [2, 3, 4, 5]
 [[req]]
 id = "RV-11"
 nome = "Formato del testo dei casi d'uso"
-testo = "Il testo dei casi d'uso del progetto è in Markdown, nello stesso file del diagramma: ogni caso d'uso ha una sezione il cui titolo comincia con l'identificativo, con le voci attore primario, attori secondari, precondizioni, postcondizioni, scenario principale con passi numerati e scenari alternativi, scritte secondo le regole della documentazione dei formati di SpecCheck."
+testo = "Il testo dei casi d'uso del progetto è in Markdown, nello stesso file del diagramma: ogni caso d'uso ha una sezione il cui titolo comincia con l'identificativo, con le voci attore primario, attori secondari, precondizioni, postcondizioni, scenario principale con passi numerati, scenari alternativi e, se ce ne sono, scenari di errore, scritte secondo le regole della documentazione dei formati di SpecCheck; gli scenari di errore seguono gli scenari alternativi, con la stessa numerazione."
 quando = "il testo di un caso d'uso non ha lo scenario principale"
 allora = "la lettura registra un errore di lettura con file e riga"
 priorita = "O"
@@ -2774,7 +2774,7 @@ fonti = ["C9:CO-2", "VE-2026-11-17.3", "A4"]
 capacita = "lettura-casi-uso"
 change = "poc-lettura-ingressi"
 incremento = 1
-modificato = [2, 4]
+modificato = [2, 4, 10]
 
 [[req]]
 id = "RV-12"
