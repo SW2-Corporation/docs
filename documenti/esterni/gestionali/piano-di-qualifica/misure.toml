@@ -1,0 +1,159 @@
+# Misure raccolte a mano per il Piano di Qualifica. Le soglie non stanno qui: il documento le
+# legge da dati/gruppo.toml e segna da solo le misure fuori soglia.
+#
+# Per aggiungere uno sprint: un nuovo blocco [[sprint]] con tutte le metriche, [sprint.test]
+# e, nel documento, le tendenze e la sottosezione con le risposte alle misure fuori soglia.
+#
+# Ogni metrica ha:
+#   valore   numero confrontato con la soglia; per le metriche di verbali, pull request, documenti
+#            e membri è il caso peggiore dello sprint. Manca se non c'era niente da misurare
+#   testo    facoltativo: che cosa mostrare al posto del numero
+#   nota     facoltativa: dettaglio mostrato sotto il valore
+#
+# [sprint.test] riguarda l'ultima integrazione dello sprint sul main di speccheck, su Linux.
+# Ogni misura è [ottenuti, totale], una percentuale oppure un testo se non si può misurare.
+# I totali dei requisiti sono quelli in vigore alla fine dello sprint: non si aggiornano dopo.
+#   specificati  requisiti con metodo T che hanno un criterio di verifica
+#   poc          requisiti obbligatori del PoC con metodo T citati da almeno un test
+#   obbligatori  requisiti obbligatori con metodo T citati da almeno un test
+
+[[sprint]]
+numero = 2
+inizio = 2026-11-17
+fine = 2026-11-30
+
+[sprint.mpc]
+MPC-01 = { valore = 24.9 }
+MPC-02 = { valore = 106.6, nota = "mediana 17,6; 2 oltre su 11" }
+MPC-03 = { valore = 45.3 }
+MPC-04 = { valore = 100, nota = "10 su 10" }
+MPC-05 = { valore = 0 }
+MPC-06 = { valore = 0, nota = "0 su 13" }
+MPC-07 = { testo = "nessun ciclo" }
+MPC-08 = { testo = "nessun ciclo" }
+MPC-09 = { testo = "non in vigore" }
+MPC-10 = { valore = 567.5 }
+MPC-11 = { testo = "28 su 67" }
+MPC-12 = { valore = 45.5 }
+MPC-13 = { valore = 97.8 }
+MPC-14 = { valore = -53.5 }
+MPC-15 = { valore = 985 }
+MPC-16 = { valore = 0 }
+MPC-17 = { valore = 12.1, nota = "10,5 h su 87" }
+MPC-18 = { testo = "5 su 15", nota = "milestone 3 su 6" }
+MPC-19 = { testo = "non in vigore" }
+
+[sprint.test]
+commit = "190ee12"
+data = 2026-11-23
+specificati = "requisiti non ancora su main"
+poc = "non misurabile"
+obbligatori = "non misurabile"
+eseguiti = [1, 1]
+superati = [1, 1]
+righe = "non misurata"
+rami = "non misurata"
+
+[[sprint]]
+numero = 3
+inizio = 2026-12-01
+fine = 2026-12-18
+
+[sprint.mpc]
+MPC-01 = { valore = 72.5, nota = "1 oltre su 2" }
+MPC-02 = { valore = 313.4, nota = "mediana 4,6; 10 oltre su 250" }
+MPC-03 = { valore = 45.3 }
+MPC-04 = { valore = 100, nota = "28 su 28" }
+MPC-05 = { valore = 3 }
+MPC-06 = { valore = 0.4, nota = "1 su 258" }
+MPC-07 = { valore = 0, nota = "0 su 6" }
+MPC-08 = { testo = "nessun ciclo chiuso" }
+MPC-09 = { valore = 0 }
+MPC-10 = { valore = 3822.5 }
+MPC-11 = { testo = "46 su 67" }
+MPC-12 = { valore = 131.5 }
+MPC-13 = { valore = 160.7 }
+MPC-14 = { valore = -18.1 }
+MPC-15 = { valore = 2735 }
+MPC-16 = { valore = 10 }
+MPC-17 = { valore = 31, nota = "27 h su 87" }
+MPC-18 = { testo = "6 su 15", nota = "milestone 3 su 6" }
+MPC-19 = { valore = 100, nota = "1 su 1" }
+
+[sprint.test]
+commit = "ed308c5"
+data = 2026-12-14
+specificati = [190, 190]
+poc = [47, 47]
+obbligatori = [50, 134]
+eseguiti = [649, 651]
+superati = [649, 649]
+righe = 100
+rami = 99.7
+
+# Test che citano il codice del requisito nel titolo.
+[sprint.test.requisiti]
+RF-1 = 16
+RF-5 = 4
+RF-17 = 27
+RF-18 = 6
+RF-19 = 11
+RF-20 = 2
+RF-21 = 4
+RF-22 = 2
+RF-23 = 11
+RF-24 = 11
+RF-25 = 12
+RF-26 = 36
+RF-29 = 15
+RF-30 = 48
+RF-31 = 18
+RF-32 = 4
+RF-33 = 2
+RF-34 = 10
+RF-40 = 3
+RF-41 = 3
+RF-42 = 19
+RF-51 = 8
+RF-52 = 7
+RF-53 = 10
+RF-54 = 2
+RF-55 = 25
+RF-56 = 19
+RF-57 = 5
+RF-58 = 11
+RF-66 = 1
+RF-72 = 1
+RF-76 = 25
+RF-78 = 10
+RF-129 = 9
+RF-132 = 6
+RF-144 = 3
+RF-145 = 8
+RF-146 = 11
+RF-147 = 2
+RF-148 = 10
+RF-151 = 15
+RF-152 = 9
+RF-155 = 6
+RQ-1 = 22
+RQ-14 = 1
+RV-1 = 13
+RV-2 = 4
+RV-6 = 2
+RV-9 = 2
+RV-10 = 23
+RV-11 = 4
+RV-12 = 3
+RV-15 = 2
+RV-16 = 12
+RV-17 = 7
+RV-20 = 9
+RV-23 = 15
+RV-27 = 2
+RV-28 = 3
+RV-29 = 2
+RV-30 = 2
+RV-33 = 1
+RV-35 = 17
+RV-36 = 31
