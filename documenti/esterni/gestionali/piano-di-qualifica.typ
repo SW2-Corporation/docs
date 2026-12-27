@@ -13,6 +13,7 @@
 
 #let misure = toml("piano-di-qualifica/misure.toml")
 #let requisiti = toml("/documenti/esterni/tecnici/analisi-requisiti/requisiti.toml").req
+#let os-change = toml("/documenti/esterni/tecnici/analisi-requisiti/openspec.toml").change
 
 // numeri con la virgola decimale; gli importi passano da euro()
 #let num(x) = str(x).replace(".", ",")
@@ -218,8 +219,14 @@
 #let n-test(r) = test-s3.requisiti.at(r.id, default: 0)
 #let obbligatori = requisiti.filter(r => r.priorita == "O")
 #let del-tipo(tipo) = requisiti.filter(r => r.id.starts-with(tipo + "-"))
-// i testi dei requisiti contengono markup
-#let testo(x) = eval(x, mode: "markup")
+// consegna che realizza il requisito, come nell'Analisi dei Requisiti
+#let consegna(r) = if "change" in r { os-change.find(c => c.id == r.change).consegna } else { "successive" }
+// stato di un obiettivo di prodotto: i test già scritti oppure la prova che manca, secondo il metodo
+#let stato(r) = if n-test(r) > 0 { [#n-test(r) test] } else {
+  (T: [da provare], D: [da dimostrare], I: [da ispezionare], A: [da misurare]).at(metodo(r))
+}
+// i testi dei requisiti contengono markup e prendono l'apostrofo tipografico
+#let testo(x) = eval(x.replace("'", "’"), mode: "markup")
 
 = Introduzione
 
@@ -281,24 +288,24 @@ Gli indici di costo e di avanzamento (CPI e SPI) sono definiti nel Piano di Prog
 ) <tab-processo>
 
 == Qualità di prodotto
-Gli obiettivi di prodotto sono i requisiti di qualità (RQ) e prestazionali (RP) dell'Analisi dei Requisiti, da cui la #ref(<tab-prodotto>, supplement: [tabella]) li legge. I requisiti obbligatori valgono per il #g("Minimum Viable Product") (MVP). Quelli desiderabili diventano vincolanti se Zucchetti ne conferma le soglie. Le condizioni di ogni prova sono nell'Analisi dei Requisiti. L'ultima colonna conta i test già scritti alla fine dello sprint 3. Le metriche MPD si aggiungeranno quando saranno definite. Gli obiettivi sui test sono nella @tab-cruscotto-test.
+Gli obiettivi di prodotto sono i requisiti di qualità (RQ) e prestazionali (RP) dell'Analisi dei Requisiti, da cui la #ref(<tab-prodotto>, supplement: [tabella]) li legge. I requisiti obbligatori valgono per il #g("Minimum Viable Product") (MVP). Quelli desiderabili diventano vincolanti se Zucchetti ne conferma le soglie. La consegna è il #g("Proof of Concept") (PoC), l'MVP o una consegna successiva. Le condizioni di ogni prova sono nell'Analisi dei Requisiti. L'ultima colonna conta i test già scritti alla fine dello sprint 3 o dice, secondo il metodo di verifica, che cosa manca. Le metriche MPD si aggiungeranno quando saranno definite. Gli obiettivi sui test sono nella @tab-cruscotto-test.
 
 #figure(
   table(
-    columns: (auto, 1fr, 1.9fr, auto, auto),
-    table.header([Codice], [Nome], [Obiettivo], [Priorità], [Stato]),
+    columns: (auto, 1fr, auto, auto),
+    inset: (x: 6pt, y: 5pt),
+    table.header([Codice], [Requisito], [Priorità, metodo \ e consegna], [Stato]),
     ..requisiti
       .filter(r => r.id.starts-with("RQ") or r.id.starts-with("RP"))
       .map(r => (
         r.id,
-        testo(r.nome),
-        testo(upper(r.allora.first()) + r.allora.slice(1)),
-        (O: "obbl.", D: "desid.", Z: "opz.").at(r.priorita),
-        if n-test(r) > 0 { [#n-test(r) test] } else { [da provare] },
+        [*#testo(r.nome)* \ #testo(r.testo)],
+        [#(O: "obbl.", D: "desid.", Z: "opz.").at(r.priorita), #metodo(r), #consegna(r)],
+        stato(r),
       ))
       .flatten(),
   ),
-  caption: [Obiettivi di qualità di prodotto],
+  caption: [Obiettivi di qualità di prodotto (T: test, D: dimostrazione, I: ispezione, A: analisi)],
 ) <tab-prodotto>
 
 = Strategia di verifica
@@ -457,7 +464,7 @@ La macchina esegue SpecCheck e OpenCode, non il modello: non ha una GPU e la mem
 = Misure degli sprint
 
 == Cruscotto di valutazione della qualità <sez-cruscotto>
-La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le soglie. Le misure fuori soglia sono in grassetto, su fondo colorato e con il segno #sym.triangle.filled.small.t. Per verbali, pull request, documenti e membri il valore è il caso peggiore dello sprint. MPC-10 riguarda il solo sprint, mentre ore e costi sono cumulati dall'avvio. MPC-11 e MPC-18 riguardano la fase in corso, la #g("Requirements and Technology Baseline") (RTB). La #ref(<tab-cruscotto-test>, supplement: [tabella]) fa lo stesso per gli obiettivi sui test, compresa la copertura dei requisiti del #g("Proof of Concept") (PoC).
+La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le soglie. Le misure fuori soglia sono in grassetto, su fondo colorato e con il segno #sym.triangle.filled.small.t. Per verbali, pull request, documenti e membri il valore è il caso peggiore dello sprint. MPC-10 riguarda il solo sprint, mentre ore e costi sono cumulati dall'avvio. MPC-11 e MPC-18 riguardano la fase in corso, la #g("Requirements and Technology Baseline") (RTB). La #ref(<tab-cruscotto-test>, supplement: [tabella]) fa lo stesso per gli obiettivi sui test, compresa la copertura dei requisiti del PoC.
 
 #let tendenze = (
   "MPC-01": [Peggiora: un verbale su due oltre la soglia],
@@ -728,7 +735,7 @@ La #ref(<tab-realizzati>, supplement: [tabella]) elenca i #requisiti.filter(del-
   {
     table(
       columns: (auto, 1fr, auto, auto, auto, 1fr, auto, auto),
-      inset: (x: 4pt, y: 2.6pt),
+      inset: (x: 4pt, y: 2.4pt),
       table.header([Codice], [Nome], [Met.], [Test], [Codice], [Nome], [Met.], [Test]),
       ..range(meta)
         .map(i => (i, i + meta).map(j => {
