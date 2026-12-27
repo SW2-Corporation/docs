@@ -518,7 +518,7 @@ La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le sogl
 - *Verifiche (MPC-02).* Nello sprint 3 metà delle pull request è entrata in meno di cinque ore. Nello sprint 4, al 2026-12-25, 16 su 26 hanno superato le #num(gruppo.soglie.pull_request_ore) ore e la mediana è di 72, pur con due Verificatori. Il ritardo va cercato ogni giorno, non a fine sprint.
 - *Ore (MPC-14).* Alla fine dello sprint 3 mancavano 102,5 ore alle 234 previste per la fase, che finisce il 2027-01-08. Servono 4,9 ore al giorno, e nello sprint 3 sono state 4,8. Il piano ne chiede 72 allo sprint 4 e 36 allo sprint 5: se lo sprint 4 non le raggiunge, lo scarto non si chiude.
 - *Miglioramento (MPC-08).* Cinque cicli su sette hanno già mancato l'obiettivo (@tab-cicli). Se la retrospettiva li chiude, la prima misura di MPC-08 sarà sotto la soglia del #num(gruppo.soglie.cicli_efficaci)%. I prossimi cicli vanno misurati a metà sprint, quando si può ancora correggere.
-- *Test.* Il PoC è coperto. Con l'MVP conta la copertura dei requisiti obbligatori: ogni requisito nuovo deve entrare su `main` con il suo test.
+- *Test.* Alla fine dello sprint 3 il PoC era coperto. Con l'Analisi dei Requisiti v0.3.0 manca solo il test di RF-172 (`#496`). Con l'MVP conta la copertura dei requisiti obbligatori: ogni requisito nuovo deve entrare su `main` con il suo test.
 
 == Raccolta delle misure
 Le misure degli sprint 2 e 3 sono state raccolte il 2026-12-23, dopo la chiusura, perché il documento non esisteva ancora. Dallo sprint 4 si raccolgono l'ultimo giorno dello sprint. MPC-03, MPC-04 e MPC-05 vengono dai controlli automatici. Quelle da MPC-11 a MPC-18 seguono le formule del cruscotto del sito, ricalcolate all'ultimo giorno di ogni sprint. Le altre sono calcolate a mano dai dati di GitHub e dai verbali, su entrambi i repository.
@@ -699,22 +699,23 @@ Sono le issue aperte che incidono sugli obiettivi di questo documento. Quelle ol
     [2026-12-18],
 
     [`#446`], [Verifica di questo documento], [Candidatura alla RTB (MPC-16)], [2026-12-28],
+    [`#496`], [Test di RF-172 in `speccheck`], [Requisiti obbligatori del PoC tutti coperti], [2026-12-28],
   ),
-  caption: [Azioni aperte al 2026-12-25],
+  caption: [Azioni aperte al 2026-12-27],
 )]
 
 Dopo la prima raccolta si sono chiuse la `#476`, con i marcatori nel progetto di prova, e la `#487`, con la norma su questo documento. Le norme su test e validazione, attese entro il 2027-01-22, non hanno ancora una issue. #da-decidere aprirla e assegnarla.
 
 == Valutazione complessiva
 In vista della RTB il prodotto è più avanti dei processi:
-- *Prodotto:* il PoC è completo e provato. Manca la misura più importante, cioè quanto sono affidabili i giudizi del modello.
+- *Prodotto:* il PoC è completo e provato, salvo il test di RF-172 (`#496`). Manca la misura più importante, cioè quanto sono affidabili i giudizi del modello.
 - *Processi:* azioni tracciate e leggibilità sono stabili. Sono deboli la chiusura dei cicli di miglioramento, l'accettazione delle decisioni e l'aggiornamento della pianificazione.
 - *Rischio per lo sprint 5:* coincide con la sessione d'esami e ha di nuovo un solo Verificatore, la condizione che nello sprint 3 ha rallentato le pull request. #da-decidere limitare le pull request aperte insieme.
 
 Per candidarsi alla RTB servono ancora le decisioni di progettazione accettate, l'incontro con Zucchetti per confermare requisiti e soglie, e questo documento approvato. La prima misura di RQ-3 e RQ-4 è l'obiettivo di qualità più urgente dopo la candidatura.
 
 = Appendice: requisiti realizzati
-La #ref(<tab-realizzati>, supplement: [tabella]) elenca i #requisiti.filter(del-poc).len() requisiti del PoC, tutti realizzati alla fine dello sprint 3, con il metodo di verifica e il numero di test che ne citano il codice. RF-172 risulta senza test perché è stato scritto il 2026-12-25 per un comportamento già presente: lo prova un test che cita RF-17. Altri #requisiti.filter(r => not del-poc(r) and n-test(r) > 0).len() requisiti hanno già qualche test, ma fanno parte dell'MVP.
+La #ref(<tab-realizzati>, supplement: [tabella]) elenca i #requisiti.filter(del-poc).len() requisiti del PoC, tutti realizzati alla fine dello sprint 3, con il metodo di verifica e il numero di test che ne citano il codice. RF-172 è stato aggiunto il 2026-12-25 per un comportamento già presente nel codice, ma non ha ancora un test proprio. Un test che cita RF-17 controlla che la lettura si fermi con un errore, non che gli altri file restino chiusi. Il test mancante è nella `#496`. Altri #requisiti.filter(r => not del-poc(r) and n-test(r) > 0).len() requisiti hanno già qualche test, ma fanno parte dell'MVP.
 
 #let realizzati = requisiti.filter(del-poc)
 #let meta = calc.ceil(realizzati.len() / 2)
