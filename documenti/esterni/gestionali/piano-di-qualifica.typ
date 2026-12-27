@@ -149,8 +149,9 @@
   misura-test("obbligatori", [Requisiti obbligatori coperti], [Tutti alla PB]),
   misura-test("eseguiti", [Test automatici eseguiti], [Tutti, salvo quelli di altri sistemi operativi]),
   misura-test("superati", [Test automatici superati], [Tutti quelli eseguiti], limite: 100),
-  misura-test("righe", [Copertura delle righe], [≥ 80% (RV-19)], limite: 80),
-  misura-test("rami", [Copertura dei rami], [≥ 80% (limite del workflow)], limite: 80),
+  misura-test("righe", [Copertura delle righe], [≥ 90% (CI); RV-19 chiede l'80%], limite: 90),
+  misura-test("funzioni", [Copertura delle funzioni], [≥ 90% (CI)], limite: 90),
+  misura-test("rami", [Copertura dei rami], [≥ 80% (CI)], limite: 80),
 )
 
 #let testo-soglia(m) = {
@@ -350,6 +351,8 @@ Il workflow `Verifica` parte a ogni pull request e a ogni integrazione su `main`
   caption: [Controlli automatici per repository],
 )]
 
+Le soglie di copertura del workflow (CI) sono quelle usate nella @tab-cruscotto-test. Per le righe il gruppo si è dato un limite più severo di RV-19, che chiede l'80%. Per funzioni e rami l'Analisi dei Requisiti non fissa una soglia.
+
 == Test di sistema
 Ogni requisito dell'Analisi dei Requisiti ha un #g("criterio di verifica"): "quando" descrive la situazione da provare, "allora" il risultato atteso. Per i requisiti con metodo T questo criterio è la specifica del test di sistema. Il Piano di Qualifica non lo riporta, per non avere due copie da tenere allineate. Per esempio, TS-RP-1 legge cinque volte gli ingressi del #g("progetto di prova") ed è superato se la mediana dei tempi è al massimo 5 secondi.
 
@@ -478,6 +481,7 @@ La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le sogl
   "eseguiti": [Il codice del PoC è nato con i suoi test],
   "superati": [Stabile al massimo],
   "righe": [Prima misura, ben sopra la soglia],
+  "funzioni": [Prima misura, ben sopra la soglia],
   "rami": [Prima misura, ben sopra la soglia],
 )
 

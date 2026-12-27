@@ -52,6 +52,7 @@ obbligatori = "non misurabile"
 eseguiti = [1, 1]
 superati = [1, 1]
 righe = "non misurata"
+funzioni = "non misurata"
 rami = "non misurata"
 
 [[sprint]]
@@ -89,6 +90,7 @@ obbligatori = [50, 134]
 eseguiti = [649, 651]
 superati = [649, 649]
 righe = 100
+funzioni = 100
 rami = 99.7
 
 # Test che citano il codice del requisito nel titolo.
