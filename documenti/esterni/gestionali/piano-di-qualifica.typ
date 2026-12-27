@@ -225,6 +225,8 @@
 #let stato(r) = if n-test(r) > 0 { [#n-test(r) test] } else {
   (T: [da provare], D: [da dimostrare], I: [da ispezionare], A: [da misurare]).at(metodo(r))
 }
+// riga finale di una tabella, larga quanto la tabella
+#let nota-tabella(colonne, corpo) = table.cell(colspan: colonne, align: left, text(size: 0.85em, corpo))
 // i testi dei requisiti contengono markup e prendono l'apostrofo tipografico
 #let testo(x) = eval(x.replace("'", "’"), mode: "markup")
 
@@ -233,7 +235,7 @@
 == Scopo del documento
 Questo documento fissa gli obiettivi di qualità di SpecCheck e del modo di lavorare del gruppo SW2 Corporation. Dice come il gruppo li verifica, riporta le misure di ogni sprint e le decisioni che ne sono seguite. Le definizioni e le formule delle metriche sono nelle Norme di Progetto.
 
-Il documento cresce a ogni sprint: si aggiungono le misure del periodo, prima della retrospettiva, e poi le decisioni prese.
+Il documento cresce a ogni sprint: si aggiungono le misure del periodo, prima della retrospettiva, e poi le decisioni prese. I numeri di issue e pull request senza prefisso sono del repository `docs`.
 
 == Scopo del prodotto
 SpecCheck è un'estensione di #g("OpenCode"). Controlla che i #g("casi d'uso"), le specifiche scritte con #g("OpenSpec") e il codice sorgente dicano la stessa cosa, e segnala ogni #g("discrepanza"). Una parte del controllo è affidata al codice e dà sempre lo stesso risultato. L'altra è affidata a un #g("Large Language Model") (LLM), le cui risposte possono cambiare da una volta all'altra: per questo si misura in modo diverso.
@@ -250,7 +252,7 @@ I termini con un significato specifico portano il pedice G alla prima occorrenza
 - #rif-doc("Verbale interno 2026-11-13", "1.0.0"), con la data da cui si contano le ore su C9 (VI-2026-11-13.2).
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con la scelta di provare SpecCheck su un progetto inventato, con discrepanze note (VE-2026-11-17.7).
 - #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con la retrospettiva dello sprint 2 e i primi cicli di miglioramento.
-- #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con la decisione di completare questo documento (VI-2026-12-11.4).
+- #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con le decisioni sull'uso dell'intelligenza artificiale, sullo stato delle decisioni di progettazione, su questo documento e sulla durata dello sprint 3 (VI-2026-12-11.1, VI-2026-12-11.3, VI-2026-12-11.4, VI-2026-12-11.5).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi seguita dalle Norme di Progetto.
@@ -264,10 +266,10 @@ I termini con un significato specifico portano il pedice G alla prima occorrenza
 Il documento copre gli sprint 2 e 3. Lo sprint 1 non ha misure, perché si è svolto quasi tutto sul capitolato precedente. Restano aperti questi punti:
 - gli esiti dei cicli di miglioramento e le risposte segnate "da decidere in retrospettiva", attesi dalla retrospettiva del 2026-12-29;
 - le metriche di prodotto (MPD) sull'accuratezza dei giudizi, non ancora definite nelle Norme di Progetto (`#188`);
-- le soglie dei requisiti di qualità e prestazionali, proposte dal gruppo e da confermare con Zucchetti (assunzioni A18 e A29);
+- le soglie dei requisiti di qualità e prestazionali, proposte dal gruppo e da confermare con Zucchetti (assunzioni A18, A25 e A29);
 - livelli, codici e obiettivi dei test, che restano una proposta fino alle norme su test e validazione, previste entro il 2027-01-22 (VI-2026-12-01.19);
-- la soglia di MPC-19, che manca in `dati/gruppo.toml`;
-- gli indici di costo e di avanzamento (CPI e SPI), non calcolati finché il valore conseguito non è affidabile.
+- la soglia di MPC-19, che manca in `dati/gruppo.toml` (`#497`);
+- gli indici di costo e di avanzamento (CPI e SPI), non calcolati finché il valore conseguito non è affidabile (`#497`).
 
 Lo sprint 4 si chiude il 2026-12-28 e le sue misure entrano con il prossimo aggiornamento.
 
@@ -311,9 +313,9 @@ Gli obiettivi di prodotto sono i requisiti di qualità (RQ) e prestazionali (RP)
 = Strategia di verifica
 
 == Principi
-- Ogni modifica passa da una pull request, controllata dagli strumenti e da un membro diverso dall'autore.
+- Ogni modifica passa da una pull request, controllata dagli strumenti e da un membro diverso dall'autore: un Verificatore per documenti, codice e decisioni di progettazione, un Verificatore o l'Amministratore per il sito e gli strumenti.
 - Ogni requisito ha un metodo di verifica, scelto nell'Analisi dei Requisiti: test (T), dimostrazione (D), ispezione (I) o analisi (A).
-- Ciò che fa il codice si prova con test automatici, che non chiamano mai un modello LLM.
+- Ciò che fa il codice si prova con test automatici. Quelli scritti finora non chiamano un modello LLM. Un modello serve invece per i tempi di RP-3 e, in parte, di RP-4 (@sez-macchina). Per i casi d'uso che RV-18 chiede di ripetere a ogni modifica del codice, le norme sui test diranno come ottenere le risposte del modello.
 - Ciò che giudica un modello si misura con prove ripetute su un progetto dalle discrepanze note.
 
 == Livelli di test
@@ -338,7 +340,7 @@ La #ref(<tab-livelli>, supplement: [tabella]) propone cinque livelli. I test di 
     [Validazione dell'MVP],
 
     [Regressione],
-    [Che le modifiche non rompano nulla],
+    [Che le modifiche non introducano regressioni],
     [nessuno],
     [Tutti i test automatici già scritti],
     [A ogni pull request e integrazione],
@@ -384,6 +386,7 @@ I requisiti sono #requisiti.len(). Quelli con un altro metodo si accertano con d
     [Prestazionali (RP)], ..conta(del-tipo("RP")),
     [Di vincolo (RV)], ..conta(del-tipo("RV")),
     [*Totale*], ..conta(requisiti).map(x => [*#x*]),
+    nota-tabella(7)[Requisiti dell'Analisi dei Requisiti v0.3.0. La @tab-cruscotto-test usa la v0.2.1, in vigore alla fine dello sprint 3: i requisiti con metodo T erano #test-s3.specificati.last(), ora sono #requisiti.filter(r => metodo(r) == "T").len().],
   ),
   caption: [Requisiti per metodo di verifica],
 ) <tab-metodi>]
@@ -448,14 +451,14 @@ Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-
 == Misura dei giudizi dei modelli LLM
 Un #g("giudizio") può cambiare a parità di ingressi, quindi una sola prova non basta. Le prove seguono queste regole:
 + si usa il progetto di prova, con il suo elenco di discrepanze note, che il modello non deve mai leggere;
-+ ogni ripetizione parte senza giudizi registrati in precedenza;
++ per RQ-5 le verifiche si ripetono cinque volte (assunzione A18), e ogni ripetizione parte senza giudizi registrati in precedenza;
 + si registrano data, commit, modello, servizio e numero di ripetizioni;
 + si riportano tutti i valori, non solo la media, e le ripetizioni senza risposta contano come fallite;
 + si provano un modello grande e uno piccolo, come chiede il capitolato.
 
-L'elenco contiene tre discrepanze. Trovarne due su tre dà il 67%, quindi l'80% chiesto da RQ-3 equivale a trovarle tutte.
+L'elenco attuale è quello del PoC e contiene tre discrepanze. Trovarne due su tre dà il 67%, quindi l'80% chiesto da RQ-3 equivale a trovarle tutte. Per l'MVP RV-20 chiede un catalogo con almeno una discrepanza per ogni tipo.
 
-== Macchina di riferimento
+== Macchina di riferimento <sez-macchina>
 I tempi di RP-1, RP-2, RP-3 e RP-4 si misurano sulla macchina di GitHub Actions che esegue già il workflow `Verifica`: Linux, 4 processori virtuali, 16 GB di memoria e 14 GB di disco. Tutti i membri possono usarla e le prove si ripetono nelle stesse condizioni. Ogni misura è la mediana di cinque esecuzioni.
 
 La macchina esegue SpecCheck e OpenCode, non il modello: non ha una GPU e la memoria non basta per i modelli previsti. In RP-3, e in RP-4 per la stessa parte, il modello risponde da un servizio esterno, che pesa più della macchina sul tempo totale. Modello e servizio si registrano insieme al tempo.
@@ -521,6 +524,7 @@ La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le sogl
     ..obiettivi-test
       .map(m => (m.nome, m.obiettivo, ..misure.sprint.map(s => cella-misura(m, leggi(s, m))), tendenze.at(m.codice)))
       .flatten(),
+    nota-tabella(5)[Lo sprint 3 usa l'Analisi dei Requisiti v0.2.1. Con la v0.3.0 i requisiti con metodo T passano da #test-s3.specificati.last() a #requisiti.filter(r => metodo(r) == "T").len(), gli obbligatori tra questi da #test-s3.obbligatori.last() a #obbligatori.filter(r => metodo(r) == "T").len() e gli obbligatori del PoC da #test-s3.poc.last() a #obbligatori.filter(r => metodo(r) == "T" and del-poc(r)).len().],
   ),
   caption: [Cruscotto: misure dei test degli sprint 2 e 3],
 ) <tab-cruscotto-test>]
@@ -536,7 +540,7 @@ Le misure degli sprint 2 e 3 sono state raccolte il 2026-12-23, dopo la chiusura
 
 I test sono quelli dell'ultima integrazione di ogni sprint su `main` di `speccheck`, eseguiti su Linux. Un requisito è coperto se almeno un test ne cita il codice; si contano solo i requisiti con metodo T. I conteggi dello sprint 3 usano i requisiti in vigore alla sua chiusura (Analisi dei Requisiti v0.2.1).
 
-MPC-05 conta le esecuzioni fallite per un errore reale. Sono escluse 12 esecuzioni dello sprint 3, annullate mentre il controllo su macOS aspettava una macchina libera (`#481`).
+MPC-05 conta le esecuzioni fallite per un errore reale. Sono escluse 12 esecuzioni dello sprint 3, annullate mentre il controllo su macOS aspettava una macchina libera (`docs#481`).
 
 
 == Sprint 2 (2026-11-17 -- 2026-11-30)
@@ -608,21 +612,21 @@ Tra gli obiettivi di prodotto della @tab-prodotto, solo RQ-1 e RQ-14 hanno già 
 Due cautele servono a leggere questi numeri. Un test che cita un requisito non lo prova sempre per intero. Una copertura alta, poi, non dice nulla sulla bontà dei giudizi del modello, che oggi non hanno ancora una misura.
 
 === Prove con i modelli LLM
-Le tre prove svolte finora rispondono a dubbi di progettazione. Le misure di RQ-3, RQ-4 e RQ-5, che RV-21 chiede di riportare qui, non ci sono ancora.
+Le tre prove svolte finora rispondono a dubbi di progettazione. RV-21 chiede di riportare qui le misure dei giudizi con il modello grande (RQ-3, RQ-4 e RQ-5) e con un modello piccolo (RQ-6 e RQ-7): non ci sono ancora.
 
 #block(breakable: false)[#figure(
   table(
     columns: (1fr, 1.4fr, 1.5fr),
     table.header([Prova], [Risultato], [Che cosa ne segue]),
-    [Leggere un diagramma dal sorgente (`#141`): tre modelli, cinque ripetizioni per formato],
+    [Leggere un diagramma dal sorgente (`docs#141`): tre modelli, cinque ripetizioni per formato],
     [Con Mermaid due errori, in una sola risposta su 15],
     [I diagrammi li legge il codice e non il modello: questi errori non possono più accadere],
 
-    [Giudicare se il codice realizza cinque requisiti (`#312`, 2026-12-10): un modello, tre ripetizioni valide],
+    [Giudicare se il codice realizza cinque requisiti (`docs#312`, 2026-12-10): un modello, tre ripetizioni valide],
     [15 giudizi su 15 concordi e corretti],
     [Mancano requisiti realizzati in parte o in modo errato: la prova non dice se il modello li riconosce],
 
-    [Leggere un diagramma da un'immagine (`#242`, 2026-12-11): cinque modelli, tre ripetizioni],
+    [Leggere un diagramma da un'immagine (`docs#242`, 2026-12-11): cinque modelli, tre ripetizioni],
     [Attori e casi d'uso sempre giusti. Un modello legge tutte le relazioni, tre ne sbagliano, uno non risponde],
     [La lettura da immagini resta opzionale e richiede un controllo delle relazioni],
   ),
@@ -636,7 +640,9 @@ Le tre prove svolte finora rispondono a dubbi di progettazione. Le misure di RQ-
 - *Sprint 3*: la retrospettiva è prevista il 2026-12-29. Discuterà le misure fuori soglia della @sez-sprint-3.
 
 == Cicli di miglioramento
-Il verbale indicato riporta problema, causa e modifica. Qui si misura solo l'effetto, al 2026-12-25. L'esito è provvisorio: diventa definitivo con la retrospettiva, che decide se confermare la modifica, cambiarla o toglierla. I cicli aperti sono sette e nessuno è ancora chiuso.
+Il verbale indicato riporta problema, causa e modifica. Qui si misura solo l'effetto, al 2026-12-25. L'esito è provvisorio: diventa definitivo con la retrospettiva, che decide se confermare la modifica, cambiarla o toglierla. I cicli aperti sono sette e nessuno è ancora chiuso. Cinque vengono dalla retrospettiva dello sprint 2 (da VI-2026-12-01.1 a VI-2026-12-01.5), uno dall'esame delle Norme di Progetto nella stessa riunione (VI-2026-12-01.6) e uno dalla riunione del 2026-12-11 (VI-2026-12-11.1).
+
+Quest'ultimo conta le pull request integrate dopo la `docs#460`, che ha messo in vigore la norma il 2026-12-16, e fino al 2026-12-25. MPC-19 dello sprint 3 si ferma invece al 2026-12-18 e ne conta una sola, la `docs#462`.
 
 #figure(
   table(
@@ -682,7 +688,7 @@ Il verbale indicato riporta problema, causa e modifica. Qui si misura solo l'eff
     [VI-2026-12-11.1],
     [Ogni pull request dichiara l'uso dell'IA],
     [Pull request con la dichiarazione completa],
-    [26 su 27: manca nella `#459` di `docs`],
+    [26 su 27: manca nella `docs#459`, aperta prima della norma e integrata nello sprint 4],
     [2026-12-29 \ non raggiunto],
   ),
   caption: [Cicli di miglioramento aperti],
@@ -711,6 +717,10 @@ Sono le issue aperte che incidono sugli obiettivi di questo documento. Quelle ol
 
     [`#446`], [Verifica di questo documento], [Candidatura alla RTB (MPC-16)], [2026-12-28],
     [`#496`], [Test di RF-172 in `speccheck`], [Requisiti obbligatori del PoC tutti coperti], [2026-12-28],
+    [`#497`],
+    [Metriche, soglie e controlli nelle Norme di Progetto],
+    [Soglia di MPC-19, calcolo di CPI e SPI, data di verifica dei cicli (MPC-07)],
+    [2027-01-11],
   ),
   caption: [Azioni aperte al 2026-12-27],
 )]
@@ -723,7 +733,7 @@ In vista della RTB il prodotto è più avanti dei processi:
 - *Processi:* azioni tracciate e leggibilità sono stabili. Sono deboli la chiusura dei cicli di miglioramento, l'accettazione delle decisioni e l'aggiornamento della pianificazione.
 - *Rischio per lo sprint 5:* coincide con la sessione d'esami e ha di nuovo un solo Verificatore, la condizione che nello sprint 3 ha rallentato le pull request. #da-decidere limitare le pull request aperte insieme.
 
-Per candidarsi alla RTB servono ancora le decisioni di progettazione accettate, l'incontro con Zucchetti per confermare requisiti e soglie, e questo documento approvato. La prima misura di RQ-3 e RQ-4 è l'obiettivo di qualità più urgente dopo la candidatura.
+Per candidarsi alla RTB servono ancora le decisioni di progettazione accettate, l'incontro con Zucchetti per confermare requisiti e soglie, e questo documento approvato. La prima misura di RQ-3 e RQ-4 è l'obiettivo di qualità più urgente dopo la candidatura, seguita da RQ-5 e dalle prove con un modello piccolo (RQ-6 e RQ-7).
 
 = Appendice: requisiti realizzati
 La #ref(<tab-realizzati>, supplement: [tabella]) elenca i #requisiti.filter(del-poc).len() requisiti del PoC, tutti realizzati alla fine dello sprint 3, con il metodo di verifica e il numero di test che ne citano il codice. RF-172 è stato aggiunto il 2026-12-25 per un comportamento già presente nel codice, ma non ha ancora un test proprio. Un test che cita RF-17 controlla che la lettura si fermi con un errore, non che gli altri file restino chiusi. Il test mancante è nella `#496`. Altri #requisiti.filter(r => not del-poc(r) and n-test(r) > 0).len() requisiti hanno già qualche test, ma fanno parte dell'MVP.
