@@ -20,12 +20,14 @@
 
 // Metriche di processo. "soglia" è una chiave di dati/gruppo.toml; "limite" è un vincolo fisso.
 // verso: max = non superare, min = non scendere sotto, scarto = valore assoluto, none = senza soglia
-#let metrica(codice, nome, obiettivo, soglia: none, limite: none, verso: none, unita: "") = (
+// da-definire: la metrica avrà una soglia, ma dati/gruppo.toml non la riporta ancora
+#let metrica(codice, nome, obiettivo, soglia: none, limite: none, verso: none, unita: "", da-definire: false) = (
   codice: codice,
   nome: nome,
   obiettivo: obiettivo,
   verso: verso,
   unita: unita,
+  da-definire: da-definire,
   limite: if soglia != none { gruppo.soglie.at(soglia) } else { limite },
 )
 #let ore = "\u{a0}h"
@@ -135,6 +137,7 @@
     [Uso dell'IA dichiarato],
     [Ogni pull request dichiara se e come è stata usata l'intelligenza artificiale (IA)],
     unita: "%",
+    da-definire: true,
   ),
 )
 
@@ -155,7 +158,7 @@
 )
 
 #let testo-soglia(m) = {
-  if m.verso == none { [senza soglia] } else if m.verso == "scarto" { [±#quantita(m.limite, m.unita)] } else if (
+  if m.da-definire { [da definire] } else if m.verso == none { [senza soglia] } else if m.verso == "scarto" { [±#quantita(m.limite, m.unita)] } else if (
     m.limite == 0
   ) { [0] } else if m.verso == "max" { [≤ #quantita(m.limite, m.unita)] } else { [≥ #quantita(m.limite, m.unita)] }
 }
@@ -256,16 +259,17 @@ Il documento copre gli sprint 2 e 3. Lo sprint 1 non ha misure, perché si è sv
 - le metriche di prodotto (MPD) sull'accuratezza dei giudizi, non ancora definite nelle Norme di Progetto (`#188`);
 - le soglie dei requisiti di qualità e prestazionali, proposte dal gruppo e da confermare con Zucchetti (assunzioni A18 e A29);
 - livelli, codici e obiettivi dei test, che restano una proposta fino alle norme su test e validazione, previste entro il 2027-01-22 (VI-2026-12-01.19);
-- la soglia di MPC-19, che manca in `dati/gruppo.toml`.
+- la soglia di MPC-19, che manca in `dati/gruppo.toml`;
+- gli indici di costo e di avanzamento (CPI e SPI), non calcolati finché il valore conseguito non è affidabile.
 
 Lo sprint 4 si chiude il 2026-12-28 e le sue misure entrano con il prossimo aggiornamento.
 
 = Obiettivi di qualità
 
 == Qualità di processo
-La #ref(<tab-processo>, supplement: [tabella]) riporta un obiettivo per ogni metrica. Le soglie sono lette da `dati/gruppo.toml`, la stessa fonte del cruscotto. MPC-15 e MPC-17 hanno un limite fisso: il costo aggiudicato e la ripartizione personale delle ore, che non supera mai le 95 ore. Le metriche da MPC-10 a MPC-13 e MPC-18 non hanno soglia: servono a leggere le altre. MPC-19 è in vigore dal 2026-12-16 e la sua soglia è da definire.
+La #ref(<tab-processo>, supplement: [tabella]) riporta un obiettivo per ogni metrica. Le soglie sono lette da `dati/gruppo.toml`, la stessa fonte del cruscotto. MPC-15 e MPC-17 hanno un limite fisso: il costo aggiudicato e la ripartizione personale delle ore, che non supera mai le 95 ore. Le metriche da MPC-10 a MPC-13 e MPC-18 non hanno soglia: servono a leggere le altre. MPC-19 è in vigore dal 2026-12-16 e la sua soglia è da definire: VI-2026-12-11.1 fissa già l'obiettivo, cioè tutte le pull request, ma il valore non è ancora in `dati/gruppo.toml`.
 
-Gli indici di costo e di avanzamento (CPI e SPI) sono definiti nel Piano di Progetto.
+Gli indici di costo e di avanzamento (CPI e SPI) sono definiti nel Piano di Progetto, con una soglia minima di #num(gruppo.soglie.cpi) per il CPI e di #num(gruppo.soglie.spi) per l'SPI. Qui non sono calcolati, perché dipendono entrambi dal valore conseguito. MPC-10 non è affidabile finché le stime non sono riviste (@sez-sprint-3). Inoltre il Piano di Progetto ricava il valore conseguito dalla percentuale di avanzamento, MPC-10 dalle stime delle issue: i due calcoli vanno prima allineati.
 
 #figure(
   table(
@@ -493,7 +497,7 @@ La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le sogl
     ..metriche
       .map(m => (
         [#m.codice \ #m.nome],
-        if m.verso == none { [nessuna] } else { testo-soglia(m) },
+        testo-soglia(m),
         ..misure.sprint.map(s => cella-misura(m, leggi(s, m))),
         tendenze.at(m.codice),
       ))
