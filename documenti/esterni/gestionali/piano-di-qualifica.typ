@@ -225,7 +225,7 @@ Questo documento fissa gli obiettivi di qualità di SpecCheck e del modo di lavo
 Il documento cresce a ogni sprint: si aggiungono le misure del periodo, prima della retrospettiva, e poi le decisioni prese.
 
 == Scopo del prodotto
-SpecCheck è un'estensione di #g("OpenCode"). Controlla che i casi d'uso, le specifiche scritte con #g("OpenSpec") e il codice sorgente dicano la stessa cosa, e segnala ogni #g("discrepanza"). Una parte del controllo è affidata al codice e dà sempre lo stesso risultato. L'altra è affidata a un #g("Large Language Model") (LLM), le cui risposte possono cambiare da una volta all'altra: per questo si misura in modo diverso.
+SpecCheck è un'estensione di #g("OpenCode"). Controlla che i #g("casi d'uso"), le specifiche scritte con #g("OpenSpec") e il codice sorgente dicano la stessa cosa, e segnala ogni #g("discrepanza"). Una parte del controllo è affidata al codice e dà sempre lo stesso risultato. L'altra è affidata a un #g("Large Language Model") (LLM), le cui risposte possono cambiare da una volta all'altra: per questo si misura in modo diverso.
 
 == Glossario
 I termini con un significato specifico portano il pedice G alla prima occorrenza e rimandano al glossario del gruppo.
@@ -235,10 +235,15 @@ I termini con un significato specifico portano il pedice G alla prima occorrenza
 === Riferimenti normativi
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-29").
 - #rif-doc("Norme di Progetto", "0.21.0"), sezioni Accertamento della qualità, Miglioramento e Metriche.
+- #rif-doc("Dichiarazione degli impegni", "2.0.0"), con il costo aggiudicato e la ripartizione delle ore per membro e ruolo.
+- #rif-doc("Verbale interno 2026-11-13", "1.0.0"), con la data da cui si contano le ore su C9 (VI-2026-11-13.2).
+- #rif-doc("Verbale esterno 2026-11-17", "1.0.1"), con la scelta di provare SpecCheck su un progetto inventato, con discrepanze note (VE-2026-11-17.7).
 - #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con la retrospettiva dello sprint 2 e i primi cicli di miglioramento.
 - #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con la decisione di completare questo documento (VI-2026-12-11.4).
 
 === Riferimenti informativi
+- ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi seguita dalle Norme di Progetto.
+- ISO/IEC 25010:2023, Systems and software engineering, Systems and software Quality Requirements and Evaluation (SQuaRE), Product quality model: le caratteristiche con cui l'Analisi dei Requisiti classifica i requisiti di qualità.
 - #rif-web("Capitolato C9: SpecCheck", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
 - #rif-doc("Analisi dei Requisiti", "0.3.0"), con i requisiti, i criteri di verifica e le assunzioni citate.
 - #rif-doc("Piano di Progetto", "0.1.1"), con preventivo, rischi e indici di costo e di avanzamento.
@@ -346,7 +351,7 @@ Il workflow `Verifica` parte a ogni pull request e a ogni integrazione su `main`
 )]
 
 == Test di sistema
-Ogni requisito dell'Analisi dei Requisiti ha un criterio di verifica: "quando" descrive la situazione da provare, "allora" il risultato atteso. Per i requisiti con metodo T questo criterio è la specifica del test di sistema. Il Piano di Qualifica non lo riporta, per non avere due copie da tenere allineate. Per esempio, TS-RP-1 legge cinque volte gli ingressi del progetto di prova ed è superato se la mediana dei tempi è al massimo 5 secondi.
+Ogni requisito dell'Analisi dei Requisiti ha un #g("criterio di verifica"): "quando" descrive la situazione da provare, "allora" il risultato atteso. Per i requisiti con metodo T questo criterio è la specifica del test di sistema. Il Piano di Qualifica non lo riporta, per non avere due copie da tenere allineate. Per esempio, TS-RP-1 legge cinque volte gli ingressi del #g("progetto di prova") ed è superato se la mediana dei tempi è al massimo 5 secondi.
 
 I requisiti sono #requisiti.len(). Quelli con un altro metodo si accertano con dimostrazione, ispezione o analisi, ma alcuni hanno anche un test. L'ultima colonna conta i requisiti citati da almeno un test alla fine dello sprint 3.
 
@@ -370,7 +375,7 @@ I requisiti sono #requisiti.len(). Quelli con un altro metodo si accertano con d
 ) <tab-metodi>]
 
 == Test di accettazione
-Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-1 a CO-9). Si esegue sul #g("progetto di prova") davanti a Zucchetti, nella validazione prevista il 2027-03-03. Le prove sono una proposta da concordare con l'azienda. L'ultima colonna conta i requisiti obbligatori che coprono il compito.
+Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-1 a CO-9). Si esegue sul progetto di prova davanti a Zucchetti, nella validazione prevista il 2027-03-03. Le prove sono una proposta da concordare con l'azienda. L'ultima colonna conta i requisiti obbligatori che coprono il compito.
 
 #let requisiti-del-compito(n) = str(obbligatori.filter(r => r.fonti.contains("C9:CO-" + str(n))).len())
 
@@ -379,7 +384,7 @@ Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-
     columns: (auto, 1fr, 2fr, auto),
     table.header([Codice], [Compito], [Prova], [Req.]),
     [TA-1],
-    [Leggere i diagrammi dei casi d'uso],
+    [Leggere i #g("diagrammi dei casi d'uso")],
     [Attori, casi d'uso e relazioni letti coincidono con quelli dei diagrammi],
     requisiti-del-compito(1),
 
@@ -390,7 +395,7 @@ Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-
 
     [TA-3],
     [Leggere le specifiche],
-    [Proposta, progettazione e requisiti di OpenSpec sono letti per intero, senza errori di lettura],
+    [Proposta, progettazione e requisiti di OpenSpec sono letti per intero, senza #g("errori di lettura")],
     requisiti-del-compito(3),
 
     [TA-4],
@@ -415,11 +420,11 @@ Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-
 
     [TA-8],
     [Verificare la realizzazione],
-    [Ogni requisito ha un esito motivato; quello realizzato in parte o in modo errato è segnalato],
+    [Ogni requisito ha un #g("esito") motivato; quello realizzato in parte o in modo errato è segnalato],
     requisiti-del-compito(8),
 
     [TA-9],
-    [Mostrare lo stato in una dashboard],
+    [Mostrare lo stato in una #g("dashboard")],
     [La dashboard riporta casi d'uso trovati nelle specifiche, specifiche trovate nel codice e discrepanze],
     requisiti-del-compito(9),
   ),
@@ -427,7 +432,7 @@ Ogni test di accettazione risponde a uno dei nove compiti del capitolato (da CO-
 ) <tab-accettazione>
 
 == Misura dei giudizi dei modelli LLM
-Un giudizio può cambiare a parità di ingressi, quindi una sola prova non basta. Le prove seguono queste regole:
+Un #g("giudizio") può cambiare a parità di ingressi, quindi una sola prova non basta. Le prove seguono queste regole:
 + si usa il progetto di prova, con il suo elenco di discrepanze note, che il modello non deve mai leggere;
 + ogni ripetizione parte senza giudizi registrati in precedenza;
 + si registrano data, commit, modello, servizio e numero di ripetizioni;
@@ -445,7 +450,7 @@ La macchina esegue SpecCheck e OpenCode, non il modello: non ha una GPU e la mem
 = Misure degli sprint
 
 == Cruscotto di valutazione della qualità <sez-cruscotto>
-La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le soglie. Le misure fuori soglia sono in grassetto, su fondo colorato e con il segno #sym.triangle.filled.small.t. Per verbali, pull request, documenti e membri il valore è il caso peggiore dello sprint. MPC-10 riguarda il solo sprint, mentre ore e costi sono cumulati dall'avvio. MPC-11 e MPC-18 riguardano la fase in corso, la #g("Requirements and Technology Baseline") (RTB). La #ref(<tab-cruscotto-test>, supplement: [tabella]) fa lo stesso per gli obiettivi sui test.
+La #ref(<tab-cruscotto>, supplement: [tabella]) confronta gli sprint con le soglie. Le misure fuori soglia sono in grassetto, su fondo colorato e con il segno #sym.triangle.filled.small.t. Per verbali, pull request, documenti e membri il valore è il caso peggiore dello sprint. MPC-10 riguarda il solo sprint, mentre ore e costi sono cumulati dall'avvio. MPC-11 e MPC-18 riguardano la fase in corso, la #g("Requirements and Technology Baseline") (RTB). La #ref(<tab-cruscotto-test>, supplement: [tabella]) fa lo stesso per gli obiettivi sui test, compresa la copertura dei requisiti del #g("Proof of Concept") (PoC).
 
 #let tendenze = (
   "MPC-01": [Peggiora: un verbale su due oltre la soglia],
@@ -535,7 +540,7 @@ Lo sprint della ripartenza su C9 ha due misure fuori soglia.
 )
 
 == Sprint 3 (2026-12-01 -- 2026-12-18) <sez-sprint-3>
-Nello sprint 3 il gruppo ha completato il #g("Proof of Concept") (PoC), ma non i documenti per candidarsi alla RTB. Lo sprint è durato quattro giorni in più (VI-2026-12-11.5).
+Nello sprint 3 il gruppo ha completato il PoC, ma non i documenti per candidarsi alla RTB. Lo sprint è durato quattro giorni in più (VI-2026-12-11.5).
 
 #risposte(
   3,
@@ -699,7 +704,7 @@ Dopo la prima raccolta si sono chiuse la `#476`, con i marcatori nel progetto di
 == Valutazione complessiva
 In vista della RTB il prodotto è più avanti dei processi:
 - *Prodotto:* il PoC è completo e provato. Manca la misura più importante, cioè quanto sono affidabili i giudizi del modello.
-- *Processi:* tracciamento e leggibilità sono stabili. Sono deboli la chiusura dei cicli di miglioramento, l'accettazione delle decisioni e l'aggiornamento della pianificazione.
+- *Processi:* azioni tracciate e leggibilità sono stabili. Sono deboli la chiusura dei cicli di miglioramento, l'accettazione delle decisioni e l'aggiornamento della pianificazione.
 - *Rischio per lo sprint 5:* coincide con la sessione d'esami e ha di nuovo un solo Verificatore, la condizione che nello sprint 3 ha rallentato le pull request. #da-decidere limitare le pull request aperte insieme.
 
 Per candidarsi alla RTB servono ancora le decisioni di progettazione accettate, l'incontro con Zucchetti per confermare requisiti e soglie, e questo documento approvato. La prima misura di RQ-3 e RQ-4 è l'obiettivo di qualità più urgente dopo la candidatura.
