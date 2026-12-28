@@ -107,6 +107,14 @@
     assunzioni: [riviste A7, A15, A17, A19],
     tolti: (),
   ),
+  (
+    data: "2026-12-24",
+    titolo: [Scenari di errore separati],
+    origine: [Annuncio del prof. Cardin «Rappresentazione Use-Cases» del 2026-12-12, sulla base di UML 2.5.1 [I3]: uno scenario alternativo, come un'estensione, riporta alle postcondizioni dello scenario principale, un errore no; gli scenari di errore si collegano ai casi d'uso che li rappresentano.],
+    contenuto: [Nuova riga «Scenari di errore» nella scheda, dopo gli scenari alternativi e con la stessa numerazione; spostati tra gli scenari di errore gli scenari che terminano senza le postcondizioni; in UC1 lo scenario 3a diviso tra la stessa versione già installata (3a) e una versione più recente (3d, di errore); gli scenari di errore che nascono nella lettura degli ingressi rimandano agli scenari di UC4.1 che li rappresentano. Requisiti invariati.],
+    assunzioni: [nessuna],
+    tolti: (),
+  ),
 )
 #let nomi-priorita = (O: "Obbligatorio", D: "Desiderabile", Z: "Opzionale")
 // Come si accerta il soddisfacimento di un requisito: i quattro metodi di ISO/IEC/IEEE 29148.
@@ -628,9 +636,9 @@ Le convenzioni di questa sezione e della sezione 5.1 attuano la norma sull'anali
 
 L'inclusione raccoglie un comportamento comune a più casi d'uso, come la lettura degli ingressi (UC4.1), la deduzione dei collegamenti (UC7.1, UC8.1) e i giudizi (UC7.2, UC8.2). Quando un giudizio scatta solo al verificarsi di una condizione del caso base, come nella verifica di un requisito (UC10), interviene come estensione. Un caso incluso che in certe situazioni non ha nulla da fare, come la deduzione quando ogni caso d'uso e requisito ha collegamenti dichiarati, lo dice nei propri scenari alternativi. Un'elaborazione interna comune a più casi d'uso diventa un caso incluso quando ha scenari alternativi propri, come la lettura degli ingressi; il calcolo degli esiti non ne ha e resta un passo dello scenario.
 
-Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso: una scelta diversa dell'attore, una rinuncia, un elenco vuoto, un errore che il sistema mostra o registra. Il codice di uno scenario alternativo è il numero del passo in cui comincia seguito da una lettera; l'asterisco indica uno scenario che può cominciare a qualunque passo.
+Gli scenari alternativi descrivono le varianti che arrivano alle postcondizioni dello scenario principale: una scelta diversa dell'attore, un elenco vuoto, un problema che il sistema registra prima di proseguire. Gli scenari di errore descrivono i casi in cui il caso d'uso termina senza raggiungere le postcondizioni, per esempio un ingresso che manca o una rinuncia dell'attore. Quando l'errore nasce in un caso incluso, lo scenario di errore lo dice con i codici degli scenari che lo rappresentano, come la configurazione mancante o non valida, che nasce negli scenari 1a e 1b della lettura degli ingressi (UC4.1). Il codice di uno scenario alternativo o di errore è il numero del passo in cui comincia seguito da una lettera, unica nel caso d'uso; l'asterisco indica uno scenario che può cominciare a qualunque passo.
 
-#introduce[Ogni caso d'uso ha una scheda con priorità, attore primario, attori secondari, precondizioni, postcondizioni dello scenario principale, evento scatenante, scenario principale, scenari alternativi (solo i passi che cambiano), note, relazioni, diagramma e requisiti che ne derivano. Valgono tre regole:]
+#introduce[Ogni caso d'uso ha una scheda con priorità, attore primario, attori secondari, precondizioni, postcondizioni dello scenario principale, evento scatenante, scenario principale, scenari alternativi e scenari di errore (solo i passi che cambiano), note, relazioni, diagramma e requisiti che ne derivano. Valgono tre regole:]
 - la priorità di un caso d'uso è la più alta tra le priorità dei requisiti che ne derivano, e un comportamento che deriva solo da requisiti desiderabili o opzionali sta in uno scenario alternativo o in una nota: lo scenario principale di un caso d'uso obbligatorio si prova con i soli requisiti obbligatori;
 - un caso incluso non ha un attore primario proprio: lo esegue il caso base, e la riga Incluso da della scheda è solo un rimando;
 - gli attori secondari di un caso d'uso comprendono gli attori secondari dei casi che include.
@@ -667,6 +675,17 @@ Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso:
 #let secondari-di(u) = u.at("secondari", default: ()) + u.at("include", default: ()).map(i => secondari-di(uc-di(i))).flatten()
 #let nomi-attori(ids) = dati.attore.filter(a => ids.contains(a.id)).map(a => a.nome).join(", ")
 
+// Il caso d'uso e gli scenari da cui nasce uno scenario di errore, controllati in compilazione.
+#let codice-scenario(s) = s.titolo.split(".").at(0)
+#let da-errore(u, a) = if "da" in a {
+  let b = uc-di(a.da.uc)
+  assert(b != none, message: u.id + " " + codice-scenario(a) + ": caso d'uso " + a.da.uc + " inesistente")
+  let codici = (b.at("alternativo", default: ()) + b.at("errore", default: ())).map(codice-scenario)
+  for s in a.da.scenari { assert(codici.contains(s), message: u.id + " " + codice-scenario(a) + ": " + a.da.uc + " non ha lo scenario " + s) }
+  let elenco-scenari = if a.da.scenari.len() == 1 { a.da.scenari.at(0) } else { a.da.scenari.slice(0, -1).join(", ") + " e " + a.da.scenari.last() }
+  [\ Nasce in #titolo-uc(a.da.uc), #if a.da.scenari.len() == 1 [scenario] else [scenari] #elenco-scenari.]
+}
+
 #let griglia-scheda(righe) = grid(
   columns: (8.4em, 1fr),
   row-gutter: 0.55em,
@@ -675,7 +694,7 @@ Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso:
 )
 // La scheda è fatta di pezzi che non si dividono tra due pagine: la testa, le precondizioni, le
 // postcondizioni, l'evento scatenante con il primo passo, ogni passo successivo, ogni scenario
-// alternativo, ogni riga finale; le ultime due righe finali formano un solo pezzo.
+// alternativo e di errore, ogni riga finale; le ultime due righe finali formano un solo pezzo.
 #let scheda(u) = {
   let est = estende-di(u)
   let inclusori = dati.uc.filter(b => b.at("include", default: ()).contains(u.id))
@@ -705,6 +724,9 @@ Gli scenari alternativi descrivono le varianti che restano dentro il caso d'uso:
   for k in range(primi, n) { pezzi.push((([], passi((u.scenario.at(k),), da: k + 1)),)) }
   for (k, a) in u.at("alternativo", default: ()).enumerate() {
     pezzi.push(((if k == 0 [Scenari alternativi] else [], [*#marca(a.titolo)* #passi(a.passi)]),))
+  }
+  for (k, a) in u.at("errore", default: ()).enumerate() {
+    pezzi.push(((if k == 0 [Scenari di errore] else [], [*#marca(a.titolo)* #da-errore(u, a) #passi(a.passi)]),))
   }
   let coda = ()
   if u.at("note", default: ()).len() > 0 { coda.push(([Note], elenco(u.note.map(marca)))) }
