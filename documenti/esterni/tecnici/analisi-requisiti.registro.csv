@@ -1,4 +1,5 @@
 ﻿versione,data,autore,verificatore,descrizione
+0.5.0,2026-12-28,Alessandro Paduret,Oussama Mahdi,"Scenari di errore nella lettura e nell'uso dei casi d'uso: requisiti RF-25, RF-53, RF-138, RV-11 e assunzione A4"
 0.4.0,2026-12-28,Alessandro Paduret,Oussama Mahdi,"Scenari di errore separati dagli scenari alternativi nei casi d'uso, con il rimando agli scenari di UC4.1 da cui nascono"
 0.3.0,2026-12-25,Oussama Mahdi,Matteo Bellato,"Scenari d'errore, requisiti RF-172..RF-177, chiarimento requisiti rimossi (RF-90, RF-170) e valori delle assunzioni A7, A15, A17, A19"
 0.2.1,2026-12-17,Oussama Mahdi,Patrizio Eleuteri,"Allineamento riferimenti normativi, esempi UC e fonti delle assunzioni"
