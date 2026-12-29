@@ -335,7 +335,7 @@ scenario = [
   "Lo sviluppatore chiede la pre-proposta di un change, indicandone il nome e i casi d'uso del progetto da cui nasce.",
   "Il sistema esegue la lettura degli ingressi (UC4.1).",
   "Il sistema raccoglie diagramma e testo di ogni caso d'uso indicato.",
-  "Per ogni caso d'uso il sistema invia al modello linguistico diagramma e testo e chiede l'interpretazione: l'obiettivo dell'attore primario, il comportamento atteso nello scenario principale e negli scenari alternativi, le ambiguità che il testo lascia aperte.",
+  "Per ogni caso d'uso il sistema invia al modello linguistico diagramma e testo e chiede l'interpretazione: l'obiettivo dell'attore primario, il comportamento atteso nello scenario principale, negli scenari alternativi e negli scenari di errore, le ambiguità che il testo lascia aperte.",
   "Il modello linguistico restituisce l'interpretazione, indicando per ogni parte i passi o gli scenari del caso d'uso a cui si riferisce.",
   "Il sistema controlla la risposta: passi e scenari citati esistenti nel caso d'uso.",
   "Il sistema compone la pre-proposta: per ogni caso d'uso identificativo, titolo, diagramma e interpretazione, nella forma della sezione dei casi d'uso di `proposal.md` (assunzione A5).",
