@@ -542,7 +542,7 @@ Una misura fuori soglia può non avere ancora una decisione. In quel caso il Pia
 
 Regole:
 - La redazione e l'aggiornamento del Piano di Qualifica spettano a un Verificatore dello sprint.
-- Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o nuove metriche in attesa di soglia come MPC-19) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
+- Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o eventuali nuove metriche in attesa di soglia) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
 - Versione: `Y` cresce quando si aggiunge uno sprint, si cambiano obiettivi o si aggiornano cicli di miglioramento; `Z` cresce per correzioni formali o allineamenti di riferimenti; `X` cresce solo con l'approvazione del Responsabile.
 - Verifica indipendente: nessuno verifica un proprio prodotto. Negli sprint con due Verificatori la verifica del Piano di Qualifica spetta all'altro Verificatore. Negli sprint con un solo Verificatore la redazione dell'aggiornamento di sprint spetta al Responsabile dello sprint, così il Verificatore in carica esegue la verifica indipendente rispettando i ruoli registrati in `dati/ruoli.csv`.
 - Chiusura a cavallo tra due sprint: poiché la retrospettiva cade all'inizio dello sprint successivo, dopo la rotazione dei ruoli in `dati/ruoli.csv`, i firmatari della riga del registro delle modifiche e dell'eventuale approvazione devono avere il ruolo richiesto alla data riportata nella riga stessa. Se la pull request dello sprint concluso viene completata dopo la retrospettiva, l'autore che l'ha avviata inserisce le decisioni prese, mentre la verifica finale e la firma della riga del registro spettano a un Verificatore in carica alla data della riga, diverso dall'autore; l'approvazione spetta al Responsabile in carica alla data di approvazione. Se nello sprint successivo l'autore della pull request aperta diventa l'unico Verificatore, la pull request dello sprint concluso va verificata e integrata entro la fine dello sprint stesso, rinviando le decisioni della retrospettiva a una nuova pull request redatta dal Responsabile del nuovo sprint.
@@ -946,7 +946,7 @@ Ogni membro impara uno strumento prima di usarlo nel progetto. La fonte principa
 = Metriche
 Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici sono unici e non si riusano.
 
-Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i controlli automatici le leggono da lì e il Piano di Qualifica le riporta. I vincoli fissi, come il limite di 95 ore per membro, non sono soglie: li controllano direttamente gli strumenti.
+Le soglie di processo e degli indici economici stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i controlli automatici le leggono da lì e il Piano di Qualifica le riporta. I vincoli fissi, come il limite di 95 ore per membro e il costo aggiudicato, non sono soglie: li controllano direttamente gli strumenti. Le soglie di prodotto stanno nei requisiti di qualità e prestazionali dell'Analisi dei Requisiti (per esempio RV-19 per l'80% di copertura delle righe), mentre i limiti più severi dei controlli automatici sul repository del prodotto sono riportati nella tabella sulle metriche di test.
 
 #figure(
   table(
@@ -1007,10 +1007,10 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
     [`package.json` del prodotto, tabella degli strumenti, cartella `decisioni/`],
 
     [MPC-10],
-    [Valore conseguito],
-    [Somma, sulle issue fatte nel periodo, della stima in ore × la tariffa del ruolo della issue],
-    [Lavoro fatto misurato con il preventivo, non con le ore spese],
-    [Stima e ruolo delle issue, tariffe di `dati/preventivo.toml`],
+    [Valore conseguito (EV)],
+    [Cumulato dall'avvio: (somma delle `ore_previste` delle attività concluse di `dati/pianificazione.toml` / ore previste totali del preventivo) × BAC, dove BAC è il costo aggiudicato. Un'attività conta solo quando ha `fine_effettiva` (regola 0/100); le attività non contabilizzate hanno `ore_previste = 0` e la somma delle attività di una fase coincide con le `ore_previste` della fase],
+    [Lavoro pianificato effettivamente completato, misurato in euro sul preventivo, indipendente dalle stime delle singole issue],
+    [`dati/pianificazione.toml`, `dati/gruppo.toml`, `dati/preventivo.toml`],
 
     [MPC-11],
     [Giorni usati e previsti],
@@ -1050,8 +1050,8 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
 
     [MPC-17],
     [Ore per membro],
-    [Ore consumate dal membro / ore della sua ripartizione × 100. Residue: ripartizione − ore consumate. Nello sprint il valore aggregato è il caso peggiore tra i membri (massimo), eventualmente affiancato dalla mediana],
-    [Nessun membro oltre la sua ripartizione né oltre 95 ore],
+    [Ore consumate dal membro / ore della sua ripartizione × 100. Residue: ripartizione − ore consumate. La soglia al 100% della ripartizione funge da margine preventivo per compensare gli scostamenti prima di raggiungere il tetto fisso di 95 ore (VI-2026-11-03.2). Nello sprint il valore aggregato è il caso peggiore tra i membri (massimo), eventualmente affiancato dalla mediana],
+    [Tenere ogni membro entro la ripartizione prevista e sempre sotto il limite fisso di 95 ore],
     [`strumenti/sito.py`, ripartizione di `dati/preventivo.toml`],
 
     [MPC-18],
@@ -1070,3 +1070,37 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
 )
 
 Le metriche da MPC-11 a MPC-18 sono le misure del cruscotto e della pagina Pianificazione del sito, con le formule di `strumenti/sito.py`.
+
+== Indici di costo e di avanzamento (EVM)
+Gli indici economici e di avanzamento (Earned Value Management, EVM) sono calcolati in modo cumulativo dall'avvio a partire da MPC-10, MPC-13 e MPC-15. Le soglie minime di CPI e SPI stanno in `dati/gruppo.toml`. Il calcolo effettivo richiede che ogni attività in `dati/pianificazione.toml` riporti `ore_previste` e che le attività lunghe siano suddivise in parti verificabili.
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1.8fr, 1fr),
+    table.header([Sigla], [Nome], [Formula], [Soglia / Scopo]),
+    [PV], [Valore pianificato], [(MPC-13 / ore previste totali) × BAC], [Budget previsto a oggi],
+    [AC], [Costo effettivo], [MPC-15 (costo consuntivo cumulato)], [Spesa reale a oggi],
+    [EV], [Valore conseguito], [MPC-10 (`ore_previste` attività concluse / totali × BAC)], [Valore del lavoro concluso],
+    [CV], [Scostamento di costo], [EV − AC], [≥ 0 (spesa entro il valore)],
+    [SV], [Scostamento di tempi], [EV − PV], [≥ 0 (avanzamento in linea)],
+    [CPI], [Indice di prestazione dei costi], [EV / AC], [`gruppo.soglie.cpi` (≥ 0,95)],
+    [SPI], [Indice di prestazione temporale], [EV / PV], [`gruppo.soglie.spi` (≥ 0,95)],
+  ),
+  caption: [Indici EVM e collegamento con le metriche MPC],
+)
+
+== Metriche sui test e sulla copertura
+Il Piano di Qualifica registra in `piano-di-qualifica/misure.toml` (`[sprint.test]`) le misure raccolte sull'ultima integrazione di sprint su `main` del repository del prodotto. Il requisito RV-19 fissa la soglia minima contrattuale di copertura delle righe (≥ 80%), mentre i controlli automatici di `speccheck` applicano soglie interne più severe su righe, funzioni e rami.
+
+#figure(
+  table(
+    columns: (1.2fr, 1.6fr, 1.2fr),
+    table.header([Misura], [Definizione], [Obiettivo / Soglia]),
+    [Copertura requisiti (T)], [Requisiti con metodo T citati da almeno un test (totale, PoC e obbligatori)], [100% PoC in RTB; 100% obbligatori in PB],
+    [Test eseguiti e superati], [Conteggio dei test automatici eseguiti e superati sul totale eseguito], [100% dei test eseguiti superati],
+    [Copertura delle righe], [Percentuale di righe di codice coperte dai test automatici], [≥ 90% (CI `speccheck`); ≥ 80% (RV-19)],
+    [Copertura delle funzioni], [Percentuale di funzioni coperte dai test automatici], [≥ 90% (CI `speccheck`)],
+    [Copertura dei rami], [Percentuale di rami logici coperti dai test automatici], [≥ 80% (CI `speccheck`)],
+  ),
+  caption: [Metriche sui test e sulla copertura del prodotto],
+)

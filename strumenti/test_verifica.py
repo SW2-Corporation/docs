@@ -33,6 +33,7 @@ cicli_efficaci = 70
 baseline_tecnologica = 100
 scostamento_ore = 10
 voci_in_ritardo = 0
+uso_ia = 100
 cpi = 0.95
 spi = 0.95
 
@@ -456,6 +457,7 @@ class TestGruppo(Base):
         casi = {"scostamento_ore": (["7.5", "100"], ['"10%"', "0", "150"]),
                 "cicli_efficaci": (["0", "62.5"], ["-1", "101", "true"]),
                 "voci_in_ritardo": (["0", "2"], ["-1", "1.5"]),
+                "uso_ia": (["0", "100"], ["-1", "101", '"100%"']),
                 "cpi": (["0.9", "1"], ['"0,95"', "0", "nan", "inf"])}
         for nome, (validi, errati) in casi.items():
             for valore in validi + errati:
@@ -560,6 +562,20 @@ class TestPianificazione(Base):
         self.assertEqual(messaggi.count("|"), 1)
         self.assertIn("inizio previsto non successivo alla fine della fase precedente", messaggi)
         self.assertIn("iniziata prima della fine effettiva della fase precedente", messaggi)
+
+    def test_ore_previste_attivita(self):
+        valido = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 0')
+        self.assertEqual(self.problemi_piano(valido), [])
+
+        negativo = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = -1')
+        self.assertIn("ore_previste deve essere un numero non negativo", " | ".join(m for _, _, m in self.problemi_piano(negativo)))
+
+        somma_errata = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 10')
+        self.assertIn("somma ore_previste delle attività", " | ".join(m for _, _, m in self.problemi_piano(somma_errata)))
+
+        parziale = (PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 0')
+                    .replace('  [[fase.milestone]]', '  [[fase.attivita]]\n  nome = "Altra"\n  inizio = 2026-09-10\n  fine = 2026-09-15\n\n  [[fase.milestone]]'))
+        self.assertIn("ore_previste indicato solo su alcune attività", " | ".join(m for _, _, m in self.problemi_piano(parziale)))
 
     def test_effettivi_incoerenti_e_voce_fuori_fase(self):
         testo = (PIANO.replace("  inizio_effettivo = 2026-09-06\n", "  fine_effettiva = 2026-09-21\n")
