@@ -76,6 +76,7 @@ A ogni cambio di ruolo:
 
 | Data | Modifica |
 |---|---|
+| 2026-12-29 | Turni dello sprint 5, dal 2026-12-29 al 2027-01-11, aggiunti a `dati/ruoli.csv` dalla colonna S5: periodo e matrice non cambiano. |
 | 2026-12-18 | Sprint 3 prolungato fino al 2026-12-18 (VI-2026-12-11.5) e sprint 4 dal 2026-12-19; regole e matrice allineate alla Dichiarazione degli impegni v2.0.0. |
 | 2026-10-30 | Regole e matrice di rotazione allineate alla Dichiarazione degli impegni v1.0.0 (decisione VI-2026-10-30.1). |
 | 2026-10-18 | Prima versione: ruoli della candidatura e proposta di rotazione per sprint. |
