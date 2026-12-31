@@ -47,3 +47,43 @@ data,membro,ruolo,ore,riferimento
 2026-12-16,Oussama Mahdi,Analista,5,Analisi dei Requisiti: riferimenti e scenari d'errore (PR #462 e #467)
 2026-12-16,Alessandro Paduret,Responsabile,2,Soglie delle metriche (PR #459) e coordinamento dello sprint
 2026-12-16,David Sirbu,Amministratore,2,Norme sull'uso dell'IA (PR #460) e dipendenze di speccheck (speccheck PR #234)
+2026-12-19,Davide Baraldo,Responsabile,1.5,Diario di bordo del 2026-12-21 (issue #485 e PR #486)
+2026-12-20,Davide Baraldo,Responsabile,1.5,Correzioni del diario (PR #486) e raccolta delle ore dello sprint 3 (PR #488)
+2026-12-20,Matteo Bellato,Verificatore,1,Verifica del diario (PR #486) e ore dello sprint 3 (PR #488)
+2026-12-20,Oussama Mahdi,Verificatore,2,Verifica del diario (PR #486) e delle ore dello sprint 3 (PR #488)
+2026-12-20,Oussama Mahdi,Verificatore,1,Verifica delle PR di speccheck #233 e #234
+2026-12-20,Patrizio Eleuteri,Programmatore,2,Ruoli dello sprint 4 e soglie delle metriche: controllo e integrazione delle PR #465 e #459
+2026-12-20,Patrizio Eleuteri,Programmatore,4,"speccheck: prova e integrazione delle PR #235, #237, #238, #243, #246 e #248"
+2026-12-21,Davide Baraldo,Responsabile,1,Scenari di errore dei casi d'uso: issue #489 e speccheck #255
+2026-12-21,Oussama Mahdi,Verificatore,2,"Verifica delle PR di speccheck #240, #241, #245, #251 e #253"
+2026-12-21,Alessandro Paduret,Analista,3,Studio della rappresentazione dei casi d'uso e degli scenari di errore (issue #489)
+2026-12-21,David Sirbu,Progettista,3,Studio della lettura degli scenari di errore in speccheck (issue #255)
+2026-12-21,Patrizio Eleuteri,Programmatore,2,speccheck: prova in locale delle PR #236 e #253
+2026-12-22,Davide Baraldo,Responsabile,1,Coordinamento delle PR di speccheck in attesa di verifica e ordine di integrazione
+2026-12-22,Matteo Bellato,Verificatore,1,Verifica della norma del Piano di Qualifica (PR #490)
+2026-12-22,Oussama Mahdi,Verificatore,1,"Norma del Piano di Qualifica e del ruolo del Verificatore (issue #487, PR #490)"
+2026-12-22,Alessandro Paduret,Analista,3,Scenari di errore separati dagli alternativi in casi-uso.toml (PR #492)
+2026-12-22,David Sirbu,Progettista,3,Modello dei casi d'uso con gli scenari di errore (issue #255)
+2026-12-23,Davide Baraldo,Responsabile,1,Controllo dei tipi dopo l'unione di #240 e #241 (issue #491 e speccheck PR #256)
+2026-12-23,Matteo Bellato,Verificatore,1,Verifica dell'Analisi dei Requisiti (PR #467)
+2026-12-23,Matteo Bellato,Verificatore,1,#446 avvio della bozza del Piano di Qualifica
+2026-12-23,Oussama Mahdi,Verificatore,1,Verifica delle PR di speccheck #244 e #256
+2026-12-23,Patrizio Eleuteri,Programmatore,2,Analisi dei Requisiti: controllo degli scenari d'errore (PR #467)
+2026-12-24,Davide Baraldo,Responsabile,1,Avanzamento dello sprint e proposta della data di candidatura alla RTB
+2026-12-24,Matteo Bellato,Verificatore,1,Seconda verifica delle PR #490 e #467
+2026-12-24,Oussama Mahdi,Verificatore,1.5,"Verifica delle PR di speccheck #239, #247, #249 e #252"
+2026-12-24,Alessandro Paduret,Analista,3,Casi d'uso: completamento degli scenari di errore (PR #492)
+2026-12-24,Alessandro Paduret,Analista,1,Issue #493 sui requisiti degli scenari di errore
+2026-12-24,David Sirbu,Progettista,3,Lettura degli scenari di errore nel lettore dei casi d'uso (issue #255)
+2026-12-25,Matteo Bellato,Verificatore,0.5,Esito della verifica delle PR #490 e #467
+2026-12-25,Matteo Bellato,Verificatore,1,#446 allineamento del Piano di Qualifica alla norma
+2026-12-26,Matteo Bellato,Verificatore,5,Prima stesura del Piano di Qualifica (PR #495)
+2026-12-26,Matteo Bellato,Verificatore,0.5,Controllo dei requisiti sugli scenari di errore (PR #494)
+2026-12-26,Alessandro Paduret,Analista,3,Requisiti: lettura e uso degli scenari di errore (PR #494)
+2026-12-26,David Sirbu,Progettista,3,Confronto e giudizio degli scenari di errore (issue #255)
+2026-12-26,Patrizio Eleuteri,Programmatore,2,speccheck: prova del PoC dopo l'unione della decisione 05
+2026-12-27,Matteo Bellato,Verificatore,1,Correzioni del Piano di Qualifica dopo la verifica (PR #495)
+2026-12-27,Oussama Mahdi,Verificatore,1,Verifica del Piano di Qualifica (PR #495) e issue #496 e #497
+2026-12-28,Oussama Mahdi,Verificatore,1.5,Verifica dei casi d'uso con scenari di errore (PR #492) e del Piano di Qualifica (PR #495)
+2026-12-28,Alessandro Paduret,Analista,2,Correzioni dopo la verifica delle PR #492 e #494
+2026-12-28,David Sirbu,Progettista,2,Test e README degli scenari di errore (speccheck PR #257)
