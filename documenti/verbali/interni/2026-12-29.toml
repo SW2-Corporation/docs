@@ -1,7 +1,7 @@
 tipo = "interno"
 data = 2026-12-29
 versione = "1.0.0"
-aggiornato = 2026-12-30
+aggiornato = 2026-12-31
 inizio = "16:00"
 fine = "16:30"
 luogo = "Discord"
@@ -82,7 +82,7 @@ motivazione = "Al 2026-12-29 sono scadute 14 issue nei due repository. Sono quas
 
 [[decisione]]
 id = "VI-2026-12-29.4"
-testo = "Aprire un ciclo di miglioramento sulla rotazione dei ruoli. Modifica: il ruolo si assume con la issue. Il turno dura quanto la issue, come ammette la Dichiarazione degli impegni v2.0.0. Ogni membro lavora a una sola issue alla volta. Chi la prende ricopre il ruolo indicato finché ci lavora, registra le ore con quel ruolo e la chiude. Solo il Responsabile resta in carica per tutto lo sprint. La verifica spetta a chi non ha lavorato al prodotto. La matrice di rotazione indica le preferenze. Restano il preventivo per ruolo, le 80–95 ore a persona e l'obbligo di coprire tutti i ruoli. Obiettivo: nessuna issue scaduta e non iniziata. Metrica: issue scadute e non iniziate alla chiusura dello sprint. Verifica: nella retrospettiva dello sprint 6, prevista il 2027-01-26."
+testo = "Aprire un ciclo di miglioramento sulla rotazione dei ruoli. Modifica: il ruolo sta sulla issue, che resta assegnata a un membro. Chi ci lavora ricopre quel ruolo, registra le ore con quel ruolo e la chiude. Ogni membro può avere più issue, anche di ruoli diversi, ma ricopre un solo ruolo alla volta. Il turno dura finché si lavora con lo stesso ruolo, come ammette la Dichiarazione degli impegni v2.0.0. Solo il Responsabile resta in carica per tutto lo sprint. La verifica spetta a chi non ha lavorato al prodotto. La matrice di rotazione indica le preferenze. Restano il preventivo per ruolo, le 80–95 ore a persona e l'obbligo di coprire tutti i ruoli. Obiettivo: nessuna issue scaduta e non iniziata. Metrica: issue scadute e non iniziate alla chiusura dello sprint. Verifica: nella retrospettiva dello sprint 6, prevista il 2027-01-26."
 motivazione = "La VI-2026-12-11.2 chiedeva una rotazione più flessibile, ma la proposta non è stata discussa e le Norme di Progetto prevedono ancora un solo ruolo per turno. Con i turni fissi una issue si ferma quando l'assegnatario cambia ruolo e il carico resta poco uniforme. Il regolamento chiede un solo ruolo alla volta, non un ruolo fisso per due settimane."
 
 [[decisione]]
