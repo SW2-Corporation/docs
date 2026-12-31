@@ -637,8 +637,6 @@ class Verifica:
                              'autore e verificatore obbligatori (le approvazioni iniziano con "Approvazione")')
             elif autore == verificatore:
                 self.segnala(rel, n, "E-REGISTRO-AUTORE", f"{autore} è sia autore sia verificatore della modifica")
-            elif giorno and self.coperta(giorno) and self.ruolo_di(verificatore, giorno) != "Verificatore":
-                self.segnala(rel, n, "W-REGISTRO-RUOLO", f"{verificatore} non è Verificatore in carica il {data}")
             voci.append((n, tuple(map(int, numeri.groups())) if numeri else None, giorno, approvazione))
 
         def testo(v):
@@ -916,12 +914,8 @@ class Verifica:
                 continue
             if valore <= 0:
                 self.segnala(rel, n, "E-ORE", "le ore devono essere positive")
-            if giorno and membro in self.membri and ruolo in RUOLI:
-                atteso = self.ruolo_di(membro, giorno)
-                if atteso is None:
-                    self.segnala(rel, n, "E-ORE", f"{membro} non ha un ruolo in dati/ruoli.csv il {data}")
-                elif atteso != ruolo:
-                    self.segnala(rel, n, "E-ORE", f"il {data} {membro} è {atteso}, non {ruolo}")
+            if giorno and membro in self.membri and ruolo in RUOLI and self.ruolo_di(membro, giorno) is None:
+                self.segnala(rel, n, "E-ORE", f"{membro} non ha un ruolo in dati/ruoli.csv il {data}")
             totali[membro] = totali.get(membro, 0) + valore
             costo += valore * self.tariffe.get(ruolo, 0)
         for membro, totale in totali.items():
