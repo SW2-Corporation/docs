@@ -925,10 +925,11 @@ Quando: per ogni problema di processo che il gruppo decide di affrontare. Ingres
 Procedura:
 + Ogni membro può proporre un miglioramento in qualsiasi momento. Scrive su Telegram il processo, il problema con la sua evidenza e la modifica proposta.
 + Il Responsabile mette la proposta all'ordine del giorno della prima riunione utile.
-+ Il gruppo discute la proposta e cerca la causa del problema. Se la approva, il verbale registra una decisione. Il testo indica il processo, la modifica, l'obiettivo con la sua metrica e lo sprint nella cui retrospettiva si verifica. La motivazione riporta il problema e la sua evidenza.
++ Il gruppo discute la proposta e cerca la causa del problema. Se la approva, il verbale registra una decisione. Il testo indica il processo, la modifica, l'obiettivo con la sua metrica, chi misura il ciclo e lo sprint nella cui retrospettiva si verifica (VI-2026-12-29.2). La motivazione riporta il problema e la sua evidenza.
 + La decisione genera l'azione che aggiorna queste norme. La issue ha l'etichetta "miglioramento" e di norma va all'Amministratore.
 + L'assegnatario segue la procedura per scrivere un documento con registro. La descrizione della riga del registro cita la decisione.
 + La modifica vale dall'integrazione su `main`, salvo una data diversa fissata dalla decisione o da queste norme.
++ A metà sprint il membro incaricato esegue una prima misura intermedia della metrica e la condivide con il gruppo, così da correggere eventuali scostamenti prima della chiusura dello sprint (VI-2026-12-29.2).
 + Nella retrospettiva dello sprint previsto per la verifica il Responsabile mette il ciclo all'ordine del giorno. Il gruppo misura la metrica e la confronta con l'obiettivo.
 + Una nuova decisione registra l'esito e cita quella del ciclo. Se l'obiettivo è raggiunto, la modifica resta. Altrimenti il gruppo apre un nuovo ciclo oppure toglie la modifica da queste norme, con un'azione e la sua issue.
 
