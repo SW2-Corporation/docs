@@ -338,6 +338,8 @@ Lo sprint doveva finire il 2026-12-14. Il gruppo lo ha prolungato di quattro gio
 - *Lavoro svolto (da `dati/ore.csv`):* prime stesure verificate dell'Analisi dei Requisiti (PR `#199`) e del Piano di Progetto (PR `#200`); norme su sprint, rischi, qualità e progettazione; decisioni di progettazione, codice e test del PoC; primo codice dell'MVP.
 
 === Preventivo e consuntivo dello sprint 3
+Per gli sprint 3 e 4 il Piano non riporta un preventivo di periodo con le stime delle issue. Il confronto usa quindi le ore dei turni della Dichiarazione degli impegni, come per lo sprint 2.
+
 Il preventivo prevede #ore-testo(ore-totali-sprint(3, "prev")) ore per #euro(costo-sprint(3, "prev")). Il consuntivo è di *#ore-testo(ore-totali-sprint(3, "cons")) ore* per *#euro(costo-sprint(3, "cons"))*.
 
 #tabella-consuntivo(3)
@@ -433,9 +435,9 @@ Al termine di ogni sprint il Responsabile calcola gli indicatori standard del me
 == Indicatori degli sprint 2, 3 e 4
 La tabella riporta gli indicatori cumulati all'ultimo giorno di ogni sprint. Il PV usa i turni della Dichiarazione degli impegni, l'AC le ore di `dati/ore.csv`.
 
-La formula dell'EV non dice come si misura la percentuale di avanzamento. Qui è la quota di attività concluse, come nella metrica MPC-18 delle Norme di Progetto:
+Per l'EV serve una misura della percentuale di avanzamento. I pacchetti di lavoro della WBS non bastano: nessuno è ancora completo, quindi l'EV sarebbe sempre 0. Qui la percentuale è la quota di attività concluse, come nella metrica MPC-18 delle Norme di Progetto:
 - contano le #attivita-bac.len() attività delle fasi RTB e PB di `dati/pianificazione.toml` che finiscono dal 2026-11-24 in poi, perché quelle precedenti sono fuori dal preventivo di C9 (VI-2026-11-13.2);
-- un'attività è conclusa quando ha la fine effettiva. Il lavoro su un'attività ancora aperta non entra nell'EV, come chiede la Definition of Done.
+- un'attività è conclusa quando ha la fine effettiva. Il lavoro su un'attività ancora aperta non entra nell'EV, come vale per le issue nella Definition of Done.
 
 #let indicatori = conclusi.map(evm)
 #let riga-evm(nome, valore) = (nome, ..indicatori.map(valore))
