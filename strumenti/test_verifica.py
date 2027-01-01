@@ -33,7 +33,6 @@ cicli_efficaci = 70
 baseline_tecnologica = 100
 scostamento_ore = 10
 voci_in_ritardo = 0
-uso_ia = 100
 cpi = 0.95
 spi = 0.95
 
@@ -442,16 +441,20 @@ class TestOre(Base):
         self.assertEqual(self.codici(), [])
 
     def test_piu_ruoli_stesso_giorno_e_sprint(self):
+        # dal 2026-12-29 (sprint 5) il ruolo segue la issue: più ruoli nello stesso giorno e sprint sono ammessi
+        self.scrivi("dati/ruoli.csv", "inizio,fine,membro,ruolo\n"
+                                      "2026-12-29,2027-01-11,Anna Bianchi,Responsabile\n"
+                                      "2026-12-29,2027-01-11,Luca Verdi,Analista\n")
         # costo calcolato sui ruoli delle righe: 2*25 + 2*25 + 1*15 + 2*15 + 1*30 + 2*25 = 225.0
         self.scrivi("dati/gruppo.toml", GRUPPO.replace("costo_aggiudicato = 0.0", "costo_aggiudicato = 225.0"))
         righe = (
             "data,membro,ruolo,ore,riferimento\n"
-            "2026-10-15,Luca Verdi,Analista,2,#1\n"
-            "2026-10-15,Luca Verdi,Progettista,2,#2\n"
-            "2026-10-15,Luca Verdi,Verificatore,1,#3\n"
-            "2026-10-16,Luca Verdi,Programmatore,2,#4\n"
-            "2026-10-15,Anna Bianchi,Responsabile,1,#5\n"
-            "2026-10-15,Anna Bianchi,Analista,2,#6\n"
+            "2026-12-29,Luca Verdi,Analista,2,#1\n"
+            "2026-12-29,Luca Verdi,Progettista,2,#2\n"
+            "2026-12-29,Luca Verdi,Verificatore,1,#3\n"
+            "2026-12-30,Luca Verdi,Programmatore,2,#4\n"
+            "2026-12-29,Anna Bianchi,Responsabile,1,#5\n"
+            "2026-12-29,Anna Bianchi,Analista,2,#6\n"
         )
         self.scrivi("dati/ore.csv", righe)
         self.assertEqual(self.problemi(), [])
@@ -465,12 +468,12 @@ class TestOre(Base):
         # tetto di 95 ore a persona sommato su ruoli diversi nello stesso sprint
         self.scrivi("dati/gruppo.toml", GRUPPO)
         self.scrivi("dati/ore.csv", "data,membro,ruolo,ore,riferimento\n"
-                                    "2026-10-15,Luca Verdi,Analista,50,#1\n"
-                                    "2026-10-16,Luca Verdi,Progettista,45,#2\n")
+                                    "2026-12-29,Luca Verdi,Analista,50,#1\n"
+                                    "2026-12-30,Luca Verdi,Progettista,45,#2\n")
         self.assertEqual(self.problemi(), [])
         self.scrivi("dati/ore.csv", "data,membro,ruolo,ore,riferimento\n"
-                                    "2026-10-15,Luca Verdi,Analista,50,#1\n"
-                                    "2026-10-16,Luca Verdi,Progettista,46,#2\n")
+                                    "2026-12-29,Luca Verdi,Analista,50,#1\n"
+                                    "2026-12-30,Luca Verdi,Progettista,46,#2\n")
         problemi = [m for _, _, c, m in self.problemi() if c == "E-ORE"]
         self.assertEqual(len(problemi), 1)
         self.assertIn("oltre il massimo di 95", problemi[0])
@@ -482,9 +485,9 @@ class TestOre(Base):
                                     "2026-10-15,Luca Verdi,Progettista,2,progettazione\n"
                                     "2026-10-16,Anna Bianchi,Responsabile,96,pianificazione\n")
         problemi = [m for _, _, c, m in self.problemi() if c == "E-ORE"]
-        self.assertEqual(len(problemi), 3)
+        self.assertEqual(len(problemi), 4)
         self.assertTrue(any("oltre il costo aggiudicato" in m for m in problemi))
-        self.assertFalse(any("non Progettista" in m for m in problemi))
+        self.assertTrue(any("non Progettista" in m for m in problemi))
 
         self.scrivi("dati/gruppo.toml", GRUPPO)
         casi_errati = (
@@ -513,7 +516,6 @@ class TestGruppo(Base):
         casi = {"scostamento_ore": (["7.5", "100"], ['"10%"', "0", "150"]),
                 "cicli_efficaci": (["0", "62.5"], ["-1", "101", "true"]),
                 "voci_in_ritardo": (["0", "2"], ["-1", "1.5"]),
-                "uso_ia": (["0", "100"], ["-1", "101", '"100%"']),
                 "cpi": (["0.9", "1"], ['"0,95"', "0", "nan", "inf"])}
         for nome, (validi, errati) in casi.items():
             for valore in validi + errati:

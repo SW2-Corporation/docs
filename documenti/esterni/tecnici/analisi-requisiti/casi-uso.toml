@@ -148,7 +148,7 @@ id = "UC2"
 titolo = "rimozione di SpecCheck"
 attori = ["sviluppatore"]
 pre = ["Lo script di installazione di SpecCheck è disponibile sulla macchina dello sviluppatore."]
-post = ["I componenti di SpecCheck non sono più disponibili in OpenCode per il progetto e la configurazione di OpenSpec non contiene più le regole di SpecCheck; configurazione e risultati delle verifiche restano."]
+post = ["I componenti di SpecCheck non sono più disponibili in OpenCode per il progetto e la configurazione di OpenSpec non contiene più le regole di SpecCheck; configurazione e risultati delle verifiche restano, se lo sviluppatore non ne chiede la cancellazione."]
 trigger = "Lo sviluppatore ha deciso di non usare più SpecCheck nel progetto."
 scenario = [
   "Lo sviluppatore esegue lo script di installazione chiedendo la rimozione.",
@@ -173,7 +173,7 @@ id = "UC3"
 titolo = "creazione della configurazione della verifica"
 attori = ["sviluppatore"]
 pre = ["SpecCheck è installato nel progetto verificato."]
-post = ["La configurazione della verifica indica dove si trovano i casi d'uso, le specifiche di OpenSpec e il codice del progetto, con il limite di dimensione e il limite di consumo."]
+post = ["La configurazione della verifica indica dove si trovano i casi d'uso, le specifiche di OpenSpec e il codice del progetto, o lascia vuoto il percorso di ciò che manca, con il limite di dimensione e il limite di consumo."]
 trigger = "SpecCheck è appena stato installato, oppure i file del progetto sono stati spostati."
 scenario = [
   "Lo sviluppatore chiede di creare la configurazione della verifica.",
@@ -329,7 +329,7 @@ secondari = ["modello"]
 include = ["UC4.1"]
 diagramma = "UC5"
 pre = ["SpecCheck è installato nel progetto verificato."]
-post = ["Il sistema ha registrato la pre-proposta del change: i casi d'uso del progetto indicati, con i loro diagrammi e l'interpretazione del modello linguistico, nella forma che la sezione dei casi d'uso di `proposal.md` deve riportare."]
+post = ["Il sistema ha registrato la pre-proposta del change: i casi d'uso del progetto indicati, con i loro diagrammi e l'interpretazione del modello linguistico o il motivo per cui manca, nella forma che la sezione dei casi d'uso di `proposal.md` deve riportare."]
 trigger = "Lo sviluppatore ha scelto i casi d'uso del progetto da realizzare con un nuovo change di OpenSpec."
 scenario = [
   "Lo sviluppatore chiede la pre-proposta di un change, indicandone il nome e i casi d'uso del progetto da cui nasce.",
@@ -1086,7 +1086,7 @@ id = "UC12"
 titolo = "consultazione del dettaglio di un caso d'uso del progetto"
 attori = ["sviluppatore"]
 pre = ["SpecCheck è installato nel progetto verificato."]
-post = ["Lo sviluppatore vede il tracciamento del caso d'uso fino al codice, con motivazioni ed evidenze."]
+post = ["Lo sviluppatore vede il tracciamento del caso d'uso fino al codice, con motivazioni ed evidenze o il motivo per cui il giudizio manca."]
 trigger = "La dashboard mostra una discrepanza o un esito su un caso d'uso del progetto."
 scenario = [
   "Lo sviluppatore chiede il dettaglio di un caso d'uso del progetto, indicandone l'identificativo.",
@@ -1119,7 +1119,7 @@ id = "UC13"
 titolo = "consultazione del dettaglio di un requisito del progetto"
 attori = ["sviluppatore"]
 pre = ["SpecCheck è installato nel progetto verificato."]
-post = ["Lo sviluppatore vede il tracciamento del requisito verso i casi d'uso e verso il codice, con motivazioni ed evidenze."]
+post = ["Lo sviluppatore vede il tracciamento del requisito verso i casi d'uso e verso il codice, con motivazioni ed evidenze o il motivo per cui il giudizio manca."]
 trigger = "La dashboard mostra una discrepanza o un esito su un requisito del progetto."
 scenario = [
   "Lo sviluppatore chiede il dettaglio di un requisito del progetto, indicandone l'identificativo.",

@@ -119,7 +119,6 @@ SOGLIE = {
     "baseline_tecnologica": PERCENTUALE,
     "scostamento_ore": ("una percentuale maggiore di 0 e fino a 100", lambda x: 0 < x <= 100),
     "voci_in_ritardo": CONTEGGIO,
-    "uso_ia": PERCENTUALE,
     "cpi": MAGGIORE_DI_ZERO,
     "spi": MAGGIORE_DI_ZERO,
 }
@@ -914,8 +913,13 @@ class Verifica:
                 continue
             if valore <= 0:
                 self.segnala(rel, n, "E-ORE", "le ore devono essere positive")
-            if giorno and membro in self.membri and ruolo in RUOLI and self.ruolo_di(membro, giorno) is None:
-                self.segnala(rel, n, "E-ORE", f"{membro} non ha un ruolo in dati/ruoli.csv il {data}")
+            if giorno and membro in self.membri and ruolo in RUOLI:
+                atteso = self.ruolo_di(membro, giorno)
+                if atteso is None:
+                    self.segnala(rel, n, "E-ORE", f"{membro} non ha un ruolo in dati/ruoli.csv il {data}")
+                elif atteso != ruolo and giorno < dt.date(2026, 12, 29):
+                    # fino allo sprint 4 il ruolo delle ore è quello del turno (VI-2026-12-29.4)
+                    self.segnala(rel, n, "E-ORE", f"il {data} {membro} è {atteso}, non {ruolo}")
             totali[membro] = totali.get(membro, 0) + valore
             costo += valore * self.tariffe.get(ruolo, 0)
         for membro, totale in totali.items():

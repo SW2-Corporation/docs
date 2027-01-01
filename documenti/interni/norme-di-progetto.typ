@@ -543,7 +543,7 @@ Una misura fuori soglia può non avere ancora una decisione. In quel caso il Pia
 
 Regole:
 - La redazione e l'aggiornamento del Piano di Qualifica spettano a chi prende la relativa issue con il ruolo indicato (di norma Verificatore).
-- Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o eventuali nuove metriche in attesa di soglia) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
+- Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o nuove metriche in attesa di soglia come MPC-19) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
 - Versione: `Y` cresce quando si aggiunge uno sprint, si cambiano obiettivi o si aggiornano cicli di miglioramento; `Z` cresce per correzioni formali o allineamenti di riferimenti; `X` cresce solo con l'approvazione del Responsabile.
 - Verifica indipendente: nessuno verifica un proprio prodotto. La verifica del Piano di Qualifica spetta a un membro diverso da chi ha lavorato all'aggiornamento, che assume il ruolo di Verificatore per quella verifica.
 - Chiusura a cavallo tra due sprint: poiché la retrospettiva cade all'inizio dello sprint successivo, dopo il cambio dei periodi in `dati/ruoli.csv`, l'approvazione nel registro delle modifiche spetta al Responsabile in carica in `dati/ruoli.csv` alla data di approvazione. La verifica finale e la firma della riga del registro come verificatore spettano invece a qualsiasi membro diverso dall'autore che assuma il ruolo di Verificatore. Se la pull request dello sprint concluso viene completata dopo la retrospettiva, l'autore che l'ha avviata inserisce le decisioni prese e la chiude con il ruolo della issue, mentre un altro membro la verifica e la firma.
@@ -688,14 +688,14 @@ Le modifiche a queste norme le scrive di regola l'Amministratore, con tre eccezi
 Ogni modifica segue la procedura per scrivere un documento con registro e passa dalla verifica di un Verificatore.
 
 === Rotazione dei ruoli
-Le regole di rotazione seguono la Dichiarazione degli impegni v2.0.0 e la decisione VI-2026-12-29.4, che adotta turni operativi più brevi della durata di uno sprint:
+Le regole di rotazione seguono la Dichiarazione degli impegni v2.0.0 e la decisione VI-2026-12-29.4, che dallo sprint 5, il 2026-12-29, adotta turni operativi più brevi della durata di uno sprint:
 - Il gruppo lavora per sprint di due settimane, dal martedì al lunedì di due settimane dopo. Il primo va dal 2026-11-03 al 2026-11-16.
-- Il ruolo operativo si assume con la issue e il turno dura quanto la issue. Ogni membro lavora a una sola issue alla volta: ricopre il ruolo indicato nella issue finché ci lavora, registra le ore con quel ruolo in `dati/ore.csv` e la chiude.
+- Il ruolo operativo si assume con la issue e il turno dura quanto la issue. Ogni membro può prendere più issue, ma ricopre un solo ruolo alla volta: mentre lavora a una issue ricopre il ruolo indicato, registra le ore con quel ruolo in `dati/ore.csv` e la chiude.
 - Solo il Responsabile resta in carica per l'intero sprint. Nessuno è Responsabile per due sprint di fila, compreso il passaggio dalla candidatura al primo sprint. Il Responsabile può prendere anche issue di altri ruoli, registrando le relative ore con il ruolo della issue.
 - Nessuno verifica un proprio prodotto. La verifica spetta a chi non ha lavorato al prodotto: con il ruolo di Verificatore per documenti e verbali, con il ruolo di Verificatore o Amministratore per sito e strumenti.
 - La matrice di rotazione in `documenti/interni/ruoli.md`, ripresa dalla Dichiarazione degli impegni, indica le preferenze di sprint per gli altri membri e il Responsabile in carica.
 - Restano invariati il preventivo orario per ruolo in `dati/preventivo.toml`, il monte ore individuale tra 80 e 95 ore e l'obbligo per ogni membro di coprire tutti e sei i ruoli con ore contate per C9, cioè dallo sprint 2 in poi.
-- Tracciamento su `dati/ruoli.csv` e `dati/ore.csv`: `dati/ruoli.csv` continua a registrare i periodi di sprint (`inizio`, `fine`, `membro`, `ruolo`) con il Responsabile in carica per l'intero sprint e le preferenze della matrice per gli altri membri. Questa scelta mantiene funzionanti `pagina_ruoli` e `consuntivo_periodi` in `strumenti/sito.py`, che usano tali periodi per mostrare la linea del tempo e raggruppare ore e costi per sprint, e permette a `controlla_registro` in `strumenti/verifica.py` di verificare che le approvazioni spettino al Responsabile in carica. Il turno operativo per singola issue — anche quando un membro assume più ruoli nello stesso sprint o nella stessa giornata — è invece tracciato in `dati/ore.csv`, indicando data, membro, ruolo della issue, ore e riferimento alla issue o alla pull request.
+- `dati/ruoli.csv` registra per ogni sprint il Responsabile in carica e le preferenze della matrice per gli altri membri: il sito lo usa per raggruppare ore e costi per sprint, i controlli per le approvazioni. Il ruolo di ogni issue, anche con più ruoli nello stesso giorno, sta in `dati/ore.csv`, con data, membro, ruolo, ore e riferimento alla issue o alla pull request.
 - Ciclo di miglioramento VI-2026-12-29.4: l'obiettivo è nessuna issue scaduta e non iniziata; la metrica sono le issue scadute e non iniziate alla chiusura dello sprint; la verifica è prevista nella retrospettiva dello sprint 6, il 2027-01-26.
 
 === Apertura e chiusura dello sprint
@@ -729,7 +729,7 @@ Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, c
 Quando: alla chiusura di ogni sprint, dallo sprint 3 (VI-2026-12-01.2). Ingressi: le issue in corso e la loro stima residua. Uscite: lo stato delle issue e, se deciso a verbale, `dati/ruoli.csv` aggiornato.
 
 Procedura:
-+ Alla chiusura dello sprint chi ha iniziato una issue in corso la porta a termine con il ruolo indicato nella issue, lavorando solo a quella prima di prenderne altre.
++ Alla chiusura dello sprint chi ha iniziato una issue in corso la porta a termine con il ruolo indicato nella issue.
 + Se il gruppo decide a verbale di prolungare lo sprint per chiudere attività in corso prima dell'apertura successiva (al più di quattro giorni), il verbale indica le issue in corso e la nuova data di fine.
 + In caso di prolungamento, il Responsabile aggiorna in `dati/ruoli.csv` la fine del periodo dello sprint concluso e l'inizio del successivo, con una pull request; lo sprint successivo comincia il giorno dopo la nuova data di fine e mantiene la fine prevista.
 + Una issue non portata avanti a cavallo tra due sprint, o ancora in corso alla fine dell'eventuale prolungamento, torna da fare con la stima residua.
