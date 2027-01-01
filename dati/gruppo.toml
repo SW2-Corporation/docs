@@ -27,7 +27,6 @@ cicli_efficaci = 70          # MPC-08: percentuale minima
 baseline_tecnologica = 100   # MPC-09: percentuale minima
 scostamento_ore = 10         # MPC-14, cruscotto: scarto massimo, in percentuale, tra ore consumate e ore previste a oggi
 voci_in_ritardo = 0          # MPC-16, cruscotto: numero massimo
-uso_ia = 100                 # MPC-19: percentuale minima
 cpi = 0.95                   # Piano di Progetto: valore minimo
 spi = 0.95                   # Piano di Progetto: valore minimo
 

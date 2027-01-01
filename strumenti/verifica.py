@@ -119,7 +119,6 @@ SOGLIE = {
     "baseline_tecnologica": PERCENTUALE,
     "scostamento_ore": ("una percentuale maggiore di 0 e fino a 100", lambda x: 0 < x <= 100),
     "voci_in_ritardo": CONTEGGIO,
-    "uso_ia": PERCENTUALE,
     "cpi": MAGGIORE_DI_ZERO,
     "spi": MAGGIORE_DI_ZERO,
 }

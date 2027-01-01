@@ -33,7 +33,6 @@ cicli_efficaci = 70
 baseline_tecnologica = 100
 scostamento_ore = 10
 voci_in_ritardo = 0
-uso_ia = 100
 cpi = 0.95
 spi = 0.95
 
@@ -457,7 +456,6 @@ class TestGruppo(Base):
         casi = {"scostamento_ore": (["7.5", "100"], ['"10%"', "0", "150"]),
                 "cicli_efficaci": (["0", "62.5"], ["-1", "101", "true"]),
                 "voci_in_ritardo": (["0", "2"], ["-1", "1.5"]),
-                "uso_ia": (["0", "100"], ["-1", "101", '"100%"']),
                 "cpi": (["0.9", "1"], ['"0,95"', "0", "nan", "inf"])}
         for nome, (validi, errati) in casi.items():
             for valore in validi + errati:
