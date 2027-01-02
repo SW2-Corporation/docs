@@ -1,19 +1,19 @@
 # Ruoli e rotazione
 
-Ruoli di progetto di SW2 Corporation, con i cambi nel tempo. La fonte dei periodi è `dati/ruoli.csv`, che alimenta i controlli automatici; questo file spiega le regole e riporta la tabella leggibile.
+Ruoli di progetto di SW2 Corporation, con i cambi nel tempo. Secondo la modalità adottata con la decisione VI-2026-12-29.4, `dati/ruoli.csv` continua a registrare i periodi di sprint (il Responsabile in carica per l'intero sprint e le preferenze della matrice di rotazione per gli altri membri) per alimentare il sito e i controlli sulle approvazioni, mentre il turno operativo per singola issue — anche con più ruoli nella stessa giornata — è tracciato in `dati/ore.csv`. Questo file spiega le regole e riporta la tabella delle preferenze per sprint.
 
 ## Regole
 
-Decise nella riunione interna del 2026-10-16 (decisioni VI-2026-10-16.2, VI-2026-10-16.3 e VI-2026-10-16.4), fissate nella Dichiarazione degli impegni v1.0.0, approvata il 2026-10-29, e aggiornate nella v2.0.0, approvata il 2026-11-29:
+Decise nella riunione interna del 2026-10-16 (decisioni VI-2026-10-16.2, VI-2026-10-16.3 e VI-2026-10-16.4), fissate nella Dichiarazione degli impegni v1.0.0, approvata il 2026-10-29, aggiornate nella v2.0.0, approvata il 2026-11-29, e precisate nella riunione interna del 2026-12-29 (decisione VI-2026-12-29.4):
 
 - dal 2026-11-03 si lavora per sprint di due settimane, dal martedì al lunedì di due settimane dopo;
-- i ruoli cambiano a turni; all'inizio un turno dura uno sprint;
-- in seguito un turno può durare meno di uno sprint, per esempio una settimana: la durata cambia con una decisione a verbale e vale dall'apertura dello sprint successivo;
-- un ruolo a testa per turno;
-- nessuno verifica un proprio prodotto: documenti e verbali li verifica un Verificatore, sito e strumenti un Verificatore o l'Amministratore;
-- nessuno è Responsabile per due turni di fila, compreso il passaggio dalla candidatura al primo sprint;
-- entro la consegna ogni membro copre ciascuno dei sei ruoli per almeno un turno con ore contate per C9, cioè dallo sprint 2 in poi (VI-2026-11-13.3);
-- le consegne di ruolo si passano all'inizio del turno.
+- con la decisione VI-2026-12-29.4 (sulla base dei turni più brevi ammessi dalla Dichiarazione degli impegni v2.0.0), il ruolo operativo si assume con la issue e il turno dura finché si lavora con lo stesso ruolo;
+- ogni membro può prendere più issue, ma ricopre un solo ruolo alla volta: mentre lavora a una issue ricopre il ruolo indicato, registra le ore in `dati/ore.csv` con quel ruolo e la chiude;
+- solo il Responsabile resta in carica per l'intero sprint, non può esserlo per due sprint di fila (compreso il passaggio dalla candidatura al primo sprint) e può prendere anche issue di altri ruoli registrando quelle ore con il ruolo della issue;
+- nessuno verifica un proprio prodotto: la verifica spetta a chi non ha lavorato al prodotto (con il ruolo di Verificatore per documenti e verbali; con il ruolo di Verificatore o Amministratore per sito e strumenti);
+- la matrice di rotazione indica per ciascuno sprint il Responsabile in carica e le preferenze di ruolo per gli altri membri;
+- restano invariati il preventivo orario per ruolo (`dati/preventivo.toml`), il limite individuale tra 80 e 95 ore e l'obbligo per ogni membro di coprire ciascuno dei sei ruoli con ore contate per C9, cioè dallo sprint 2 in poi (VI-2026-11-13.3);
+- le consegne del ruolo di Responsabile e delle attività trasversali di sprint si passano all'apertura dello sprint; le issue in corso restano a chi le ha iniziate.
 
 I sei ruoli sono Responsabile, Amministratore, Analista, Progettista, Programmatore e Verificatore.
 
@@ -34,7 +34,7 @@ Progettista e Programmatore non sono assegnati: prima dell'aggiudicazione non ci
 
 ## Rotazione per sprint
 
-Matrice di rotazione della Dichiarazione degli impegni v2.0.0, dall'aggiudicazione del 2026-11-03 alla consegna del 2027-03-19. Vale finché un turno dura uno sprint: se i turni si accorciano, il gruppo la aggiorna con la stessa decisione a verbale.
+Matrice della Dichiarazione degli impegni v2.0.0, dall'aggiudicazione del 2026-11-03 alla consegna del 2027-03-19. Dalla decisione VI-2026-12-29.4 la matrice indica per ciascuno sprint il Responsabile in carica e le preferenze di ruolo per gli altri membri, mentre il ruolo operativo viene assunto per singola issue.
 
 | Sprint | Periodo |
 |---|---|
@@ -66,16 +66,15 @@ In ogni sprint c'è un solo Responsabile e almeno un Verificatore. Negli sprint 
 
 ## Come si aggiorna
 
-A ogni cambio di ruolo:
-
-1. aggiungere la riga in `dati/ruoli.csv` con inizio, fine, membro e ruolo, senza sovrapporre i periodi dello stesso membro;
-2. aggiornare le tabelle di questo file;
-3. riportare il cambio nel verbale della riunione che lo decide.
+- **Apertura o prolungamento di uno sprint**: aggiungere in `dati/ruoli.csv` le righe del periodo (`inizio`, `fine`, `membro`, `ruolo`, con il Responsabile in carica e le preferenze della matrice per gli altri membri), senza sovrapporre i periodi dello stesso membro; se cambiano le date dello sprint, aggiornare la tabella dei periodi di questo file.
+- **Cambio di ruolo operativo durante lo sprint**: tracciato per singola issue in `dati/ore.csv` (`data`, `membro`, `ruolo`, `ore`, `riferimento`), anche quando lo stesso membro svolge ruoli diversi su issue diverse nella stessa giornata.
+- **Decisioni a verbale**: riportare nel verbale della riunione eventuali modifiche alle regole di rotazione, alle date di sprint o al Responsabile in carica.
 
 ## Storico delle modifiche
 
 | Data | Modifica |
 |---|---|
+| 2026-12-31 | Adeguamento alla decisione VI-2026-12-29.4: ruoli operativi assunti per singola issue, Responsabile in carica per l'intero sprint, matrice come preferenze di sprint e tracciamento su `dati/ore.csv` e `dati/ruoli.csv`. |
 | 2026-12-29 | Turni dello sprint 5, dal 2026-12-29 al 2027-01-11, aggiunti a `dati/ruoli.csv` dalla colonna S5: periodo e matrice non cambiano. |
 | 2026-12-18 | Sprint 3 prolungato fino al 2026-12-18 (VI-2026-12-11.5) e sprint 4 dal 2026-12-19; regole e matrice allineate alla Dichiarazione degli impegni v2.0.0. |
 | 2026-10-30 | Regole e matrice di rotazione allineate alla Dichiarazione degli impegni v1.0.0 (decisione VI-2026-10-30.1). |

@@ -73,7 +73,7 @@ TABELLE_VERBALE = {
 CAMPI_PERIODO = {"nome": str, "inizio": dt.date, "fine": dt.date, "inizio_effettivo": dt.date, "fine_effettiva": dt.date}
 CAMPI_PIANO = {
     "fase": {**CAMPI_PERIODO, "nota": str, "ore_previste": (int, float), "attivita": list, "milestone": list},
-    "fase.attivita": CAMPI_PERIODO,
+    "fase.attivita": {**CAMPI_PERIODO, "ore_previste": (int, float)},
     "fase.milestone": {"nome": str, "data": dt.date, "data_effettiva": dt.date},
 }
 OBBLIGATORI_PIANO = {"fase": ("nome", "inizio", "fine"), "fase.attivita": ("nome", "inizio", "fine"),
@@ -636,8 +636,6 @@ class Verifica:
                              'autore e verificatore obbligatori (le approvazioni iniziano con "Approvazione")')
             elif autore == verificatore:
                 self.segnala(rel, n, "E-REGISTRO-AUTORE", f"{autore} è sia autore sia verificatore della modifica")
-            elif giorno and self.coperta(giorno) and self.ruolo_di(verificatore, giorno) != "Verificatore":
-                self.segnala(rel, n, "W-REGISTRO-RUOLO", f"{verificatore} non è Verificatore in carica il {data}")
             voci.append((n, tuple(map(int, numeri.groups())) if numeri else None, giorno, approvazione))
 
         def testo(v):
@@ -919,7 +917,8 @@ class Verifica:
                 atteso = self.ruolo_di(membro, giorno)
                 if atteso is None:
                     self.segnala(rel, n, "E-ORE", f"{membro} non ha un ruolo in dati/ruoli.csv il {data}")
-                elif atteso != ruolo:
+                elif atteso != ruolo and giorno < dt.date(2026, 12, 29):
+                    # fino allo sprint 4 il ruolo delle ore è quello del turno (VI-2026-12-29.4)
                     self.segnala(rel, n, "E-ORE", f"il {data} {membro} è {atteso}, non {ruolo}")
             totali[membro] = totali.get(membro, 0) + valore
             costo += valore * self.tariffe.get(ruolo, 0)
@@ -1003,6 +1002,20 @@ class Verifica:
                     inizio, fine = (voce["data"], voce["data"]) if tabella == "milestone" else (voce["inizio"], voce["fine"])
                     if inizio < fase["inizio"] or fine > fase["fine"]:
                         self.segnala(rel, riga, "W-PIANO", f'"{voce["nome"]}" è prevista fuori dalla fase "{fase["nome"]}"')
+            attivita = [a for a in (fase.get("attivita", []) if isinstance(fase, dict) else []) if isinstance(a, dict)]
+            con_ore = [a for a in attivita if "ore_previste" in a]
+            if valida and con_ore:
+                riga_fase = riga_voce(testo, "fase", i)
+                if len(con_ore) != len(attivita):
+                    self.segnala(rel, riga_fase, "E-PIANO", f'fase "{fase["nome"]}": ore_previste indicato solo su alcune attività')
+                elif "ore_previste" not in fase:
+                    self.segnala(rel, riga_fase, "E-PIANO",
+                                 f'fase "{fase["nome"]}": le attività hanno ore_previste ma manca ore_previste sulla fase')
+                elif all(numero(a["ore_previste"]) and a["ore_previste"] >= 0 for a in con_ore):
+                    somma = sum(a["ore_previste"] for a in con_ore)
+                    if abs(somma - fase["ore_previste"]) > 1e-6:
+                        self.segnala(rel, riga_fase, "E-PIANO",
+                                     f'fase "{fase["nome"]}": somma ore_previste delle attività ({somma:g}) diversa da ore_previste della fase ({fase["ore_previste"]:g})')
             if valida and precedente:
                 # le fasi si susseguono: così ogni ora di dati/ore.csv cade in una fase sola
                 if fase["inizio"] <= precedente["fine"]:

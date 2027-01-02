@@ -1,0 +1,254 @@
+tipo = "interno"
+data = 2026-12-29
+versione = "1.0.0"
+aggiornato = 2026-12-31
+inizio = "16:00"
+fine = "16:30"
+luogo = "Discord"
+redattore = "Matteo Bellato"
+verificatore = "Alessandro Paduret"
+partecipanti = ["Matteo Bellato", "Oussama Mahdi", "Alessandro Paduret"]
+assenti = ["Davide Baraldo", "Patrizio Eleuteri", "David Sirbu"]
+titolo = "Retrospettiva degli sprint 3 e 4 e lavoro da completare prima della RTB"
+ordine_del_giorno = [
+  "Retrospettiva degli sprint 3 e 4",
+  "Lavoro da completare prima della RTB",
+]
+
+[[punto]]
+titolo = "Retrospettiva degli sprint 3 e 4"
+sintesi = """La retrospettiva valuta gli sprint 3 (2026-12-01 – 2026-12-18) e 4 (2026-12-19 – 2026-12-28).
+
+Esito dei cicli di miglioramento aperti (VI-2026-12-29.1):
+
+• VI-2026-12-01.1, riservatezza: non raggiunto. È stato trovato un indirizzo email nel titolo di una issue, tolto il 2026-12-29.
+
+• VI-2026-12-01.2, issue in corso a fine sprint: raggiunto. L'unica riassegnazione rientra nell'eccezione prevista dalle norme.
+
+• VI-2026-12-01.3, versione nelle pull request: non raggiunto. Seguono la regola 13 pull request su 17.
+
+• VI-2026-12-01.4, approvazione dei verbali esterni: non raggiunto. L'unica approvazione è arrivata su main dopo circa 14 giorni, contro le 72 ore dell'obiettivo.
+
+• VI-2026-12-01.5, materiale di lavoro: non misurato. Il repository lavoro esiste e raccoglie le proposte, ma issue e commenti non sono stati contati.
+
+• VI-2026-12-01.6, norme decise il 2026-12-01: non raggiunto. Sono state concluse in tempo 6 issue su 14; #185 e #188 sono ancora aperte.
+
+• VI-2026-12-11.1, uso dell'IA: non raggiunto. Hanno la dichiarazione 30 pull request su 31; manca in quella aperta prima della norma.
+
+Ha funzionato il lavoro sui prodotti: il PoC è rilasciato (v0.1.1), l'Analisi dei Requisiti è alla versione 0.5.0 e il Piano di Qualifica ha la prima stesura.
+
+Non hanno funzionato quattro aspetti:
+
+1. Cicli di miglioramento (VI-2026-12-29.2). Cinque obiettivi su sette non sono raggiunti. Causa: le regole sono state scritte, ma nessuno ne controllava l'applicazione durante lo sprint.
+
+2. Issue scadute (VI-2026-12-29.3). Ne restano aperte 14, una dallo sprint 2. Causa: nessuno rivedeva le scadenze durante lo sprint, e a ogni cambio di turno l'assegnatario non aveva più il ruolo richiesto.
+
+3. Distribuzione del lavoro (VI-2026-12-29.4). Il carico non è uniforme e alcuni documenti hanno quasi sempre lo stesso autore. Causa: i ruoli fissi per tutto lo sprint limitano chi può prendere una issue.
+
+4. Chiusura dello sprint (VI-2026-12-29.5). Le ore dello sprint 4 non sono registrate e il Piano di Progetto non ha i consuntivi degli sprint 3 e 4.
+
+"""
+
+[[punto]]
+titolo = "Lavoro da completare prima della RTB"
+sintesi = """La candidatura alla RTB era prevista il 2026-12-11 e non è stata presentata. La prossima finestra si apre dopo il 2027-01-11: il gruppo preferisce arrivarci con i prodotti completi (VI-2026-12-29.8).
+
+Prima della candidatura servono:
+
+• un incontro con Zucchetti, per mostrare il lavoro e confermare i requisiti (VI-2026-12-29.6);
+
+• le decisioni di progettazione accettate (VI-2026-12-29.7);
+
+• il test di RF-172, unico requisito obbligatorio del PoC senza un test proprio (VI-2026-12-29.3);
+
+• i consuntivi e le misure degli sprint conclusi (VI-2026-12-29.5).
+
+Seguono l'approvazione dei documenti da parte del Responsabile e la Lettera di Presentazione, con la procedura delle Norme di Progetto."""
+
+[[decisione]]
+id = "VI-2026-12-29.1"
+testo = "Registrare l'esito dei sette cicli aperti. Raggiunto: VI-2026-12-01.2. Non raggiunti: VI-2026-12-01.1, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.6 e VI-2026-12-11.1. Non misurato: VI-2026-12-01.5. Le modifiche restano nelle Norme di Progetto; gli obiettivi non raggiunti o non misurati proseguono nel ciclo VI-2026-12-29.2."
+motivazione = "Le Norme di Progetto chiedono una decisione sull'esito di ogni ciclo alla data della verifica. Le regole introdotte sono ancora utili: è mancato il controllo, non la regola."
+
+[[decisione]]
+id = "VI-2026-12-29.2"
+testo = "Aprire un ciclo di miglioramento sul miglioramento stesso. Modifica: ogni ciclo indica chi lo misura, si misura una prima volta a metà sprint e si verifica nella retrospettiva dello sprint, non in un giorno fisso. Obiettivo: tutti i cicli aperti misurati a metà sprint e almeno il 70% con l'obiettivo raggiunto. Metrica: cicli misurati a metà sprint e cicli con l'obiettivo raggiunto, sul totale di quelli aperti. Verifica: nella retrospettiva dello sprint 5, prevista il 2027-01-12."
+motivazione = "Cinque cicli su sette non hanno raggiunto l'obiettivo e uno non è stato misurato. Sei verifiche erano fissate al 2026-12-15 e sono slittate con il prolungamento dello sprint 3. Una misura a metà sprint lascia il tempo di correggere."
+
+[[decisione]]
+id = "VI-2026-12-29.3"
+testo = "Chiudere nello sprint 5 le issue scadute. Una issue non iniziata passa a chi ha il ruolo richiesto in questo sprint; una issue iniziata resta a chi l'ha iniziata."
+motivazione = "Al 2026-12-29 sono scadute 14 issue nei due repository. Sono quasi tutte piccole, quindi incidono poco sullo sprint. Le Norme di Progetto non ammettono il passaggio di una issue a metà lavoro."
+
+[[decisione]]
+id = "VI-2026-12-29.4"
+testo = "Aprire un ciclo di miglioramento sulla rotazione dei ruoli. Modifica: il ruolo sta sulla issue, che resta assegnata a un membro. Chi ci lavora ricopre quel ruolo, registra le ore con quel ruolo e la chiude. Ogni membro può avere più issue, anche di ruoli diversi, ma ricopre un solo ruolo alla volta. Il turno dura finché si lavora con lo stesso ruolo, come ammette la Dichiarazione degli impegni v2.0.0. Solo il Responsabile resta in carica per tutto lo sprint. La verifica spetta a chi non ha lavorato al prodotto. La matrice di rotazione indica le preferenze. Restano il preventivo per ruolo, le 80–95 ore a persona e l'obbligo di coprire tutti i ruoli. Obiettivo: nessuna issue scaduta e non iniziata. Metrica: issue scadute e non iniziate alla chiusura dello sprint. Verifica: nella retrospettiva dello sprint 6, prevista il 2027-01-26."
+motivazione = "La VI-2026-12-11.2 chiedeva una rotazione più flessibile, ma la proposta non è stata discussa e le Norme di Progetto prevedono ancora un solo ruolo per turno. Con i turni fissi una issue si ferma quando l'assegnatario cambia ruolo e il carico resta poco uniforme. Il regolamento chiede un solo ruolo alla volta, non un ruolo fisso per due settimane."
+
+[[decisione]]
+id = "VI-2026-12-29.5"
+testo = "Completare la chiusura dello sprint 4 e aprire lo sprint 5 con i ruoli della matrice di rotazione. Ogni membro comunica le proprie ore al Responsabile uscente entro il 2026-12-30."
+motivazione = "Senza le ore non si possono calcolare consuntivo, preventivo a finire e misure dello sprint 4. Nel Piano di Progetto manca anche il consuntivo dello sprint 3."
+
+[[decisione]]
+id = "VI-2026-12-29.6"
+testo = "Incontrare Zucchetti prima della candidatura, per mostrare il PoC e confermare requisiti, soglie e assunzioni dell'Analisi dei Requisiti."
+motivazione = "La VE-2026-11-17.6 chiede un incontro prima della chiusura dell'Analisi dei Requisiti e del PoC."
+
+[[decisione]]
+id = "VI-2026-12-29.7"
+testo = "Accettare le decisioni di progettazione 01–04 e scrivere quelle che mancano: OpenCode e OpenSpec, TypeScript e Node.js, modelli LLM, formato dei casi d'uso. Il gruppo conferma poi a verbale la baseline tecnologica."
+motivazione = "La VI-2026-12-11.3 non è ancora attuata: le decisioni su main sono in stato di proposta. Per la RTB ogni tecnologia del PoC deve comparire in una decisione accettata."
+
+[[decisione]]
+id = "VI-2026-12-29.8"
+testo = "Rinviare la candidatura alla RTB, prevista il 2026-12-11. Il gruppo si candida quando è completo il lavoro indicato nella sintesi. La nuova data si decide nella riunione del 2027-01-05; quella prevista in dati/pianificazione.toml non cambia."
+motivazione = "I prodotti non soddisfano ancora le attese della revisione."
+
+
+[[azione]]
+decisione = "VI-2026-12-29.2"
+descrizione = "Riportare nelle Norme di Progetto la misura a metà sprint e la verifica dei cicli nella retrospettiva."
+assegnatario = "Oussama Mahdi"
+scadenza = 2027-01-11
+issue = "#497"
+
+[[azione]]
+decisione = "VI-2026-12-29.2"
+descrizione = "Misurare a metà sprint i cicli ancora aperti, compreso VI-2026-12-01.5."
+assegnatario = "David Sirbu"
+scadenza = 2027-01-05
+issue = "#506"
+
+[[azione]]
+decisione = "VI-2026-12-29.3"
+descrizione = "Aggiungere il test di RF-172 in speccheck."
+assegnatario = "Matteo Bellato"
+scadenza = 2027-01-05
+issue = "#496"
+
+[[azione]]
+decisione = "VI-2026-12-29.3"
+descrizione = "Definire nelle Norme di Progetto le metriche di accuratezza di SpecCheck."
+assegnatario = "Matteo Bellato"
+scadenza = 2027-01-11
+issue = "#188"
+
+[[azione]]
+decisione = "VI-2026-12-29.3"
+descrizione = "Aggiungere alle Norme di Progetto la lista di controllo per il codice del prodotto."
+assegnatario = "Matteo Bellato"
+scadenza = 2027-01-11
+issue = "#185"
+
+[[azione]]
+decisione = "VI-2026-12-29.3"
+descrizione = "Correggere le incongruenze delle Norme di Progetto."
+assegnatario = "Oussama Mahdi"
+scadenza = 2027-01-11
+issue = "#452"
+
+[[azione]]
+decisione = "VI-2026-12-29.3"
+descrizione = "Concludere la valutazione di Use Case Maps e Robustness Diagram."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-11
+issue = "#158"
+
+[[azione]]
+decisione = "VI-2026-12-29.3"
+descrizione = "Aggiungere yaml alla tabella degli strumenti delle Norme di Progetto, dopo l'accettazione della decisione 06 di speccheck."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-11
+issue = "#458"
+
+[[azione]]
+decisione = "VI-2026-12-29.4"
+descrizione = "Aggiornare le regole sui ruoli nelle Norme di Progetto, in ruoli.md e nei controlli automatici."
+assegnatario = "Oussama Mahdi"
+scadenza = 2027-01-11
+issue = "#507"
+
+[[azione]]
+decisione = "VI-2026-12-29.5"
+descrizione = "Registrare in dati/ore.csv le ore dello sprint 4 di tutti i membri."
+assegnatario = "Davide Baraldo"
+scadenza = 2026-12-30
+issue = "#501"
+
+[[azione]]
+decisione = "VI-2026-12-29.5"
+descrizione = "Aggiungere i ruoli dello sprint 5 in dati/ruoli.csv e ruoli.md."
+assegnatario = "Davide Baraldo"
+scadenza = 2026-12-30
+issue = "#503"
+
+[[azione]]
+decisione = "VI-2026-12-29.5"
+descrizione = "Scrivere nel Piano di Progetto i consuntivi degli sprint 3 e 4 e il preventivo a finire."
+assegnatario = "Davide Baraldo"
+scadenza = 2027-01-05
+issue = "#505"
+
+[[azione]]
+decisione = "VI-2026-12-29.5"
+descrizione = "Aggiungere al Piano di Qualifica le misure dello sprint 4 e gli esiti di questa retrospettiva."
+assegnatario = "David Sirbu"
+scadenza = 2027-01-08
+issue = "#508"
+
+[[azione]]
+decisione = "VI-2026-12-29.5"
+descrizione = "Aggiornare nel Piano di Progetto la tabella degli sprint, i rischi e il preventivo dello sprint 5."
+assegnatario = "David Sirbu"
+scadenza = 2027-01-05
+issue = "#509"
+
+[[azione]]
+decisione = "VI-2026-12-29.6"
+descrizione = "Concordare con Zucchetti la data dell'incontro."
+assegnatario = "David Sirbu"
+scadenza = 2027-01-03
+issue = "#510"
+
+[[azione]]
+decisione = "VI-2026-12-29.6"
+descrizione = "Preparare l'elenco di requisiti, soglie e assunzioni da confermare con Zucchetti."
+assegnatario = "Davide Baraldo"
+scadenza = 2027-01-05
+issue = "#499"
+
+[[azione]]
+decisione = "VI-2026-12-29.7"
+descrizione = "Portare ad accettata le decisioni di progettazione 01–04."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-08
+issue = "#443"
+
+[[azione]]
+decisione = "VI-2026-12-29.7"
+descrizione = "Scrivere la decisione di progettazione su OpenCode e OpenSpec."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-08
+issue = "https://github.com/SW2-Corporation/speccheck/issues/258"
+
+[[azione]]
+decisione = "VI-2026-12-29.7"
+descrizione = "Scrivere la decisione di progettazione su TypeScript e Node.js."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-08
+issue = "https://github.com/SW2-Corporation/speccheck/issues/259"
+
+[[azione]]
+decisione = "VI-2026-12-29.7"
+descrizione = "Scrivere la decisione di progettazione sui modelli LLM del PoC."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-08
+issue = "https://github.com/SW2-Corporation/speccheck/issues/260"
+
+[[azione]]
+decisione = "VI-2026-12-29.7"
+descrizione = "Scrivere la decisione di progettazione sul formato dei casi d'uso."
+assegnatario = "Patrizio Eleuteri"
+scadenza = 2027-01-08
+issue = "https://github.com/SW2-Corporation/speccheck/issues/261"

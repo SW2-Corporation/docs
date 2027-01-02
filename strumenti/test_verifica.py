@@ -263,11 +263,17 @@ class TestRegistro(Base):
         self.assertIn("E-REGISTRO-DATA", self.codici())
 
     def test_ruoli_in_carica(self):
+        # l'approvazione resta riservata al Responsabile in carica; la verifica dipende dalla issue
         self.doc("Testo.\n", registro(
             "1.0.0,2026-10-28,Luca Verdi,,Approvazione per il rilascio",
             "0.1.0,2026-10-20,Anna Bianchi,Luca Verdi,Prima stesura",
         ))
-        self.assertEqual(self.codici(), ["W-REGISTRO-RUOLO", "W-REGISTRO-RUOLO"])
+        self.assertEqual(self.codici(), ["W-REGISTRO-RUOLO"])
+        self.doc("Testo.\n", registro(
+            "1.0.0,2026-10-28,Anna Bianchi,,Approvazione per il rilascio",
+            "0.1.0,2026-10-20,Marco Rossi,Luca Verdi,Prima stesura",
+        ))
+        self.assertEqual(self.codici(), [])
 
     def test_registro_mancante(self):
         self.scrivi("documenti/interni/prova.typ", documento("Testo.\n"))
@@ -434,6 +440,44 @@ class TestOre(Base):
                                     "2026-10-15,Luca Verdi,Analista,2.5,https://github.com/gruppo/docs/issues/3\n")
         self.assertEqual(self.codici(), [])
 
+    def test_piu_ruoli_stesso_giorno_e_sprint(self):
+        # dal 2026-12-29 (sprint 5) il ruolo segue la issue: più ruoli nello stesso giorno e sprint sono ammessi
+        self.scrivi("dati/ruoli.csv", "inizio,fine,membro,ruolo\n"
+                                      "2026-12-29,2027-01-11,Anna Bianchi,Responsabile\n"
+                                      "2026-12-29,2027-01-11,Luca Verdi,Analista\n")
+        # costo calcolato sui ruoli delle righe: 2*25 + 2*25 + 1*15 + 2*15 + 1*30 + 2*25 = 225.0
+        self.scrivi("dati/gruppo.toml", GRUPPO.replace("costo_aggiudicato = 0.0", "costo_aggiudicato = 225.0"))
+        righe = (
+            "data,membro,ruolo,ore,riferimento\n"
+            "2026-12-29,Luca Verdi,Analista,2,#1\n"
+            "2026-12-29,Luca Verdi,Progettista,2,#2\n"
+            "2026-12-29,Luca Verdi,Verificatore,1,#3\n"
+            "2026-12-30,Luca Verdi,Programmatore,2,#4\n"
+            "2026-12-29,Anna Bianchi,Responsabile,1,#5\n"
+            "2026-12-29,Anna Bianchi,Analista,2,#6\n"
+        )
+        self.scrivi("dati/ore.csv", righe)
+        self.assertEqual(self.problemi(), [])
+
+        # soglia di costo basata sui ruoli dichiarati in ore.csv
+        self.scrivi("dati/gruppo.toml", GRUPPO.replace("costo_aggiudicato = 0.0", "costo_aggiudicato = 224.0"))
+        problemi = [m for _, _, c, m in self.problemi() if c == "E-ORE"]
+        self.assertEqual(len(problemi), 1)
+        self.assertIn("oltre il costo aggiudicato", problemi[0])
+
+        # tetto di 95 ore a persona sommato su ruoli diversi nello stesso sprint
+        self.scrivi("dati/gruppo.toml", GRUPPO)
+        self.scrivi("dati/ore.csv", "data,membro,ruolo,ore,riferimento\n"
+                                    "2026-12-29,Luca Verdi,Analista,50,#1\n"
+                                    "2026-12-30,Luca Verdi,Progettista,45,#2\n")
+        self.assertEqual(self.problemi(), [])
+        self.scrivi("dati/ore.csv", "data,membro,ruolo,ore,riferimento\n"
+                                    "2026-12-29,Luca Verdi,Analista,50,#1\n"
+                                    "2026-12-30,Luca Verdi,Progettista,46,#2\n")
+        problemi = [m for _, _, c, m in self.problemi() if c == "E-ORE"]
+        self.assertEqual(len(problemi), 1)
+        self.assertIn("oltre il massimo di 95", problemi[0])
+
     def test_ore_errate(self):
         self.scrivi("dati/gruppo.toml", GRUPPO.replace("costo_aggiudicato = 0.0", "costo_aggiudicato = 100.0"))
         self.scrivi("dati/ore.csv", "data,membro,ruolo,ore,riferimento\n"
@@ -443,6 +487,22 @@ class TestOre(Base):
         problemi = [m for _, _, c, m in self.problemi() if c == "E-ORE"]
         self.assertEqual(len(problemi), 4)
         self.assertTrue(any("oltre il costo aggiudicato" in m for m in problemi))
+        self.assertTrue(any("non Progettista" in m for m in problemi))
+
+        self.scrivi("dati/gruppo.toml", GRUPPO)
+        casi_errati = (
+            ("2026-10-15,Luca Verdi,Tester,2,#1\n", "non ammesso"),
+            ("15/10/2026,Luca Verdi,Analista,2,#1\n", "non nel formato AAAA-MM-GG"),
+            ("2026-10-15,Luca Verdi,Analista,1.5.,#1\n", "non numeriche"),
+            ("2026-10-15,Luca Verdi,Analista,0,#1\n", "positive"),
+            ("2026-11-05,Luca Verdi,Analista,2,#1\n", "non ha un ruolo in dati/ruoli.csv"),
+        )
+        for riga, atteso in casi_errati:
+            with self.subTest(riga=riga.strip()):
+                self.scrivi("dati/ore.csv", "data,membro,ruolo,ore,riferimento\n" + riga)
+                problemi = [m for _, _, c, m in self.problemi("dati/ore.csv") if c == "E-ORE"]
+                self.assertEqual(len(problemi), 1)
+                self.assertIn(atteso, problemi[0])
 
 
 class TestGruppo(Base):
@@ -560,6 +620,20 @@ class TestPianificazione(Base):
         self.assertEqual(messaggi.count("|"), 1)
         self.assertIn("inizio previsto non successivo alla fine della fase precedente", messaggi)
         self.assertIn("iniziata prima della fine effettiva della fase precedente", messaggi)
+
+    def test_ore_previste_attivita(self):
+        valido = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 0')
+        self.assertEqual(self.problemi_piano(valido), [])
+
+        negativo = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = -1')
+        self.assertIn("ore_previste deve essere un numero non negativo", " | ".join(m for _, _, m in self.problemi_piano(negativo)))
+
+        somma_errata = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 10')
+        self.assertIn("somma ore_previste delle attività", " | ".join(m for _, _, m in self.problemi_piano(somma_errata)))
+
+        parziale = (PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 0')
+                    .replace('  [[fase.milestone]]', '  [[fase.attivita]]\n  nome = "Altra"\n  inizio = 2026-09-10\n  fine = 2026-09-15\n\n  [[fase.milestone]]'))
+        self.assertIn("ore_previste indicato solo su alcune attività", " | ".join(m for _, _, m in self.problemi_piano(parziale)))
 
     def test_effettivi_incoerenti_e_voce_fuori_fase(self):
         testo = (PIANO.replace("  inizio_effettivo = 2026-09-06\n", "  fine_effettiva = 2026-09-21\n")
