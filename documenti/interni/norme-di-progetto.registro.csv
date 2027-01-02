@@ -1,4 +1,5 @@
 versione,data,autore,verificatore,descrizione
+0.24.0,2027-01-02,Oussama Mahdi,Alessandro Paduret,"Ruoli operativi assunti con la issue, Responsabile fisso per sprint e allineamento di ruoli.md e dei controlli automatici (VI-2026-12-29.4)"
 0.23.0,2027-01-02,Oussama Mahdi,Alessandro Paduret,"Allineamento di metriche, soglie, indici EVM e verifica dei cicli di miglioramento (VI-2026-12-29.2)"
 0.22.0,2026-12-28,Alessandro Paduret,Oussama Mahdi,"Regola sugli scenari di errore dei casi d'uso, separati dagli scenari alternativi"
 0.21.0,2026-12-25,Oussama Mahdi,Matteo Bellato,"Sezione Piano di Qualifica in Accertamento della qualità e allineamento del ruolo del Verificatore (VI-2026-12-11.4)"
