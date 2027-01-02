@@ -36,6 +36,7 @@ I termini con un significato specifico per il progetto stanno nel glossario del 
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0"), con la decisione sui formalismi tra casi d'uso e progettazione (VE-2026-11-26.5).
 - #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con le decisioni sulla corrispondenza privata, sulle issue in corso alla chiusura dello sprint, sulla versione dei documenti nelle pull request, sull'approvazione dei verbali esterni, sul repository privato lavoro, su chi scrive le modifiche alle norme, sul Glossario e sulle parti superate delle norme, di normare l'analisi dei requisiti, la progettazione, l'analisi dei rischi e la gestione dei problemi, apertura e chiusura dello sprint, gli incontri di avanzamento e la candidatura alle revisioni, di rinviare le norme su test, validazione, versione e rilascio del prodotto e di riportare gli strumenti del modello dei casi d'uso e i modelli LLM (VI-2026-12-01.1, VI-2026-12-01.2, VI-2026-12-01.3, VI-2026-12-01.4, VI-2026-12-01.5, VI-2026-12-01.6, VI-2026-12-01.8, VI-2026-12-01.9, VI-2026-12-01.10, VI-2026-12-01.11, VI-2026-12-01.13, VI-2026-12-01.14, VI-2026-12-01.18, VI-2026-12-01.19, VI-2026-12-01.20).
 - #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con le decisioni sull'uso dell'IA generativa, sullo stato delle decisioni di progettazione e sul Piano di Qualifica (VI-2026-12-11.1, VI-2026-12-11.3, VI-2026-12-11.4).
+- #rif-doc("Verbale interno 2026-12-29", "1.0.0"), con le decisioni sui cicli di miglioramento e sui ruoli operativi assunti per singola issue (VI-2026-12-29.2, VI-2026-12-29.4).
 
 === Riferimenti informativi
 - ISO/IEC 12207:1995, Information technology, Software life cycle processes: la tassonomia dei processi usata in questo documento.
@@ -218,9 +219,9 @@ Notazione dei diagrammi:
   Il comando trova solo gli errori di sintassi: il verificatore lo ripete e guarda le immagini.
 
 Procedura:
-+ Chi ha bisogno di una decisione apre la issue nel repository del prodotto, con il problema e i requisiti coinvolti, e la assegna a un Progettista dello sprint.
-+ Il Progettista scrive nella issue i criteri di confronto. Se una scelta di tecnologia non ha ancora una prova, apre la issue della prova per un Programmatore.
-+ Il Progettista scrive la decisione nel branch `progettazione/argomento`, con lo stato "proposta". Apre la pull request e chiede la verifica a un Verificatore, che usa la lista di controllo dei prodotti di progettazione.
++ Chi ha bisogno di una decisione apre la issue nel repository del prodotto, con il problema, i requisiti coinvolti e il ruolo di Progettista, assunto da chi prende la issue.
++ Il Progettista scrive nella issue i criteri di confronto. Se una scelta di tecnologia non ha ancora una prova, apre la issue della prova con il ruolo di Programmatore.
++ Il Progettista scrive la decisione nel branch `progettazione/argomento`, con lo stato "proposta". Apre la pull request e chiede la verifica a un membro diverso da sé, che assume il ruolo di Verificatore e usa la lista di controllo dei prodotti di progettazione.
 + A esito positivo il Progettista porta lo stato ad "accettata", con la data. Se il numero è già usato su `main`, lo cambia con il successivo al più alto. Il verificatore controlla la modifica e integra la pull request.
 
 Scadenze:
@@ -307,7 +308,7 @@ Il registro delle modifiche precede l'indice ed è in ordine dalla riga più rec
 + L'autore apre una issue per il lavoro, se non esiste, e un branch dedicato.
 + L'autore scrive il documento nel file Typst e lascia il registro con la sola intestazione, se il documento è nuovo.
 + L'autore esegue i controlli automatici in locale e corregge ogni errore.
-+ L'autore apre la pull request, con il cambio di versione nella descrizione, e chiede la verifica a un membro con il ruolo di Verificatore.
++ L'autore apre la pull request, con il cambio di versione nella descrizione, e chiede la verifica a un membro che non ha lavorato al documento, il quale assume il ruolo di Verificatore per la verifica.
 + Il verificatore segue la procedura di verifica e scrive l'esito nella pull request.
 + A esito positivo l'autore aggiunge la riga nel registro, con versione, data, autore e verificatore, secondo la procedura delle pull request. Il verificatore controlla la riga, approva la pull request e la integra.
 + Quando il documento è pronto per il rilascio, il Responsabile aggiunge la riga di approvazione con la stessa procedura. La riga è la sola modifica, quindi c'è già all'apertura della pull request. Il sito pubblica il documento.
@@ -345,7 +346,7 @@ Procedura:
 + Il giorno stesso della risposta il Responsabile avvisa su Telegram il redattore del verbale e, se c'è, gli inoltra la copia firmata.
 + Il redattore, in un solo branch, salva l'eventuale copia firmata accanto al verbale, con lo stesso nome e l'estensione `.firmato.pdf`. Nello stesso branch registra l'approvazione nel campo dedicato del verbale, con la data della risposta, e aggiorna versione e data dell'ultimo aggiornamento: Z cresce, perché decisioni e azioni non cambiano.
 + Il redattore esegue i controlli automatici e apre la pull request.
-+ Un Verificatore controlla che approvazione e copia firmata corrispondano alla risposta del proponente, approva la pull request e la integra su `main`.
++ Un membro diverso dal redattore, assumendo il ruolo di Verificatore, controlla che approvazione e copia firmata corrispondano alla risposta del proponente, approva la pull request e la integra su `main`.
 + Il sito pubblica la copia firmata al posto di quella compilata. Da quel momento il verbale non cambia: una correzione richiede una nuova versione e una nuova firma.
 
 Se il redattore è indisponibile, lo sostituisce l'Amministratore.
@@ -541,14 +542,14 @@ Il Piano di Qualifica è un documento gestionale esterno con registro. Ha queste
 Una misura fuori soglia può non avere ancora una decisione. In quel caso il Piano di Qualifica riporta una proposta, segnata "da decidere in retrospettiva". Dopo la retrospettiva, le decisioni messe a verbale sostituiscono le proposte nella pull request dello sprint ancora aperta, se non è stata ancora integrata, oppure nella pull request di aggiornamento dello sprint successivo.
 
 Regole:
-- La redazione e l'aggiornamento del Piano di Qualifica spettano a un Verificatore dello sprint.
+- La redazione e l'aggiornamento del Piano di Qualifica spettano a chi prende la relativa issue con il ruolo indicato (di norma Verificatore).
 - Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o nuove metriche in attesa di soglia come MPC-19) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
 - Versione: `Y` cresce quando si aggiunge uno sprint, si cambiano obiettivi o si aggiornano cicli di miglioramento; `Z` cresce per correzioni formali o allineamenti di riferimenti; `X` cresce solo con l'approvazione del Responsabile.
-- Verifica indipendente: nessuno verifica un proprio prodotto. Negli sprint con due Verificatori la verifica del Piano di Qualifica spetta all'altro Verificatore. Negli sprint con un solo Verificatore la redazione dell'aggiornamento di sprint spetta al Responsabile dello sprint, così il Verificatore in carica esegue la verifica indipendente rispettando i ruoli registrati in `dati/ruoli.csv`.
-- Chiusura a cavallo tra due sprint: poiché la retrospettiva cade all'inizio dello sprint successivo, dopo la rotazione dei ruoli in `dati/ruoli.csv`, i firmatari della riga del registro delle modifiche e dell'eventuale approvazione devono avere il ruolo richiesto alla data riportata nella riga stessa. Se la pull request dello sprint concluso viene completata dopo la retrospettiva, l'autore che l'ha avviata inserisce le decisioni prese, mentre la verifica finale e la firma della riga del registro spettano a un Verificatore in carica alla data della riga, diverso dall'autore; l'approvazione spetta al Responsabile in carica alla data di approvazione. Se nello sprint successivo l'autore della pull request aperta diventa l'unico Verificatore, la pull request dello sprint concluso va verificata e integrata entro la fine dello sprint stesso, rinviando le decisioni della retrospettiva a una nuova pull request redatta dal Responsabile del nuovo sprint.
+- Verifica indipendente: nessuno verifica un proprio prodotto. La verifica del Piano di Qualifica spetta a un membro diverso da chi ha lavorato all'aggiornamento, che assume il ruolo di Verificatore per quella verifica.
+- Chiusura a cavallo tra due sprint: poiché la retrospettiva cade all'inizio dello sprint successivo, dopo il cambio dei periodi in `dati/ruoli.csv`, l'approvazione nel registro delle modifiche spetta al Responsabile in carica in `dati/ruoli.csv` alla data di approvazione. La verifica finale e la firma della riga del registro come verificatore spettano invece a qualsiasi membro diverso dall'autore che assuma il ruolo di Verificatore. Se la pull request dello sprint concluso viene completata dopo la retrospettiva, l'autore che l'ha avviata inserisce le decisioni prese e la chiude con il ruolo della issue, mentre un altro membro la verifica e la firma.
 
 Procedura:
-+ Il Verificatore incaricato (o il Responsabile negli sprint con un solo Verificatore) apre la issue e il branch `documento/piano-di-qualifica` (o `documento/piano-di-qualifica-sprint-n` per l'aggiornamento di periodo).
++ Chi prende la issue di aggiornamento apre la issue e il branch `documento/piano-di-qualifica` (o `documento/piano-di-qualifica-sprint-n` per l'aggiornamento di periodo), assumendo il ruolo indicato.
 + Raccoglie le misure automatiche e calcola quelle manuali secondo la sezione Raccolta delle misure. Le registra tutte in `piano-di-qualifica/misure.toml`, da cui il documento le legge.
 + Aggiorna gli obiettivi, la strategia di verifica, il quadro delle misure con la tendenza tra gli sprint, la sezione dello sprint con le misure fuori soglia, i cicli di miglioramento e le azioni aperte.
 + Segue la procedura per scrivere un documento con registro e apre la pull request prima della retrospettiva.
@@ -564,7 +565,7 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
     columns: (1fr, 1.1fr, 1fr, 1.3fr),
     table.header([Metriche], [Chi misura], [Quando], [Dove si registra]),
     [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10, MPC-19],
-    [Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore)],
+    [Chi prende la issue di aggiornamento del Piano di Qualifica],
     [L'ultimo giorno dello sprint],
     [`piano-di-qualifica/misure.toml` e Piano di Qualifica],
 
@@ -579,7 +580,7 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
     [Cruscotto e pagina Pianificazione, poi `piano-di-qualifica/misure.toml` e Piano di Qualifica],
 
     [Obiettivi sui test e copertura (`[sprint.test]`)],
-    [Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) dai dati del workflow `Verifica` di `speccheck` e dai requisiti in vigore],
+    [Chi prende la issue di aggiornamento del Piano di Qualifica, dai dati del workflow `Verifica` di `speccheck` e dai requisiti in vigore],
     [L'ultimo giorno dello sprint, sull'ultima integrazione su `main`],
     [`piano-di-qualifica/misure.toml` (`[sprint.test]` e `[sprint.test.requisiti]`), poi Piano di Qualifica],
   ),
@@ -587,7 +588,7 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
 )
 
 Procedura:
-+ L'ultimo giorno dello sprint il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
++ L'ultimo giorno dello sprint chi ha preso la issue di aggiornamento del Piano di Qualifica calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
 + Legge le misure degli strumenti: l'esito del workflow `Verifica` su `main`, il cruscotto del giorno e, sull'ultima integrazione su `main` del repository del prodotto (su Linux), i dati di test e copertura: commit, data, test eseguiti e superati, copertura di righe, funzioni e rami, requisiti specificati e coperti (del PoC e obbligatori) rispetto ai requisiti in vigore alla chiusura dello sprint, nonché il conteggio dei test che citano ogni singolo requisito.
 + Registra tutte le misure in `piano-di-qualifica/misure.toml` (blocchi `[sprint.mpc]`, `[sprint.test]` e `[sprint.test.requisiti]`), da cui il Piano di Qualifica le legge e le confronta con le soglie. Segna le misure fuori soglia e le commenta nella sezione dello sprint.
 + Apre la pull request del Piano di Qualifica prima della retrospettiva, dove il Responsabile presenta le misure fuori soglia.
@@ -596,7 +597,7 @@ Procedura:
 Il cruscotto è la pagina del sito con gli indicatori, le loro soglie e le misure da MPC-11 a MPC-18. Nessuno lo scrive a mano: `strumenti/sito.py` lo rigenera a ogni integrazione su `main`, come dice la sezione Rilascio e pubblicazione. Il cruscotto è aggiornato solo se lo sono i file da cui legge:
 - `dati/ore.csv`, dove ogni membro registra le sue ore, come dice la sezione Tracciamento delle attività;
 - `dati/pianificazione.toml`, dove il Responsabile scrive le date effettive di fasi, attività e milestone quando iniziano e quando finiscono;
-- `dati/preventivo.toml` e `dati/ruoli.csv`, con tariffe, ripartizione delle ore e periodi dei ruoli;
+- `dati/preventivo.toml` e `dati/ruoli.csv`, con tariffe, ripartizione delle ore, periodi di sprint e Responsabile in carica;
 - `dati/gruppo.toml`, con il costo aggiudicato e le soglie.
 
 Un valore sbagliato del cruscotto si corregge nel file da cui viene, con una pull request.
@@ -609,7 +610,7 @@ Procedura:
 + Il Responsabile dello sprint cerca la causa.
 + Se la causa sta in un prodotto, per esempio un documento sotto la soglia di leggibilità, il prodotto si corregge. La correzione entra nella pull request ancora aperta, oppure in una issue di correzione che apre il Responsabile, con assegnatario, ruolo, stima e scadenza.
 + Se la causa sta in un processo, la misura è una fonte di miglioramento. Il Responsabile la porta nella retrospettiva, dove il gruppo apre un ciclo di miglioramento, lo rinvia o lo scarta con una motivazione, come dice la sezione Miglioramento.
-+ Il Verificatore incaricato (o il Responsabile negli sprint con un solo Verificatore) riporta nel Piano di Qualifica, per ogni misura fuori soglia, la correzione o la decisione che ne è seguita.
++ Chi aggiorna il Piano di Qualifica riporta nel documento, per ogni misura fuori soglia, la correzione o la decisione che ne è seguita.
 
 Strumenti: `strumenti/verifica.py`, workflow `Verifica`, `strumenti/sito.py` con il cruscotto, Piano di Qualifica, Telegram. Metriche: tutte quelle della sezione Metriche.
 
@@ -682,67 +683,65 @@ Il gruppo usa i sei ruoli del regolamento.
 Le modifiche a queste norme le scrive di regola l'Amministratore, con tre eccezioni:
 - la norma di un'attività svolta da un altro ruolo la scrive quel ruolo: il Responsabile per pianificazione, rischi e rapporti con il proponente, l'Analista per l'analisi dei requisiti, il Progettista per la progettazione, il Programmatore per la codifica, il Verificatore per verifica e accertamento della qualità;
 - la norma di uno strumento nuovo la scrive chi lo introduce, come dice la sezione Infrastruttura;
-- se il ruolo indicato non ha ore sufficienti nello sprint, il Responsabile assegna la modifica a un altro membro e ne scrive il motivo nella issue.
+- se il budget del ruolo indicato non ha ore sufficienti, il Responsabile assegna la modifica con un altro ruolo o a un membro con ore disponibili e ne scrive il motivo nella issue.
 
 Ogni modifica segue la procedura per scrivere un documento con registro e passa dalla verifica di un Verificatore.
 
 === Rotazione dei ruoli
-Le regole di rotazione sono quelle della Dichiarazione degli impegni v2.0.0:
+Le regole di rotazione seguono la Dichiarazione degli impegni v2.0.0 e la decisione VI-2026-12-29.4, che dallo sprint 5, il 2026-12-29, adotta turni operativi più brevi della durata di uno sprint:
 - Il gruppo lavora per sprint di due settimane, dal martedì al lunedì di due settimane dopo. Il primo va dal 2026-11-03 al 2026-11-16.
-- I ruoli cambiano a turni. All'inizio un turno dura uno sprint, secondo la matrice di rotazione della Dichiarazione degli impegni.
-- In seguito un turno può durare meno di uno sprint, per esempio una settimana, per distribuire meglio le ore per ruolo. La durata cambia con una decisione a verbale e vale dall'apertura dello sprint successivo.
-- Ogni membro ha un solo ruolo per turno.
-- Nessuno verifica un proprio prodotto. Documenti e verbali li verifica un Verificatore, sito e strumenti un Verificatore o l'Amministratore.
-- Nessuno è Responsabile per due turni di fila, compreso il passaggio dalla candidatura al primo sprint.
-- Entro la consegna ogni membro copre ciascuno dei sei ruoli per almeno un turno con ore contate per C9, cioè dallo sprint 2 in poi.
-- Le consegne di ruolo si passano all'inizio del turno.
-- Ogni turno è registrato in `dati/ruoli.csv`, con inizio, fine, membro e ruolo. I controlli automatici usano questo file.
+- Il ruolo operativo si assume con la issue e il turno dura finché si lavora con lo stesso ruolo. Ogni membro può prendere più issue, ma ricopre un solo ruolo alla volta: mentre lavora a una issue ricopre il ruolo indicato, registra le ore con quel ruolo in `dati/ore.csv` e la chiude.
+- Solo il Responsabile resta in carica per l'intero sprint. Nessuno è Responsabile per due sprint di fila, compreso il passaggio dalla candidatura al primo sprint. Il Responsabile può prendere anche issue di altri ruoli, registrando le relative ore con il ruolo della issue.
+- Nessuno verifica un proprio prodotto. La verifica spetta a chi non ha lavorato al prodotto: con il ruolo di Verificatore per documenti e verbali, con il ruolo di Verificatore o Amministratore per sito e strumenti.
+- La matrice di rotazione in `documenti/interni/ruoli.md`, ripresa dalla Dichiarazione degli impegni, indica le preferenze di sprint per gli altri membri e il Responsabile in carica.
+- Restano invariati il preventivo orario per ruolo in `dati/preventivo.toml`, il monte ore individuale tra 80 e 95 ore e l'obbligo per ogni membro di coprire tutti e sei i ruoli con ore contate per C9, cioè dallo sprint 2 in poi.
+- `dati/ruoli.csv` registra per ogni sprint il Responsabile in carica e le preferenze della matrice per gli altri membri: il sito lo usa per raggruppare ore e costi per sprint, i controlli per le approvazioni. Il ruolo di ogni issue, anche con più ruoli nello stesso giorno, sta in `dati/ore.csv`, con data, membro, ruolo, ore e riferimento alla issue o alla pull request.
+- Ciclo di miglioramento VI-2026-12-29.4: l'obiettivo è nessuna issue scaduta e non iniziata; la metrica sono le issue scadute e non iniziate alla chiusura dello sprint; la verifica è prevista nella retrospettiva dello sprint 6, il 2027-01-26.
 
 === Apertura e chiusura dello sprint
 Lo sprint dura due settimane, dal martedì al lunedì (VI-2026-12-01.9). La prima riunione dello sprint è anche la retrospettiva di quello concluso, con la procedura della sezione Miglioramento.
 
 ==== Apertura
-Quando: il primo giorno dello sprint. Ingressi: la tabella dei turni della Dichiarazione degli impegni, le issue da fare con la loro stima, il preventivo a finire dello sprint precedente. Uscite: `dati/ruoli.csv` aggiornato, le issue dello sprint e il preventivo di periodo nel Piano di Progetto.
+Quando: il primo giorno dello sprint. Ingressi: la matrice delle preferenze in `documenti/interni/ruoli.md` con il Responsabile designato, le issue da fare con ruolo e stima, il preventivo a finire dello sprint precedente. Uscite: `dati/ruoli.csv` aggiornato, le issue dello sprint e il preventivo di periodo nel Piano di Progetto.
 
 Procedura:
-+ Entro l'ultimo giorno dello sprint precedente il Responsabile uscente aggiunge a `dati/ruoli.csv` i turni del nuovo sprint, secondo la tabella dei turni, con una pull request. Così ognuno registra le ore con il nuovo ruolo dal primo giorno.
-+ Nella prima riunione ogni membro passa le consegne a chi prende il suo ruolo: le attività del ruolo in corso, le scadenze vicine e ciò che resta da fare. Le issue in corso restano a chi le ha iniziate.
-+ Nella stessa riunione il Responsabile entrante propone le issue dello sprint, ognuna con assegnatario, ruolo e stima, entro le ore dei turni. Il gruppo le conferma a verbale.
++ Entro l'ultimo giorno dello sprint precedente il Responsabile uscente aggiunge a `dati/ruoli.csv` i periodi del nuovo sprint (il Responsabile in carica e le preferenze della matrice per gli altri membri), con una pull request. Così il sito associa le ore di `dati/ore.csv` al nuovo sprint dal primo giorno.
++ Nella prima riunione il Responsabile uscente passa le consegne al Responsabile entrante, insieme allo stato delle attività trasversali di sprint. Le issue in corso restano a chi le ha iniziate, con il relativo ruolo.
++ Nella stessa riunione il Responsabile entrante propone le issue dello sprint, ognuna con assegnatario, ruolo e stima, rispettando il preventivo per ruolo, le preferenze di sprint e il limite orario per membro. Il gruppo le conferma a verbale.
 + Entro due giorni il Responsabile entrante scrive nel Piano di Progetto il preventivo di periodo: ore e costo per ruolo, dalle stime delle issue confermate.
 
 ==== Chiusura
 Quando: l'ultimo giorno dello sprint. Ingressi: `dati/ore.csv`, le issue dello sprint, il preventivo di periodo, i dati delle misure del periodo. Uscite: le issue non fatte tornate da fare, il consuntivo e il preventivo a finire nel Piano di Progetto, le misure in `piano-di-qualifica/misure.toml` e il Piano di Qualifica aggiornato.
 
 Procedura:
-+ Entro l'ultimo giorno ogni membro ha registrato in `dati/ore.csv` tutte le ore dello sprint.
++ Entro l'ultimo giorno ogni membro ha registrato in `dati/ore.csv` tutte le ore dello sprint, con data, ruolo della issue, ore e riferimento alla issue o alla pull request.
 + Le issue non fatte tornano da fare con la stima residua. Per le issue in corso vale la sezione Issue in corso alla chiusura dello sprint.
 + Il Responsabile uscente calcola da `dati/ore.csv` il consuntivo del periodo, in ore e costo per ruolo, e lo confronta con il preventivo di periodo.
 + Il Responsabile uscente calcola il preventivo a finire: le ore e il costo che restano fino alla consegna, rispetto al preventivo della Dichiarazione degli impegni.
 + Il Responsabile uscente scrive consuntivo e preventivo a finire nel Piano di Progetto, con una pull request aperta prima della retrospettiva, e li presenta nella retrospettiva.
-+ Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) raccoglie le misure dello sprint in `piano-di-qualifica/misure.toml` e aggiorna il Piano di Qualifica secondo le sezioni Piano di Qualifica e Raccolta delle misure, aprendo la pull request prima della retrospettiva.
++ Chi prende la issue di aggiornamento del Piano di Qualifica raccoglie le misure dello sprint in `piano-di-qualifica/misure.toml` e aggiorna il Piano di Qualifica secondo le sezioni Piano di Qualifica e Raccolta delle misure, aprendo la pull request prima della retrospettiva.
 
 Strumenti: `dati/ruoli.csv`, `dati/ore.csv`, cruscotto, Piano di Progetto, `piano-di-qualifica/misure.toml`, Piano di Qualifica, issue.
 
 === Issue in corso alla chiusura dello sprint
-Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata. Fa eccezione solo l'indisponibilità, che segue la sua procedura.
+Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata (VI-2026-12-29.4). Fa eccezione solo l'indisponibilità, che segue la sua procedura. Poiché il turno operativo dura finché si lavora con lo stesso ruolo e `dati/ore.csv` traccia il ruolo per singola issue in modo indipendente dai periodi di `dati/ruoli.csv`, chi lavora a una issue può chiuderla anche a cavallo tra due sprint, senza dover prolungare lo sprint solo per conservare il ruolo operativo.
 
-Quando: alla chiusura di ogni sprint, dallo sprint 3 (VI-2026-12-01.2). Ingressi: le issue in corso e la loro stima residua. Uscite: la decisione a verbale e `dati/ruoli.csv` aggiornato.
+Quando: alla chiusura di ogni sprint, dallo sprint 3 (VI-2026-12-01.2). Ingressi: le issue in corso e la loro stima residua. Uscite: lo stato delle issue e, se deciso a verbale, `dati/ruoli.csv` aggiornato.
 
 Procedura:
-+ Se alla chiusura dello sprint restano issue in corso, il Responsabile, sentito il gruppo, prolunga lo sprint e i turni fino alla loro chiusura, al più di quattro giorni.
-+ Il prolungamento si decide a verbale, con le issue in corso e la nuova data di fine.
-+ Il Responsabile aggiorna in `dati/ruoli.csv` la fine dei turni dello sprint e l'inizio di quelli successivi, con una pull request.
-+ Lo sprint successivo comincia il giorno dopo la nuova data di fine e mantiene la fine prevista.
-+ Una issue ancora in corso alla nuova data di fine torna da fare con la stima residua.
++ Alla chiusura dello sprint chi ha iniziato una issue in corso la porta a termine con il ruolo indicato nella issue.
++ Se il gruppo decide a verbale di prolungare lo sprint per chiudere attività in corso prima dell'apertura successiva (al più di quattro giorni), il verbale indica le issue in corso e la nuova data di fine.
++ In caso di prolungamento, il Responsabile aggiorna in `dati/ruoli.csv` la fine del periodo dello sprint concluso e l'inizio del successivo, con una pull request; lo sprint successivo comincia il giorno dopo la nuova data di fine e mantiene la fine prevista.
++ Una issue non portata avanti a cavallo tra due sprint, o ancora in corso alla fine dell'eventuale prolungamento, torna da fare con la stima residua.
 
-Strumenti: riunioni, `dati/ruoli.csv`, issue.
+Strumenti: riunioni, `dati/ruoli.csv`, `dati/ore.csv`, issue.
 
 === Riunioni
 Il gruppo tiene due riunioni interne a settimana su Discord, il martedì alle 17:30 e il venerdì alle 18:00.
 
 Una riunione straordinaria si convoca su Telegram con almeno un giorno di anticipo.
 
-All'apertura di ogni riunione i presenti scelgono il redattore, per disponibilità o di comune accordo. Sono candidati tutti i presenti, tranne il Responsabile, che conduce la riunione, e l'unico Verificatore in carica, che deve poter verificare il verbale.
+All'apertura di ogni riunione i presenti scelgono il redattore, per disponibilità o di comune accordo. Sono candidati tutti i presenti, tranne il Responsabile, che conduce la riunione.
 La scelta rispetta l'equa rotazione fra i membri, prediligendo membri che hanno scritto meno verbali.
 Se nessuno si offre e non c'è accordo, il verbale lo scrive il candidato che ne ha scritti meno; a parità, il primo in ordine alfabetico di cognome.
 
@@ -771,7 +770,7 @@ Ogni attività del gruppo è una issue GitHub nella board del progetto. Una issu
 
 La issue passa per gli stati della board: da fare, in corso, fatto. Una issue passa a fatto solo quando soddisfa la Definition of Done. Di norma la chiude l'integrazione della pull request. Le etichette distinguono il ruolo, il documento e il tipo di attività; le crea l'Amministratore.
 
-Dal 2026-11-03 ogni membro registra in `dati/ore.csv` le ore produttive per ruolo e le ore di orologio, al più tardi entro l'ultimo giorno dello sprint. Se si verifica un rischio legato alle stime delle ore, il gruppo può decidere a verbale di registrarle ogni settimana. Preventivo di periodo, consuntivo e preventivo a finire seguono la sezione Apertura e chiusura dello sprint.
+Dal 2026-11-03 ogni membro registra in `dati/ore.csv` le ore produttive per ruolo della issue (data, membro, ruolo, ore e riferimento alla issue o alla pull request) e tiene traccia delle ore di orologio, al più tardi entro l'ultimo giorno dello sprint. Se si verifica un rischio legato alle stime delle ore, il gruppo può decidere a verbale di registrarle ogni settimana. Preventivo di periodo, consuntivo e preventivo a finire seguono la sezione Apertura e chiusura dello sprint.
 
 === Definition of Done
 La Definition of Done dice quando il lavoro è fatto. Il lavoro che non la soddisfa non è fatto: non esiste uno stato "quasi fatto" e il lavoro non fatto non entra nel valore conseguito del periodo. Fatto non vuol dire approvato: l'approvazione del Responsabile autorizza il rilascio di un documento e viene dopo.
@@ -797,7 +796,7 @@ Procedura:
 + Il membro avvisa il gruppo su Telegram appena lo sa, prima della scadenza. Per ogni issue indica lo stato e la stima residua.
 + Se può, il membro salva nel branch della issue il lavoro già fatto.
 + Entro 24 ore dall'avviso il Responsabile, sentito il gruppo, riassegna ogni issue. Rispetta il monte ore complessivo e il limite orario a persona, indicati nella Dichiarazione degli impegni.
-+ Il Responsabile aggiorna nella issue assegnatario, ruolo e stima. Il nuovo assegnatario registra le ore con il ruolo che ricopre.
++ Il Responsabile aggiorna nella issue assegnatario, stima residua e, se serve, ruolo. Il nuovo assegnatario registra le ore in `dati/ore.csv` con il ruolo della issue riassegnata.
 + Se nessuno può prendere una issue, la issue torna da fare con la stima residua e il Responsabile ne aggiorna la scadenza.
 + Il verbale della riunione successiva conferma ogni riassegnazione con una decisione e un'azione.
 
