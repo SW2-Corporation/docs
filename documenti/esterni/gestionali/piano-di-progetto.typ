@@ -1,8 +1,10 @@
 #import "/modello/documento.typ": documento
 #import "/modello/comuni.typ": (
-  costo-consuntivo, costo-totale, euro, g, gruppo, ore-membro, preventivo, rif-doc, rif-web, ripartizione,
+  costo-totale, data-it, euro, g, gruppo, ore-membro, ore-ruolo, preventivo, rif-doc, rif-web, ripartizione, ruoli,
   tabella-costi, tabella-ore,
 )
+// turni e ore di ogni sprint: la stessa fonte della Dichiarazione degli impegni
+#import "dichiarazione-impegni.typ": sigle, turni
 
 #show: documento.with(
   titolo: "Piano di Progetto",
@@ -33,15 +35,84 @@
   assert.eq(ore-totali, 523, message: "Il monte ore complessivo deve essere 523")
   assert.eq(righe-ore-pre-c9.len(), 0, message: "Nessuna ora deve risultare contabilizzata prima del 2026-11-24")
 }
-#let righe-ore-s2 = righe-ore.filter(r => r.at(0).trim() >= "2026-11-17" and r.at(0).trim() <= "2026-11-30")
-#let ore-consuntive-s2 = righe-ore-s2.map(r => float(r.at(3).trim())).sum(default: 0.0)
-#let costo-consuntivo-s2 = righe-ore-s2.map(r => float(r.at(3).trim()) * preventivo.tariffe.at(r.at(2).trim(), default: 0)).sum(default: 0.0)
-#let ore-membro-s2(m) = righe-ore-s2.filter(r => r.at(1).trim() == m).map(r => float(r.at(3).trim())).sum(default: 0.0)
-#let costo-membro-s2(m) = righe-ore-s2.filter(r => r.at(1).trim() == m).map(r => float(r.at(3).trim()) * preventivo.tariffe.at(r.at(2).trim(), default: 0)).sum(default: 0.0)
+
+// Sprint conclusi con ore su C9: numero, primo e ultimo giorno, come in dati/ruoli.csv.
+#let sprint-conclusi = (
+  (2, "2026-11-17", "2026-11-30"),
+  (3, "2026-12-01", "2026-12-18"),
+  (4, "2026-12-19", "2026-12-28"),
+)
+#let conclusi = sprint-conclusi.map(s => s.first())
+// Ore di uno sprint per ruolo: preventivo dai turni della Dichiarazione degli impegni, consuntivo da dati/ore.csv.
+#let ore-sprint(n) = {
+  let (_, inizio, fine) = sprint-conclusi.find(s => s.first() == n)
+  let registrate = righe-ore.filter(r => inizio <= r.at(0).trim() and r.at(0).trim() <= fine)
+  ruoli.map(ruolo => (
+    ruolo: ruolo,
+    prev: turni.values().map(t => t.at(n - 1)).filter(t => sigle.at(t.at(0)) == ruolo).map(t => t.at(1)).sum(default: 0),
+    cons: registrate.filter(r => r.at(2).trim() == ruolo).map(r => float(r.at(3).trim())).sum(default: 0),
+  ))
+}
+// Totali di uno sprint; voce è "prev" oppure "cons".
+#let ore-totali-sprint(n, voce) = ore-sprint(n).map(r => r.at(voce)).sum()
+#let costo-sprint(n, voce) = ore-sprint(n).map(r => r.at(voce) * preventivo.tariffe.at(r.ruolo)).sum()
+#let ore-consuntive-s2 = ore-totali-sprint(2, "cons")
 #let fmt-ore(x) = {
   let dec = int(calc.round(x * 10))
   str(calc.quo(dec, 10)) + "," + str(calc.rem(dec, 10))
 }
+// nel testo: 42 ore, 45,5 ore
+#let ore-testo(x) = fmt-ore(x).trim(",0", at: end)
+// numero con due decimali e la virgola: 0,67
+#let decimali(x) = euro(x).split("\u{a0}").first()
+#let con-segno(x, formato) = if x < 0 { sym.minus + formato(-x) } else if x > 0 { "+" + formato(x) } else { formato(0) }
+
+#let allinea-numeri = (x, y) => if y == 0 { center + horizon } else if x == 0 { left + horizon } else { right + horizon }
+
+#let tabella-consuntivo(n) = {
+  let riga(ruolo, prev, cons, costo-prev, costo-cons) = (
+    ruolo, fmt-ore(prev), fmt-ore(cons), con-segno(cons - prev, fmt-ore),
+    euro(costo-prev), euro(costo-cons), con-segno(costo-cons - costo-prev, euro),
+  )
+  let righe = ore-sprint(n).filter(r => r.prev + r.cons > 0).map(r => {
+    let tariffa = preventivo.tariffe.at(r.ruolo)
+    riga(r.ruolo, r.prev, r.cons, r.prev * tariffa, r.cons * tariffa)
+  })
+  let totale = riga(
+    "Totale", ore-totali-sprint(n, "prev"), ore-totali-sprint(n, "cons"), costo-sprint(n, "prev"), costo-sprint(n, "cons"),
+  )
+  block(breakable: false, figure(
+    table(
+      columns: (1.3fr, 0.8fr, 0.8fr, 0.7fr, 1fr, 1fr, 0.9fr),
+      align: allinea-numeri,
+      table.header([Ruolo], [Ore prev.], [Ore cons.], [Scarto], [Costo prev.], [Costo cons.], [Scarto]),
+      ..righe.flatten(),
+      ..totale.map(strong),
+    ),
+    caption: [Preventivo e consuntivo dello sprint #n per ruolo],
+  ))
+}
+
+// Attività coperte dal BAC: quelle delle fasi RTB e PB che finiscono dal 2026-11-24, quando comincia il preventivo di C9.
+#let attivita-bac = (fase-rtb.attivita + fase-pb.attivita).filter(a => data-it(a.fine) >= "2026-11-24")
+// Indicatori cumulati all'ultimo giorno dello sprint n.
+#let evm(n) = {
+  let fine = sprint-conclusi.find(s => s.first() == n).last()
+  let concluse = attivita-bac.filter(a => "fine_effettiva" in a and data-it(a.fine_effettiva) <= fine).len()
+  let cumulato(voce) = conclusi.filter(s => s <= n).map(s => costo-sprint(s, voce)).sum()
+  let avanzamento = concluse / attivita-bac.len()
+  (concluse: concluse, avanzamento: avanzamento, pv: cumulato("prev"), ac: cumulato("cons"), ev: avanzamento * costo-totale)
+}
+
+// Preventivo a finire: ore di un ruolo nel preventivo, meno quelle registrate negli sprint conclusi.
+#let ore-registrate(ruolo) = conclusi.map(n => ore-sprint(n).find(r => r.ruolo == ruolo).cons).sum()
+#let ore-a-finire(ruolo) = ore-ruolo(ruolo) - ore-registrate(ruolo)
+#let ore-prossimi-turni(ruolo) = {
+  let prossimi = turni.values().map(t => t.slice(conclusi.last())).join()
+  prossimi.filter(t => sigle.at(t.at(0)) == ruolo).map(t => t.at(1)).sum()
+}
+#let somma-ore(ore) = ruoli.map(ore).sum()
+#let somma-costi(ore) = ruoli.map(r => ore(r) * preventivo.tariffe.at(r)).sum()
 
 = Introduzione
 
@@ -62,18 +133,20 @@ I termini tecnici o con significato specifico nel contesto del progetto sono rac
 
 === Riferimenti normativi
 - #rif-web("Regolamento del progetto didattico di Ingegneria del Software 2026/27 (PD1)", "https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf", "2026-10-29").
-- #rif-doc("Norme di Progetto", "0.10.0").
+- #rif-doc("Norme di Progetto", "0.22.0").
 - #rif-doc("Verbale interno 2026-10-16", "1.0.0"), con le decisioni sugli sprint e sulla rotazione dei ruoli (VI-2026-10-16.3 e VI-2026-10-16.4).
 - #rif-doc("Verbale interno 2026-11-03", "1.0.0"), con il recepimento dei rilievi di candidatura sulla flessibilità della ripartizione oraria per ruolo (VI-2026-11-03.2).
 - #rif-doc("Verbale interno 2026-11-13", "1.0.0"), con la delibera di passaggio al capitolato C9 e la rideterminazione di preventivo e pianificazione (VI-2026-11-13.1, VI-2026-11-13.2 e VI-2026-11-13.3).
 - #rif-doc("Verbale esterno 2026-11-17", "1.0.1") (approvato con firma il 2026-11-19), con le decisioni concordate con Zucchetti S.p.A. all'incontro di avvio (VE-2026-11-17.1 -- VE-2026-11-17.8).
 - #rif-doc("Verbale esterno 2026-11-26", "1.0.0") (in attesa di approvazione esterna), con l'allineamento tecnico sui vincoli di SpecCheck e sull'estensione dei casi d'uso (VE-2026-11-26.1 -- VE-2026-11-26.5).
 - #rif-doc("Verbale interno 2026-12-01", "1.0.0"), con la formalizzazione del modello dei casi d'uso in italiano con diagrammi Mermaid (VI-2026-12-01.14).
+- #rif-doc("Verbale interno 2026-12-11", "1.0.0"), con il prolungamento dello sprint 3 (VI-2026-12-11.5).
 
 === Riferimenti informativi
 - #rif-web("Capitolato C9: SpecCheck -- Sviluppo di Skills per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente", "https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C9-SpecCheck.pdf", "2026-11-25").
 - #rif-doc("Dichiarazione degli impegni", "2.0.0").
 - #rif-doc("Analisi dei Requisiti", "0.1.0"), prima stesura verificata con i casi d'uso, i requisiti e il tracciamento di SpecCheck.
+- #rif-doc("Piano di Qualifica", "0.1.0"), con le misure degli sprint 2 e 3.
 - Diario di bordo 2026-11-30 v1.0.0, con l'avanzamento settimanale al 2026-11-29 e gli obiettivi di chiusura dello sprint 2.
 - Standard ISO/IEC 12207:1995: Information Technology -- Software life cycle processes.
 - Standard ISO/IEC 9126:2001: Software engineering -- Product quality.
@@ -244,31 +317,54 @@ Secondo la decisione VI-2026-11-13.2, la settimana 2026-11-17 -- 2026-11-23 è s
   caption: [Attività e issue operative dello sprint 2 al 2026-11-30],
 )
 
-=== Preventivo e consuntivo parziale dello sprint 2
-Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventivo prevede 42 ore per 870,00\u{a0}€ (con Responsabile e Amministratore a circa il 60% delle ore medie dello sprint e nessun Progettista previsto). All'istantanea parziale del 2026-11-29 riportata nel Diario di bordo 2026-11-30, `dati/ore.csv` registra *#fmt-ore(ore-consuntive-s2) ore* per un costo effettivo di *#euro(costo-consuntivo-s2)*, in attesa della registrazione delle ore di chiusura del 2026-11-30 in `dati/ore.csv`.
+=== Preventivo e consuntivo dello sprint 2
+Per la sola settimana contabilizzata dello sprint 2 (dal 2026-11-24) il preventivo prevede #ore-testo(ore-totali-sprint(2, "prev")) ore per #euro(costo-sprint(2, "prev")) (con Responsabile e Amministratore a circa il 60% delle ore medie dello sprint e nessun Progettista previsto). Il consuntivo definitivo, con le ore del 2026-11-30, è di *#ore-testo(ore-consuntive-s2) ore* per *#euro(costo-sprint(2, "cons"))*.
 
-#block(breakable: false, figure(
-  table(
-    columns: (1.35fr, 1.05fr, 0.72fr, 0.85fr, 0.85fr, 0.88fr),
-    align: (x, y) => if y == 0 { center + horizon } else if x <= 1 { left + horizon } else { right + horizon },
-    table.header([Componente], [Ruolo], [Ore prev.], [Costo prev.], [Ore reg.], [Costo reg.]),
-    [Davide Baraldo], [Verificatore], [9 ore], [135,00\u{a0}€], [#fmt-ore(ore-membro-s2("Davide Baraldo"))\u{a0}ore], [#euro(costo-membro-s2("Davide Baraldo"))],
-    [Matteo Bellato], [Analista], [8 ore], [200,00\u{a0}€], [#fmt-ore(ore-membro-s2("Matteo Bellato"))\u{a0}ore], [#euro(costo-membro-s2("Matteo Bellato"))],
-    [Patrizio Eleuteri], [Analista], [8 ore], [200,00\u{a0}€], [#fmt-ore(ore-membro-s2("Patrizio Eleuteri"))\u{a0}ore], [#euro(costo-membro-s2("Patrizio Eleuteri"))],
-    [Oussama Mahdi], [Responsabile], [4 ore], [120,00\u{a0}€], [#fmt-ore(ore-membro-s2("Oussama Mahdi"))\u{a0}ore], [#euro(costo-membro-s2("Oussama Mahdi"))],
-    [Alessandro Paduret], [Amministratore], [4 ore], [80,00\u{a0}€], [#fmt-ore(ore-membro-s2("Alessandro Paduret"))\u{a0}ore], [#euro(costo-membro-s2("Alessandro Paduret"))],
-    [David Sirbu], [Programmatore], [9 ore], [135,00\u{a0}€], [#fmt-ore(ore-membro-s2("David Sirbu"))\u{a0}ore], [#euro(costo-membro-s2("David Sirbu"))],
-    [*Totale sprint 2*], [*5 ruoli attivi*], [*42\u{a0}ore*], [*870,00\u{a0}€*], [*#fmt-ore(ore-consuntive-s2)\u{a0}ore*], [*#euro(costo-consuntivo-s2)*],
-  ),
-  caption: [Preventivo e ore registrate dello sprint 2 (al 2026-11-29)],
-))
+#tabella-consuntivo(2)
 
-#let delta-ore-s2 = ore-consuntive-s2 - 42.0
-#let delta-costo-s2 = costo-consuntivo-s2 - 870.0
-#let segno-ore-s2 = if delta-ore-s2 < 0 { "-" + fmt-ore(-delta-ore-s2) } else { "+" + fmt-ore(delta-ore-s2) }
-#let segno-costo-s2 = if delta-costo-s2 < 0 { "-" + euro(-delta-costo-s2) } else { "+" + euro(delta-costo-s2) }
+Lo sprint ha richiesto più ore e un costo più alto del previsto. Le attività registrate in `dati/ore.csv` e lo stato delle issue spiegano gli scostamenti:
+- *Responsabile, 4 ore in più:* 6,5 delle 8 ore sono andate alla Dichiarazione degli impegni v2.0.0 (`#132`), al Piano di Progetto (`#131`) e al verbale del 2026-11-26 (`#159`);
+- *Programmatore, 1,5 ore in più:* 9,5 delle 10,5 ore sono andate al prototipo e alle prove del PoC su TypeScript (`#142`, `#157`);
+- *Amministratore, mezz'ora in più:* 2 delle 4,5 ore sono andate alle copertine dei documenti (`#154`);
+- *Verificatore, 2,5 ore in meno:* 6,5 ore per quattro pull request, la bozza del Piano di Progetto e i dati del gruppo (`#152`). A fine sprint otto issue erano ancora in corso;
+- *Analisti, nessuno scostamento:* Matteo Bellato ha registrato 9 ore e Patrizio Eleuteri 7, contro le 8 previste per ciascuno.
 
-Lo scostamento temporaneo (#segno-ore-s2 ore e #segno-costo-s2 rispetto alle 42 ore previste) riflette le ore di verifica e chiusura del 2026-11-30 non ancora inserite in `dati/ore.csv`, che confluiranno nel consuntivo definitivo dello sprint 2. Lo sprint 3 è stato avviato il 2026-12-01 (84 ore preventivate, Responsabile Alessandro Paduret) e si concentra sul prototipo PoC (`#142`, `#157`) e sull'Analisi dei Requisiti (`#161`) dopo la chiusura della issue `#141`, in vista della candidatura RTB del 2026-12-11.
+== Sprint 3 (2026-12-01 -- 2026-12-18)
+
+=== Ruoli e lavoro svolto
+Lo sprint doveva finire il 2026-12-14. Il gruppo lo ha prolungato di quattro giorni (VI-2026-12-11.5), quindi lo sprint 4 comincia il 2026-12-19 e mantiene la fine prevista.
+
+- *Ruoli (da `dati/ruoli.csv`):* Responsabile: Alessandro Paduret; Amministratore: David Sirbu; Analista: Oussama Mahdi; Progettista: Matteo Bellato; Programmatore: Davide Baraldo; Verificatore: Patrizio Eleuteri.
+- *Lavoro svolto (da `dati/ore.csv`):* prime stesure verificate dell'Analisi dei Requisiti (PR `#199`) e del Piano di Progetto (PR `#200`); norme su sprint, rischi, qualità e progettazione; decisioni di progettazione, codice e test del PoC; primo codice dell'MVP.
+
+=== Preventivo e consuntivo dello sprint 3
+Per gli sprint 3 e 4 il Piano non riporta un preventivo di periodo con le stime delle issue. Il confronto usa quindi le ore dei turni della Dichiarazione degli impegni, come per lo sprint 2.
+
+Il preventivo prevede #ore-testo(ore-totali-sprint(3, "prev")) ore per #euro(costo-sprint(3, "prev")). Il consuntivo è di *#ore-testo(ore-totali-sprint(3, "cons")) ore* per *#euro(costo-sprint(3, "cons"))*.
+
+#tabella-consuntivo(3)
+
+Lo sprint ha richiesto due ore in più allo stesso costo:
+- *Programmatore, 2 ore in più:* 14 delle 19 ore sono andate a codice, test e `README.md` dell'MVP, che la pianificazione colloca dal 2027-01-18;
+- *Verificatore, 2 ore in più:* 6 delle 20 ore sono andate alla verifica del codice e dei test dell'MVP;
+- *Responsabile, 2 ore in meno:* 6 ore per le norme su sprint e rischi, le soglie delle metriche, il coordinamento e il diario di bordo. Il consuntivo dello sprint è scritto nello sprint 5 (`#505`).
+
+I costi coincidono perché un'ora del Responsabile costa quanto due ore del Programmatore o del Verificatore.
+
+== Sprint 4 (2026-12-19 -- 2026-12-28)
+
+=== Ruoli e lavoro svolto
+Lo sprint è durato dieci giorni invece di quattordici, perché il precedente è stato prolungato.
+
+- *Ruoli (da `dati/ruoli.csv`):* Responsabile: Davide Baraldo; Analista: Alessandro Paduret; Progettista: David Sirbu; Programmatore: Patrizio Eleuteri; Verificatori: Matteo Bellato, Oussama Mahdi. La matrice di rotazione non prevede l'Amministratore.
+- *Lavoro svolto (da `dati/ore.csv`):* scenari di errore dei casi d'uso nell'Analisi dei Requisiti (PR `#492`, PR `#494`) e in `speccheck`; prima stesura del Piano di Qualifica (PR `#495`) e la sua norma (PR `#490`); prova e integrazione delle pull request di `speccheck`; diario di bordo del 2026-12-21 (PR `#486`).
+
+=== Preventivo e consuntivo dello sprint 4
+Il preventivo prevede #ore-testo(ore-totali-sprint(4, "prev")) ore per #euro(costo-sprint(4, "prev")). Il consuntivo è di *#ore-testo(ore-totali-sprint(4, "cons")) ore* per *#euro(costo-sprint(4, "cons"))*.
+
+#tabella-consuntivo(4)
+
+Non ci sono scostamenti: ogni componente ha registrato le ore previste dal suo turno, anche se lo sprint è stato più corto. Anche il consuntivo di questo sprint è scritto nello sprint 5, con ore registrate in quello sprint (`#505`).
 
 == Prospetto temporale degli sprint
 
@@ -323,7 +419,7 @@ La rotazione dei ruoli garantisce che ciascun componente ricopra tutti e sei i r
 
 = Controllo economico e temporale
 
-Al termine di ogni sprint il Responsabile calcola gli indicatori standard del metodo Earned Value Management (EVM) sui dati reali di `dati/ore.csv` (il cui costo cumulato attuale ammonta a #euro(costo-consuntivo())):
+Al termine di ogni sprint il Responsabile calcola gli indicatori standard del metodo Earned Value Management (EVM) sui dati reali di `dati/ore.csv` (al 2026-12-28 il costo cumulato è di #euro(evm(4).ac)):
 - *Planned Value (PV):* valore economico pianificato a preventivo fino alla data di controllo:
   $ P V = sum ("ore pianificate" times "tariffa oraria") $
 - *Actual Cost (AC):* costo sostenuto in base alle ore consuntivate in `dati/ore.csv`:
@@ -336,7 +432,62 @@ Al termine di ogni sprint il Responsabile calcola gli indicatori standard del me
   $ C P I = (E V) / (A C), quad S P I = (E V) / (P V) $
   Un CPI inferiore a #soglia("cpi") o un SPI inferiore a #soglia("spi") attiva misure correttive sullo sprint successivo.
 
-Gli indicatori completi dello sprint 2 (`PV`, `EV`, `CV`, `SV`, `CPI`, `SPI`) saranno calcolati a chiusura dello sprint una volta registrate le ore del 2026-11-30 in `dati/ore.csv` (attualmente `AC` = #euro(costo-consuntivo())).
+== Indicatori degli sprint 2, 3 e 4
+La tabella riporta gli indicatori cumulati all'ultimo giorno di ogni sprint. Il PV usa i turni della Dichiarazione degli impegni, l'AC le ore di `dati/ore.csv`.
+
+Per l'EV serve una misura della percentuale di avanzamento. I pacchetti di lavoro della WBS non bastano: nessuno è ancora completo, quindi l'EV sarebbe sempre 0. Qui la percentuale è la quota di attività concluse, come nella metrica MPC-18 delle Norme di Progetto:
+- contano le #attivita-bac.len() attività delle fasi RTB e PB di `dati/pianificazione.toml` che finiscono dal 2026-11-24 in poi, perché quelle precedenti sono fuori dal preventivo di C9 (VI-2026-11-13.2);
+- un'attività è conclusa quando ha la fine effettiva. Il lavoro su un'attività ancora aperta non entra nell'EV, come vale per le issue nella Definition of Done.
+
+#let indicatori = conclusi.map(evm)
+#let riga-evm(nome, valore) = (nome, ..indicatori.map(valore))
+#let indice(valore, nome) = if valore < gruppo.soglie.at(nome) { strong(decimali(valore)) } else { decimali(valore) }
+#block(breakable: false, figure(
+  table(
+    columns: (1.9fr,) + (1fr,) * conclusi.len(),
+    align: allinea-numeri,
+    table.header([Indicatore], ..sprint-conclusi.map(((n, _, fine)) => [Sprint #n \ (#fine)])),
+    ..riga-evm([Attività concluse], i => [#i.concluse su #attivita-bac.len()]),
+    ..riga-evm([Percentuale di avanzamento], i => decimali(i.avanzamento * 100) + "%"),
+    ..riga-evm([PV], i => euro(i.pv)),
+    ..riga-evm([EV], i => euro(i.ev)),
+    ..riga-evm([AC], i => euro(i.ac)),
+    ..riga-evm([CV], i => con-segno(i.ev - i.ac, euro)),
+    ..riga-evm([SV], i => con-segno(i.ev - i.pv, euro)),
+    ..riga-evm([CPI (soglia #soglia("cpi"))], i => indice(i.ev / i.ac, "cpi")),
+    ..riga-evm([SPI (soglia #soglia("spi"))], i => indice(i.ev / i.pv, "spi")),
+  ),
+  caption: [Indicatori EVM alla fine degli sprint 2, 3 e 4, con gli indici sotto soglia in grassetto],
+))
+
+Gli indici vanno letti con due limiti:
+- ogni attività pesa allo stesso modo, qualunque impegno richieda;
+- l'EV dipende dalle date effettive di `dati/pianificazione.toml`. Finché Analisi dei Requisiti, PoC e gli altri prodotti della RTB risultano aperti, il lavoro già fatto su di essi non conta.
+
+I valori sono quindi provvisori. Il Piano di Qualifica misura il valore conseguito in un altro modo, con le stime delle issue (MPC-10). La issue `#497` allinea i due calcoli: se la formula cambia, gli indicatori si ricalcolano.
+
+== Preventivo a finire al 2026-12-28
+Il preventivo a finire è quanto resta del preventivo della Dichiarazione degli impegni, tolto il consuntivo degli sprint conclusi. Fino alla consegna del 2027-03-19 restano *#ore-testo(somma-ore(ore-a-finire)) ore* e *#euro(somma-costi(ore-a-finire))*.
+
+#let colonne = (ore-ruolo, ore-registrate, ore-a-finire)
+#block(breakable: false, figure(
+  table(
+    columns: (1.3fr, 0.8fr, 0.8fr, 0.8fr, 1.1fr, 1fr, 1fr),
+    align: allinea-numeri,
+    table.header([Ruolo], [Ore prev.], [Ore cons.], [Ore a finire], [Costo prev.], [Costo cons.], [Costo a finire]),
+    ..ruoli
+      .map(r => (r, ..colonne.map(ore => fmt-ore(ore(r))), ..colonne.map(ore => euro(ore(r) * preventivo.tariffe.at(r)))))
+      .flatten(),
+    [*Totale*],
+    ..colonne.map(ore => strong(fmt-ore(somma-ore(ore)))),
+    ..colonne.map(ore => strong(euro(somma-costi(ore)))),
+  ),
+  caption: [Preventivo a finire per ruolo al 2026-12-28],
+))
+
+#let ore-turni = somma-ore(ore-prossimi-turni)
+#let costo-turni = somma-costi(ore-prossimi-turni)
+I turni degli sprint 5 -- 10 prevedono però #ore-testo(ore-turni) ore per #euro(costo-turni): #ore-testo(ore-turni - somma-ore(ore-a-finire)) ore e #euro(costo-turni - somma-costi(ore-a-finire)) più di quanto resta, cioè gli scostamenti degli sprint 2 e 3. Se il gruppo usasse tutte le ore dei turni, il costo finale sarebbe di #euro(evm(4).ac + costo-turni), sopra il tetto di #euro(costo-totale). Come dice la sezione Pianificazione economica e preventivo complessivo, gli scostamenti si compensano nei periodi successivi, entro quel tetto.
 
 = Rendicontazione trasparente delle attività pregresse su C8
 
