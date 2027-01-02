@@ -690,7 +690,7 @@ Ogni modifica segue la procedura per scrivere un documento con registro e passa 
 === Rotazione dei ruoli
 Le regole di rotazione seguono la Dichiarazione degli impegni v2.0.0 e la decisione VI-2026-12-29.4, che dallo sprint 5, il 2026-12-29, adotta turni operativi più brevi della durata di uno sprint:
 - Il gruppo lavora per sprint di due settimane, dal martedì al lunedì di due settimane dopo. Il primo va dal 2026-11-03 al 2026-11-16.
-- Il ruolo operativo si assume con la issue e il turno dura quanto la issue. Ogni membro può prendere più issue, ma ricopre un solo ruolo alla volta: mentre lavora a una issue ricopre il ruolo indicato, registra le ore con quel ruolo in `dati/ore.csv` e la chiude.
+- Il ruolo operativo si assume con la issue e il turno dura finché si lavora con lo stesso ruolo. Ogni membro può prendere più issue, ma ricopre un solo ruolo alla volta: mentre lavora a una issue ricopre il ruolo indicato, registra le ore con quel ruolo in `dati/ore.csv` e la chiude.
 - Solo il Responsabile resta in carica per l'intero sprint. Nessuno è Responsabile per due sprint di fila, compreso il passaggio dalla candidatura al primo sprint. Il Responsabile può prendere anche issue di altri ruoli, registrando le relative ore con il ruolo della issue.
 - Nessuno verifica un proprio prodotto. La verifica spetta a chi non ha lavorato al prodotto: con il ruolo di Verificatore per documenti e verbali, con il ruolo di Verificatore o Amministratore per sito e strumenti.
 - La matrice di rotazione in `documenti/interni/ruoli.md`, ripresa dalla Dichiarazione degli impegni, indica le preferenze di sprint per gli altri membri e il Responsabile in carica.
@@ -724,7 +724,7 @@ Procedura:
 Strumenti: `dati/ruoli.csv`, `dati/ore.csv`, cruscotto, Piano di Progetto, `piano-di-qualifica/misure.toml`, Piano di Qualifica, issue.
 
 === Issue in corso alla chiusura dello sprint
-Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata (VI-2026-12-29.4). Fa eccezione solo l'indisponibilità, che segue la sua procedura. Poiché il turno operativo dura quanto la issue e `dati/ore.csv` traccia il ruolo per singola issue in modo indipendente dai periodi di `dati/ruoli.csv`, chi lavora a una issue può chiuderla anche a cavallo tra due sprint, senza dover prolungare lo sprint solo per conservare il ruolo operativo.
+Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata (VI-2026-12-29.4). Fa eccezione solo l'indisponibilità, che segue la sua procedura. Poiché il turno operativo dura finché si lavora con lo stesso ruolo e `dati/ore.csv` traccia il ruolo per singola issue in modo indipendente dai periodi di `dati/ruoli.csv`, chi lavora a una issue può chiuderla anche a cavallo tra due sprint, senza dover prolungare lo sprint solo per conservare il ruolo operativo.
 
 Quando: alla chiusura di ogni sprint, dallo sprint 3 (VI-2026-12-01.2). Ingressi: le issue in corso e la loro stima residua. Uscite: lo stato delle issue e, se deciso a verbale, `dati/ruoli.csv` aggiornato.
 

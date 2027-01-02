@@ -7,7 +7,7 @@ Ruoli di progetto di SW2 Corporation, con i cambi nel tempo. Secondo la modalit�
 Decise nella riunione interna del 2026-10-16 (decisioni VI-2026-10-16.2, VI-2026-10-16.3 e VI-2026-10-16.4), fissate nella Dichiarazione degli impegni v1.0.0, approvata il 2026-10-29, aggiornate nella v2.0.0, approvata il 2026-11-29, e precisate nella riunione interna del 2026-12-29 (decisione VI-2026-12-29.4):
 
 - dal 2026-11-03 si lavora per sprint di due settimane, dal martedì al lunedì di due settimane dopo;
-- con la decisione VI-2026-12-29.4 (sulla base dei turni più brevi ammessi dalla Dichiarazione degli impegni v2.0.0), il ruolo operativo si assume con la issue e il turno dura quanto la issue;
+- con la decisione VI-2026-12-29.4 (sulla base dei turni più brevi ammessi dalla Dichiarazione degli impegni v2.0.0), il ruolo operativo si assume con la issue e il turno dura finché si lavora con lo stesso ruolo;
 - ogni membro può prendere più issue, ma ricopre un solo ruolo alla volta: mentre lavora a una issue ricopre il ruolo indicato, registra le ore in `dati/ore.csv` con quel ruolo e la chiude;
 - solo il Responsabile resta in carica per l'intero sprint, non può esserlo per due sprint di fila (compreso il passaggio dalla candidatura al primo sprint) e può prendere anche issue di altri ruoli registrando quelle ore con il ruolo della issue;
 - nessuno verifica un proprio prodotto: la verifica spetta a chi non ha lavorato al prodotto (con il ruolo di Verificatore per documenti e verbali; con il ruolo di Verificatore o Amministratore per sito e strumenti);
