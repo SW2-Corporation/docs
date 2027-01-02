@@ -561,6 +561,20 @@ class TestPianificazione(Base):
         self.assertIn("inizio previsto non successivo alla fine della fase precedente", messaggi)
         self.assertIn("iniziata prima della fine effettiva della fase precedente", messaggi)
 
+    def test_ore_previste_attivita(self):
+        valido = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 0')
+        self.assertEqual(self.problemi_piano(valido), [])
+
+        negativo = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = -1')
+        self.assertIn("ore_previste deve essere un numero non negativo", " | ".join(m for _, _, m in self.problemi_piano(negativo)))
+
+        somma_errata = PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 10')
+        self.assertIn("somma ore_previste delle attività", " | ".join(m for _, _, m in self.problemi_piano(somma_errata)))
+
+        parziale = (PIANO.replace('  inizio = 2026-09-05', '  inizio = 2026-09-05\n  ore_previste = 0')
+                    .replace('  [[fase.milestone]]', '  [[fase.attivita]]\n  nome = "Altra"\n  inizio = 2026-09-10\n  fine = 2026-09-15\n\n  [[fase.milestone]]'))
+        self.assertIn("ore_previste indicato solo su alcune attività", " | ".join(m for _, _, m in self.problemi_piano(parziale)))
+
     def test_effettivi_incoerenti_e_voce_fuori_fase(self):
         testo = (PIANO.replace("  inizio_effettivo = 2026-09-06\n", "  fine_effettiva = 2026-09-21\n")
                  .replace("  data = 2026-09-30\n", "  data = 2026-10-02\n"))

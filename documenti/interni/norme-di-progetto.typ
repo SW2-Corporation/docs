@@ -350,7 +350,7 @@ Procedura:
 
 Se il redattore è indisponibile, lo sostituisce l'Amministratore.
 
-Obiettivo: ogni approvazione integrata su `main` entro 72 ore dalla risposta del proponente. La misura sono le ore tra la risposta e l'integrazione della pull request; il gruppo la controlla nella retrospettiva del 2026-12-15.
+Obiettivo: ogni approvazione integrata su `main` entro 72 ore dalla risposta del proponente. La misura sono le ore tra la risposta e l'integrazione della pull request; il gruppo la controlla nella retrospettiva di ogni sprint.
 
 Strumenti: casella email del gruppo, Telegram, repository della documentazione, controlli automatici.
 
@@ -489,7 +489,8 @@ Il verificatore controlla il documento con questa lista:
 + ogni affermazione verificabile ha una fonte o un riferimento;
 + le convenzioni sono rispettate: date, titoli, didascalie, lessico, termini del glossario;
 + i controlli automatici sono verdi;
-+ la descrizione della pull request dichiara il cambio di versione con la sua regola, coerente con la modifica. Dopo l'esito positivo la riga del registro ha la versione dichiarata, dopo quella su `main`.
++ la descrizione della pull request dichiara il cambio di versione con la sua regola, coerente con la modifica. Dopo l'esito positivo la riga del registro ha la versione dichiarata, dopo quella su `main`;
++ la descrizione della pull request riporta completa la dichiarazione prevista dalla sezione Uso dell'IA generativa (strumento e modello, uso fatto con le parti interessate e controlli svolti sul risultato, oppure "nessun uso"); senza dichiarazione completa la pull request non si approva.
 
 Il verificatore scrive l'esito nella pull request, punto per punto, con le correzioni richieste. L'autore corregge e chiede una nuova verifica.
 
@@ -527,27 +528,28 @@ Il gruppo norma entro il 2027-01-22 la validazione dell'MVP: come si accerta con
 L'accertamento della qualità misura processi e prodotti con le metriche della sezione Metriche e usa le misure per correggere il lavoro (VI-2026-12-01.7). Il gruppo si aspetta che per ogni metrica sia chiaro chi la misura, quando e dove registra la misura. Si aspetta anche che nessuna misura fuori soglia resti senza risposta.
 
 === Piano di Qualifica
-Quando: prima della RTB (VI-2026-12-11.4), poi a ogni chiusura di sprint prima della retrospettiva e prima della PB. Ingressi: le metriche della sezione Metriche, le soglie di `dati/gruppo.toml`, il cruscotto, gli esiti del workflow `Verifica`, i dati dell'Analisi dei Requisiti, i verbali e la board delle issue. Uscite: il Piano di Qualifica verificato in `documenti/esterni/gestionali/piano-di-qualifica.typ`, con il suo registro `piano-di-qualifica.registro.csv` e le misure raccolte a mano in `piano-di-qualifica/misure.toml`.
+Quando: prima della RTB (VI-2026-12-11.4), poi a ogni chiusura di sprint prima della retrospettiva e prima della PB. Ingressi: le metriche della sezione Metriche, le soglie di `dati/gruppo.toml`, il cruscotto, gli esiti del workflow `Verifica`, i dati dell'Analisi dei Requisiti, i verbali e la board delle issue. Uscite: il Piano di Qualifica verificato in `documenti/esterni/gestionali/piano-di-qualifica.typ`, con il suo registro `piano-di-qualifica.registro.csv` e le misure dello sprint in `piano-di-qualifica/misure.toml`.
 
 Il Piano di Qualifica è un documento gestionale esterno con registro. Ha queste sezioni, in quest'ordine:
 - introduzione: scopo del documento, scopo del prodotto, glossario, riferimenti e stato della stesura, con i punti ancora aperti;
 - obiettivi di qualità: per ogni metrica di processo codice, nome, obiettivo e soglia letta da `dati/gruppo.toml`, con l'indicazione delle metriche prive di soglia o in corso di definizione. Gli obiettivi di prodotto sono i requisiti di qualità e prestazionali, letti dai dati dell'Analisi dei Requisiti, e le metriche MPD quando sono definite;
 - strategia di verifica: principi, livelli di test, controlli automatici, test di sistema e di accettazione, regole per misurare i giudizi dei modelli LLM e macchina di riferimento per i tempi. Fino alle norme delle sezioni Test del prodotto e Validazione, livelli e codici dei test sono una proposta;
 - misure degli sprint: il quadro di tutte le misure a confronto con le soglie, compresi gli obiettivi quantitativi sui test (copertura dei requisiti e numero di test specificati, eseguiti e superati), il modo in cui sono state raccolte, una sottosezione per ogni sprint contabilizzato e le misure del prodotto. Per ogni metrica si commenta la tendenza tra gli sprint; la sottosezione di uno sprint riporta inoltre, per ogni misura fuori soglia, la causa e la correzione o la decisione. Le misure del prodotto sono il resoconto dei test e delle prove con i modelli LLM;
-- valutazione e miglioramento: il riepilogo delle retrospettive, i cicli di miglioramento aperti e chiusi, le azioni aperte con obiettivo, issue e scadenza, la valutazione complessiva in vista della revisione successiva. Per evitare ripetizioni, ogni ciclo è riassunto con un rimando al verbale che lo ha deciso e riporta obiettivo, metrica, data della verifica, misura dell'effetto ed esito;
+- valutazione e miglioramento: il riepilogo delle retrospettive, i cicli di miglioramento aperti e chiusi, le azioni aperte con obiettivo, issue e scadenza, la valutazione complessiva in vista della revisione successiva. Per evitare ripetizioni, ogni ciclo è riassunto con un rimando al verbale che lo ha deciso e riporta obiettivo, metrica, retrospettiva prevista per la verifica, misura dell'effetto ed esito;
 - appendice: i requisiti già realizzati, ognuno con il metodo di verifica e il numero di test che lo provano.
 
-Una misura fuori soglia può non avere ancora una decisione. In quel caso il Piano di Qualifica riporta una proposta, segnata "da decidere in retrospettiva". Dopo la retrospettiva, il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) sostituisce la proposta con la decisione messa a verbale nella pull request dello sprint ancora aperta, se non è stata ancora integrata, oppure nella pull request di aggiornamento dello sprint successivo.
+Una misura fuori soglia può non avere ancora una decisione. In quel caso il Piano di Qualifica riporta una proposta, segnata "da decidere in retrospettiva". Dopo la retrospettiva, le decisioni messe a verbale sostituiscono le proposte nella pull request dello sprint ancora aperta, se non è stata ancora integrata, oppure nella pull request di aggiornamento dello sprint successivo.
 
 Regole:
 - La redazione e l'aggiornamento del Piano di Qualifica spettano a un Verificatore dello sprint.
 - Tutte le soglie presenti in `dati/gruppo.toml` si leggono direttamente dal file, senza copiarle a mano (VI-2026-12-01.17). Le metriche prive di soglia (per esempio MPC-10, MPC-11, MPC-12, MPC-13, MPC-18 o nuove metriche in attesa di soglia come MPC-19) riportano la sola misura o l'obiettivo qualitativo fino all'inserimento della soglia in `dati/gruppo.toml`.
 - Versione: `Y` cresce quando si aggiunge uno sprint, si cambiano obiettivi o si aggiornano cicli di miglioramento; `Z` cresce per correzioni formali o allineamenti di riferimenti; `X` cresce solo con l'approvazione del Responsabile.
 - Verifica indipendente: nessuno verifica un proprio prodotto. Negli sprint con due Verificatori la verifica del Piano di Qualifica spetta all'altro Verificatore. Negli sprint con un solo Verificatore la redazione dell'aggiornamento di sprint spetta al Responsabile dello sprint, così il Verificatore in carica esegue la verifica indipendente rispettando i ruoli registrati in `dati/ruoli.csv`.
+- Chiusura a cavallo tra due sprint: poiché la retrospettiva cade all'inizio dello sprint successivo, dopo la rotazione dei ruoli in `dati/ruoli.csv`, i firmatari della riga del registro delle modifiche e dell'eventuale approvazione devono avere il ruolo richiesto alla data riportata nella riga stessa. Se la pull request dello sprint concluso viene completata dopo la retrospettiva, l'autore che l'ha avviata inserisce le decisioni prese, mentre la verifica finale e la firma della riga del registro spettano a un Verificatore in carica alla data della riga, diverso dall'autore; l'approvazione spetta al Responsabile in carica alla data di approvazione. Se nello sprint successivo l'autore della pull request aperta diventa l'unico Verificatore, la pull request dello sprint concluso va verificata e integrata entro la fine dello sprint stesso, rinviando le decisioni della retrospettiva a una nuova pull request redatta dal Responsabile del nuovo sprint.
 
 Procedura:
 + Il Verificatore incaricato (o il Responsabile negli sprint con un solo Verificatore) apre la issue e il branch `documento/piano-di-qualifica` (o `documento/piano-di-qualifica-sprint-n` per l'aggiornamento di periodo).
-+ Raccoglie le misure automatiche e calcola quelle manuali secondo la sezione Raccolta delle misure. Scrive quelle manuali in `misure.toml`, da cui il documento le legge.
++ Raccoglie le misure automatiche e calcola quelle manuali secondo la sezione Raccolta delle misure. Le registra tutte in `piano-di-qualifica/misure.toml`, da cui il documento le legge.
 + Aggiorna gli obiettivi, la strategia di verifica, il quadro delle misure con la tendenza tra gli sprint, la sezione dello sprint con le misure fuori soglia, i cicli di miglioramento e le azioni aperte.
 + Segue la procedura per scrivere un documento con registro e apre la pull request prima della retrospettiva.
 + Il verificatore indipendente controlla anche la lettura delle soglie da `dati/gruppo.toml`, la coerenza delle misure con i dati del repository e la presenza di una risposta per ogni misura fuori soglia.
@@ -555,7 +557,7 @@ Procedura:
 Strumenti: Typst con il modello del gruppo, `dati/gruppo.toml`, `strumenti/verifica.py`, `strumenti/sito.py`, repository della documentazione. Metriche: MPC-03, MPC-05, MPC-07, MPC-08.
 
 === Raccolta delle misure
-Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli strumenti; l'ultimo giorno dello sprint, prima della retrospettiva, per tutte. Ingressi: i file di `dati/`, la board, le pull request, i verbali, l'esito dei controlli automatici. Uscite: le misure dello sprint nel Piano di Qualifica.
+Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli strumenti; l'ultimo giorno dello sprint, prima della retrospettiva, per tutte. Ingressi: i file di `dati/`, la board, le pull request, i verbali, l'esito dei controlli automatici, i requisiti dell'Analisi dei Requisiti in vigore alla fine dello sprint e i risultati di test e copertura del repository del prodotto. Uscite: le misure dello sprint in `piano-di-qualifica/misure.toml` e nel Piano di Qualifica.
 
 #figure(
   table(
@@ -564,25 +566,30 @@ Quando: a ogni pull request e a ogni integrazione su `main` per le misure degli 
     [MPC-01, MPC-02, MPC-06, MPC-07, MPC-08, MPC-09, MPC-10, MPC-19],
     [Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore)],
     [L'ultimo giorno dello sprint],
-    [Piano di Qualifica],
+    [`piano-di-qualifica/misure.toml` e Piano di Qualifica],
 
     [MPC-03, MPC-04, MPC-05],
     [`strumenti/verifica.py` e workflow `Verifica`],
     [A ogni pull request e a ogni integrazione],
-    [Esito del workflow su GitHub, poi Piano di Qualifica],
+    [Esito del workflow su GitHub, poi `piano-di-qualifica/misure.toml` e Piano di Qualifica],
 
     [Da MPC-11 a MPC-18],
     [`strumenti/sito.py`],
     [A ogni integrazione su `main`],
-    [Cruscotto e pagina Pianificazione, poi Piano di Qualifica],
+    [Cruscotto e pagina Pianificazione, poi `piano-di-qualifica/misure.toml` e Piano di Qualifica],
+
+    [Obiettivi sui test e copertura (`[sprint.test]`)],
+    [Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) dai dati del workflow `Verifica` di `speccheck` e dai requisiti in vigore],
+    [L'ultimo giorno dello sprint, sull'ultima integrazione su `main`],
+    [`piano-di-qualifica/misure.toml` (`[sprint.test]` e `[sprint.test.requisiti]`), poi Piano di Qualifica],
   ),
   caption: [Chi misura ogni metrica, quando e dove],
 )
 
 Procedura:
 + L'ultimo giorno dello sprint il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) calcola sul periodo dello sprint le metriche che nessuno strumento misura, con la formula e lo strumento della sezione Metriche.
-+ Legge le misure degli strumenti: l'esito del workflow `Verifica` su `main` e il cruscotto del giorno.
-+ Scrive tutte le misure nel quadro del Piano di Qualifica, ognuna con la sua soglia quando ne ha una. Segna le misure fuori soglia e le commenta nella sezione dello sprint.
++ Legge le misure degli strumenti: l'esito del workflow `Verifica` su `main`, il cruscotto del giorno e, sull'ultima integrazione su `main` del repository del prodotto (su Linux), i dati di test e copertura: commit, data, test eseguiti e superati, copertura di righe, funzioni e rami, requisiti specificati e coperti (del PoC e obbligatori) rispetto ai requisiti in vigore alla chiusura dello sprint, nonché il conteggio dei test che citano ogni singolo requisito.
++ Registra tutte le misure in `piano-di-qualifica/misure.toml` (blocchi `[sprint.mpc]`, `[sprint.test]` e `[sprint.test.requisiti]`), da cui il Piano di Qualifica le legge e le confronta con le soglie. Segna le misure fuori soglia e le commenta nella sezione dello sprint.
 + Apre la pull request del Piano di Qualifica prima della retrospettiva, dove il Responsabile presenta le misure fuori soglia.
 
 === Aggiornamento del cruscotto
@@ -704,7 +711,7 @@ Procedura:
 + Entro due giorni il Responsabile entrante scrive nel Piano di Progetto il preventivo di periodo: ore e costo per ruolo, dalle stime delle issue confermate.
 
 ==== Chiusura
-Quando: l'ultimo giorno dello sprint. Ingressi: `dati/ore.csv`, le issue dello sprint, il preventivo di periodo. Uscite: le issue non fatte tornate da fare, il consuntivo e il preventivo a finire nel Piano di Progetto.
+Quando: l'ultimo giorno dello sprint. Ingressi: `dati/ore.csv`, le issue dello sprint, il preventivo di periodo, i dati delle misure del periodo. Uscite: le issue non fatte tornate da fare, il consuntivo e il preventivo a finire nel Piano di Progetto, le misure in `piano-di-qualifica/misure.toml` e il Piano di Qualifica aggiornato.
 
 Procedura:
 + Entro l'ultimo giorno ogni membro ha registrato in `dati/ore.csv` tutte le ore dello sprint.
@@ -712,8 +719,9 @@ Procedura:
 + Il Responsabile uscente calcola da `dati/ore.csv` il consuntivo del periodo, in ore e costo per ruolo, e lo confronta con il preventivo di periodo.
 + Il Responsabile uscente calcola il preventivo a finire: le ore e il costo che restano fino alla consegna, rispetto al preventivo della Dichiarazione degli impegni.
 + Il Responsabile uscente scrive consuntivo e preventivo a finire nel Piano di Progetto, con una pull request aperta prima della retrospettiva, e li presenta nella retrospettiva.
++ Il Verificatore incaricato del Piano di Qualifica (o il Responsabile negli sprint con un solo Verificatore) raccoglie le misure dello sprint in `piano-di-qualifica/misure.toml` e aggiorna il Piano di Qualifica secondo le sezioni Piano di Qualifica e Raccolta delle misure, aprendo la pull request prima della retrospettiva.
 
-Strumenti: `dati/ruoli.csv`, `dati/ore.csv`, cruscotto, Piano di Progetto, issue.
+Strumenti: `dati/ruoli.csv`, `dati/ore.csv`, cruscotto, Piano di Progetto, `piano-di-qualifica/misure.toml`, Piano di Qualifica, issue.
 
 === Issue in corso alla chiusura dello sprint
 Una issue non passa a un altro membro a metà lavoro: chi la inizia la chiude, con il ruolo con cui l'ha iniziata. Fa eccezione solo l'indisponibilità, che segue la sua procedura.
@@ -881,7 +889,7 @@ Il miglioramento valuta e corregge il modo di lavorare del gruppo per tutta la d
 Il ciclo PDCA agisce solo sui processi definiti in queste norme, mai sui prodotti. Ha quattro fasi:
 - Plan: il gruppo trova la causa del problema e sceglie una modifica al processo, con un obiettivo e la metrica che lo misura;
 - Do: la modifica entra in queste norme e il gruppo la applica;
-- Check: alla data fissata il gruppo misura l'effetto e lo confronta con l'obiettivo;
+- Check: nella retrospettiva dello sprint previsto il gruppo misura l'effetto e lo confronta con l'obiettivo;
 - Act: il gruppo conferma la modifica, la corregge con un nuovo ciclo oppure la toglie.
 
 Un ciclo prende l'identificativo della decisione a verbale che lo apre.
@@ -899,13 +907,13 @@ Chi propone un miglioramento lo scrive su Telegram e lo aggiunge all'elenco dell
 Un rilievo sul modo di lavorare riceve una risposta nel verbale della riunione successiva. Il gruppo lo recepisce con un ciclo oppure lo respinge con una motivazione.
 
 === Valutazione dei processi
-Quando: nella retrospettiva, cioè nella prima riunione di ogni sprint, sullo sprint appena concluso. Ingressi: il cruscotto, le metriche di processo, le proposte ricevute e i cicli con la verifica in scadenza. Uscite: il punto di retrospettiva del verbale, con decisioni e azioni.
+Quando: nella retrospettiva, cioè nella prima riunione di ogni sprint, sullo sprint appena concluso. Ingressi: il cruscotto, le metriche di processo, le proposte ricevute e i cicli previsti per quella retrospettiva. Uscite: il punto di retrospettiva del verbale, con decisioni e azioni.
 
 Procedura:
 + Il Responsabile mette la retrospettiva al primo punto dell'ordine del giorno. Vi elenca le proposte presenti nell'elenco nel repository `lavoro` e i cicli da verificare.
 + Il Responsabile dello sprint concluso presenta il cruscotto e le metriche di processo fuori soglia.
 + Ogni membro dice cosa ha funzionato e cosa no nel modo di lavorare, e perché.
-+ Il gruppo verifica i cicli in scadenza, con la procedura del ciclo di miglioramento.
++ Il gruppo verifica i cicli previsti per la retrospettiva, con la procedura del ciclo di miglioramento.
 + Per ogni problema di processo il gruppo cerca la causa. Poi apre un ciclo, rimanda il problema alla retrospettiva successiva oppure lo scarta. Un rinvio o uno scarto ha sempre una motivazione.
 + Il redattore riporta nella sintesi del punto cosa ha funzionato, cosa no e le cause trovate.
 
@@ -917,18 +925,19 @@ Quando: per ogni problema di processo che il gruppo decide di affrontare. Ingres
 Procedura:
 + Ogni membro può proporre un miglioramento in qualsiasi momento. Scrive su Telegram il processo, il problema con la sua evidenza e la modifica proposta.
 + Il Responsabile mette la proposta all'ordine del giorno della prima riunione utile.
-+ Il gruppo discute la proposta e cerca la causa del problema. Se la approva, il verbale registra una decisione. Il testo indica il processo, la modifica, l'obiettivo con la sua metrica e la data della verifica. La motivazione riporta il problema e la sua evidenza.
++ Il gruppo discute la proposta e cerca la causa del problema. Se la approva, il verbale registra una decisione. Il testo indica il processo, la modifica, l'obiettivo con la sua metrica, chi misura il ciclo e lo sprint nella cui retrospettiva si verifica (VI-2026-12-29.2). La motivazione riporta il problema e la sua evidenza.
 + La decisione genera l'azione che aggiorna queste norme. La issue ha l'etichetta "miglioramento" e di norma va all'Amministratore.
 + L'assegnatario segue la procedura per scrivere un documento con registro. La descrizione della riga del registro cita la decisione.
 + La modifica vale dall'integrazione su `main`, salvo una data diversa fissata dalla decisione o da queste norme.
-+ Alla data della verifica il Responsabile mette il ciclo all'ordine del giorno, di norma nella retrospettiva. Il gruppo misura la metrica e la confronta con l'obiettivo.
++ A metà sprint il membro incaricato esegue una prima misura intermedia della metrica e la condivide con il gruppo, così da correggere eventuali scostamenti prima della chiusura dello sprint (VI-2026-12-29.2).
++ Nella retrospettiva dello sprint previsto per la verifica il Responsabile mette il ciclo all'ordine del giorno. Il gruppo misura la metrica e la confronta con l'obiettivo.
 + Una nuova decisione registra l'esito e cita quella del ciclo. Se l'obiettivo è raggiunto, la modifica resta. Altrimenti il gruppo apre un nuovo ciclo oppure toglie la modifica da queste norme, con un'azione e la sua issue.
 
 Se un problema di processo blocca il lavoro e non può aspettare la riunione, il Responsabile decide una misura temporanea e la comunica su Telegram. Il verbale della riunione successiva la conferma con una decisione, che apre il ciclo.
 
 Una correzione di queste norme che non cambia il modo di lavorare, come un errore di scrittura, non richiede un ciclo. Segue la sola procedura per scrivere un documento con registro.
 
-Il Piano di Qualifica elenca i cicli aperti e chiusi, con decisione, obiettivo, metrica, data della verifica ed esito.
+Il Piano di Qualifica elenca i cicli aperti e chiusi, con decisione, obiettivo, metrica, retrospettiva prevista per la verifica ed esito.
 
 Strumenti: Telegram, verbali, issue con l'etichetta "miglioramento", repository della documentazione. Metriche: MPC-07, MPC-08.
 
@@ -938,7 +947,7 @@ Ogni membro impara uno strumento prima di usarlo nel progetto. La fonte principa
 = Metriche
 Le metriche di processo hanno codice MPC-nn, quelle di prodotto MPD-nn. I codici sono unici e non si riusano.
 
-Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i controlli automatici le leggono da lì e il Piano di Qualifica le riporta. I vincoli fissi, come il limite di 95 ore per membro, non sono soglie: li controllano direttamente gli strumenti.
+Le soglie di processo e degli indici economici stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i controlli automatici le leggono da lì e il Piano di Qualifica le riporta. I vincoli fissi, come il limite di 95 ore per membro e il costo aggiudicato, non sono soglie: li controllano direttamente gli strumenti. Le soglie di prodotto stanno nei requisiti di qualità e prestazionali dell'Analisi dei Requisiti (per esempio RV-19 per l'80% di copertura delle righe), mentre i limiti più severi dei controlli automatici sul repository del prodotto sono riportati nella tabella sulle metriche di test.
 
 #figure(
   table(
@@ -946,19 +955,19 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
     table.header([Codice], [Nome], [Formula], [Scopo], [Strumento]),
     [MPC-01],
     [Puntualità dei verbali],
-    [Ore tra la fine della riunione e l'apertura della pull request del verbale],
+    [Ore tra la fine della riunione e l'apertura della pull request del verbale. Nello sprint il valore aggregato è il caso peggiore (massimo), eventualmente affiancato dalla mediana],
     [Verbali scritti entro 48 ore],
     [Orari del verbale e della pull request],
 
     [MPC-02],
     [Tempo di ciclo delle pull request],
-    [Ore tra apertura e integrazione di una pull request],
+    [Ore tra il momento in cui una pull request è pronta per la verifica e la sua integrazione: per le pull request aperte come bozza (`draft`) il conteggio parte dall'uscita dallo stato di bozza. Nello sprint il valore aggregato è il caso peggiore (massimo), affiancato dalla mediana],
     [Verifiche rapide, lavoro non bloccato],
     [GitHub],
 
     [MPC-03],
     [Indice di leggibilità],
-    [89 + (300 × frasi − 10 × lettere) / parole, per documento],
+    [89 + (300 × frasi − 10 × lettere) / parole, per documento. Nello sprint il valore aggregato è il caso peggiore (minimo), eventualmente affiancato dalla mediana],
     [Documenti leggibili],
     [`strumenti/verifica.py`],
 
@@ -970,7 +979,7 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
 
     [MPC-05],
     [Errori dei controlli automatici],
-    [Numero di errori segnalati dai controlli su `main`],
+    [Numero di esecuzioni del workflow fallite per errori reali dei controlli su `main`, escludendo timeout e annullamenti dovuti all'infrastruttura dei runner non imputabili alle modifiche del repository],
     [Repository sempre conforme alle norme],
     [Workflow `Verifica`],
 
@@ -982,7 +991,7 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
 
     [MPC-07],
     [Cicli di miglioramento verificati],
-    [Cicli con l'esito a verbale entro la data della verifica / cicli con la data della verifica scaduta],
+    [Cicli con l'esito a verbale entro la retrospettiva prevista / cicli la cui retrospettiva di verifica si è svolta],
     [Nessuna modifica ai processi senza misura dell'effetto],
     [Verbali],
 
@@ -999,10 +1008,10 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
     [`package.json` del prodotto, tabella degli strumenti, cartella `decisioni/`],
 
     [MPC-10],
-    [Valore conseguito],
-    [Somma, sulle issue fatte nel periodo, della stima in ore × la tariffa del ruolo della issue],
-    [Lavoro fatto misurato con il preventivo, non con le ore spese],
-    [Stima e ruolo delle issue, tariffe di `dati/preventivo.toml`],
+    [Valore conseguito (EV)],
+    [Cumulato dall'avvio: (somma delle `ore_previste` delle attività concluse di `dati/pianificazione.toml` / ore previste totali del preventivo) × BAC, dove BAC è il costo aggiudicato. Un'attività conta solo quando ha `fine_effettiva` (regola 0/100); le attività non contabilizzate hanno `ore_previste = 0` e la somma delle attività di una fase coincide con le `ore_previste` della fase],
+    [Lavoro pianificato effettivamente completato, misurato in euro sul preventivo, indipendente dalle stime delle singole issue],
+    [`dati/pianificazione.toml`, `dati/gruppo.toml`, `dati/preventivo.toml`],
 
     [MPC-11],
     [Giorni usati e previsti],
@@ -1042,8 +1051,8 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
 
     [MPC-17],
     [Ore per membro],
-    [Ore consumate dal membro / ore della sua ripartizione × 100. Residue: ripartizione − ore consumate],
-    [Nessun membro oltre la sua ripartizione né oltre 95 ore],
+    [Ore consumate dal membro / ore della sua ripartizione × 100. Residue: ripartizione − ore consumate. La soglia al 100% della ripartizione funge da margine preventivo per compensare gli scostamenti prima di raggiungere il tetto fisso di 95 ore (VI-2026-11-03.2). Nello sprint il valore aggregato è il caso peggiore tra i membri (massimo), eventualmente affiancato dalla mediana],
+    [Tenere ogni membro entro la ripartizione prevista e sempre sotto il limite fisso di 95 ore],
     [`strumenti/sito.py`, ripartizione di `dati/preventivo.toml`],
 
     [MPC-18],
@@ -1062,3 +1071,37 @@ Le soglie stanno solo in `dati/gruppo.toml` (VI-2026-12-01.17). Il cruscotto e i
 )
 
 Le metriche da MPC-11 a MPC-18 sono le misure del cruscotto e della pagina Pianificazione del sito, con le formule di `strumenti/sito.py`.
+
+== Indici di costo e di avanzamento (EVM)
+Gli indici economici e di avanzamento (Earned Value Management, EVM) sono calcolati in modo cumulativo dall'avvio a partire da MPC-10, MPC-13 e MPC-15. Le soglie minime di CPI e SPI stanno in `dati/gruppo.toml`. Il calcolo effettivo richiede che ogni attività in `dati/pianificazione.toml` riporti `ore_previste` e che le attività lunghe siano suddivise in parti verificabili.
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1.8fr, 1fr),
+    table.header([Sigla], [Nome], [Formula], [Soglia / Scopo]),
+    [PV], [Valore pianificato], [(MPC-13 / ore previste totali) × BAC], [Budget previsto a oggi],
+    [AC], [Costo effettivo], [MPC-15 (costo consuntivo cumulato)], [Spesa reale a oggi],
+    [EV], [Valore conseguito], [MPC-10 (`ore_previste` attività concluse / totali × BAC)], [Valore del lavoro concluso],
+    [CV], [Scostamento di costo], [EV − AC], [≥ 0 (spesa entro il valore)],
+    [SV], [Scostamento di tempi], [EV − PV], [≥ 0 (avanzamento in linea)],
+    [CPI], [Indice di prestazione dei costi], [EV / AC], [`gruppo.soglie.cpi` (≥ 0,95)],
+    [SPI], [Indice di prestazione temporale], [EV / PV], [`gruppo.soglie.spi` (≥ 0,95)],
+  ),
+  caption: [Indici EVM e collegamento con le metriche MPC],
+)
+
+== Metriche sui test e sulla copertura
+Il Piano di Qualifica registra in `piano-di-qualifica/misure.toml` (`[sprint.test]`) le misure raccolte sull'ultima integrazione di sprint su `main` del repository del prodotto. Il requisito RV-19 fissa la soglia minima contrattuale di copertura delle righe (≥ 80%), mentre i controlli automatici di `speccheck` applicano soglie interne più severe su righe, funzioni e rami.
+
+#figure(
+  table(
+    columns: (1.2fr, 1.6fr, 1.2fr),
+    table.header([Misura], [Definizione], [Obiettivo / Soglia]),
+    [Copertura requisiti (T)], [Requisiti con metodo T citati da almeno un test (totale, PoC e obbligatori)], [100% PoC in RTB; 100% obbligatori in PB],
+    [Test eseguiti e superati], [Conteggio dei test automatici eseguiti e superati sul totale eseguito], [100% dei test eseguiti superati],
+    [Copertura delle righe], [Percentuale di righe di codice coperte dai test automatici], [≥ 90% (CI `speccheck`); ≥ 80% (RV-19)],
+    [Copertura delle funzioni], [Percentuale di funzioni coperte dai test automatici], [≥ 90% (CI `speccheck`)],
+    [Copertura dei rami], [Percentuale di rami logici coperti dai test automatici], [≥ 80% (CI `speccheck`)],
+  ),
+  caption: [Metriche sui test e sulla copertura del prodotto],
+)
